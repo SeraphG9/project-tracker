@@ -287,8 +287,9 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
   border:1px solid var(--ink);border-radius:0;padding:6px 12px;cursor:pointer}
 .personal-add button:hover{background:var(--ink);color:var(--paper)}
 .priority li.done-task label{color:var(--muted);text-decoration:line-through}
-/* Org chart: circle at the top, one branch per role, member boxes
-   under each role, joined by ruled lines (call-sheet style). */
+/* Org chart: circle at the top, one branch per section, the
+   section leader under the section, members under the leader,
+   joined by ruled lines (call-sheet style). */
 .org{overflow-x:auto;padding:14px 2px 6px}
 .org-root{font-family:var(--serif);font-weight:600;font-size:16px;
   border:2px solid var(--ink);padding:8px 22px;width:max-content;
@@ -305,9 +306,22 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
 .org-branch:first-child::after{left:50%}
 .org-branch:last-child::after{right:50%}
 .org-branch:only-child::after{display:none}
-.org-role{font-weight:700;font-size:13.5px;letter-spacing:.06em;text-align:center;
+.org-section{font-weight:700;font-size:13.5px;letter-spacing:.06em;text-align:center;
   border:1.5px solid var(--indigo);color:var(--indigo);padding:6px 10px;
-  background:var(--paper);overflow-wrap:anywhere}
+  background:var(--paper);overflow-wrap:anywhere;
+  display:flex;gap:8px;align-items:baseline;justify-content:center;flex-wrap:wrap}
+.org-section-none{border-style:dashed;color:var(--muted);border-color:var(--rule)}
+.org-leader{margin-top:14px;border:1.5px solid var(--ink);padding:7px 10px;
+  font-size:14px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;
+  background:var(--paper);position:relative}
+.org-leader::before{content:"";position:absolute;top:-14px;left:50%;
+  width:1.5px;height:14px;background:var(--rule)}
+.org-leader .linklike{font-weight:700}
+.org-leader-label{font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.org-member-role{font-size:12px;color:var(--muted)}
+.tform label.org-assign{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)}
+.tform label.org-assign input[type=checkbox]{width:auto}
+.tform label.org-assign input:not([type=checkbox]){flex:1}
 .org-members{margin-top:14px;display:grid;gap:0;position:relative}
 .org-members::before{content:"";position:absolute;top:-14px;left:50%;
   width:1.5px;height:14px;background:var(--rule)}

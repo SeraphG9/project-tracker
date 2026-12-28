@@ -24,7 +24,7 @@ const API_BASE = window.PROJECT_TRACKER_API_BASE ??
   (['localhost','127.0.0.1'].includes(location.hostname) ? '' : 'https://sitenkessya.com/api/project-tracker');
 const params = new URLSearchParams(location.search);
 const $=s=>document.querySelector(s);
-let DATA=null, LANG=params.get('lang')==='en'?'en':'ja', FILTER='all', AUTH=null, MEMBER='', MEMBER_ID='', TL_OFFSET=0, LAST_FOCUS=null;
+let DATA=null, LANG=params.get('lang')==='en'?'en':'ja', FILTER='all', SECTION_FILTER='', AUTH=null, MEMBER='', MEMBER_ID='', TL_OFFSET=0, LAST_FOCUS=null;
 const TEAM_PAGES=['board','waiting','timeline','work','people','decisions'];
 const MINE_PAGES=['board','waiting','timeline','work'];
 // Legacy hashes (#board, #mine, #waiting, ...) land on the
@@ -61,12 +61,12 @@ const T={
      topics:'次の作業',board:'ボード',load:'タスクの割り当て状況',loadLegend:'紺＝担当　朱＝遅れあり　斜線＝担当依頼中',loadLegendNoWaiting:'紺＝担当　朱＝遅れあり',filteredBy:'で絞り込み中',
      colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
-     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当（複数選択可）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discArchived:'アーカイブ済み',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能を利用するにはDiscordでログインする必要があります',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す'},
+     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当（複数選択可）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discArchived:'アーカイブ済み',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能を利用するにはDiscordでログインする必要があります',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション'},
  en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could not load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone (dashed line = its date)',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Task assignments',loadLegend:'Indigo = assigned, vermilion = overdue, hatched = assignment pending',loadLegendNoWaiting:'Indigo = assigned, vermilion = overdue',filteredBy:'Showing only ',
      colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
-     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees (multiple)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add subtask',help:'Help',helpTitle:'What you can do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discArchived:'archived',createTopic:'Create topic',topicTitle:'Thread title',topicImage:'Image (optional)',createTopicBtn:'Create thread',openInDiscord:'Open in Discord',loginRequired:'You need to log in with Discord to use this feature',orgChart:'Org chart',role:'Role',roleUnset:'No role yet',editRole:'Set role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear role'}};
+     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees (multiple)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add subtask',help:'Help',helpTitle:'What you can do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discArchived:'archived',createTopic:'Create topic',topicTitle:'Thread title',topicImage:'Image (optional)',createTopicBtn:'Create thread',openInDiscord:'Open in Discord',loginRequired:'You need to log in with Discord to use this feature',orgChart:'Org chart',role:'Role',roleUnset:'No role yet',editRole:'Set role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear role',section:'Section',leader:'Leader',leaderUnset:'No leader yet',addSection:'Add section',editSection:'Edit section',sectionName:'Section name',sectionPlaceholder:'e.g. Script section',noSection:'(No section)',unassignedSection:'No section',deleteSection:'Delete section',confirmDeleteSection:'Delete this section? Its members become unassigned.',editMemberOrg:'Set section & role',roleInSection:'Role in section',managerOnly:'Only people with the Manager role can create or edit sections',ownOnly:'You can only set your own assignments',mySection:'My section',allSections:'All sections'}};
 // Bnder task number in front of the title, Lychee Redmine style:
 // "#29 第1話の脚本製作". Unlinked tickets have no number yet.
 const num=t=>t&&t.bnder_task_id?'#'+t.bnder_task_id+' ':'';
@@ -234,11 +234,32 @@ function passesFilter(t){
     default: return true;
   }
 }
+// Section filter (team scope): narrow to work assigned to members
+// of one section -- or of your own section(s), once you know where
+// you belong. A ticket counts when any assignee is in the section.
+const mySectionIds=()=>{
+  const me=(DATA.member_roster||[]).find(e=>meId()&&String(e.discord_id||'')===meId());
+  return me?(me.section_ids||[]):[];
+};
+function passesSection(t){
+  if(SCOPE!=='team'||!SECTION_FILTER) return true;
+  const wanted=SECTION_FILTER==='mine'?mySectionIds():[Number(SECTION_FILTER)];
+  if(!wanted.length) return false;
+  const ids=new Set((DATA.member_roster||[])
+    .filter(e=>(e.section_ids||[]).some(id=>wanted.includes(id)))
+    .map(e=>String(e.discord_id||'')));
+  const names=new Set((DATA.member_roster||[])
+    .filter(e=>(e.section_ids||[]).some(id=>wanted.includes(id)))
+    .map(e=>e.name));
+  return (t.assignees||[]).some(a=>
+    (a.discord_id&&ids.has(String(a.discord_id)))||names.has(a.member));
+}
 const visibleTickets=()=>DATA.tickets.filter(t=>{
   if(SCOPE==='mine') return !!meId()&&ticketFor(t,meId(),meName())&&passesFilter(t);
-  return (!MEMBER&&!MEMBER_ID||ticketFor(t,MEMBER_ID,MEMBER))&&passesFilter(t);
+  return (!MEMBER&&!MEMBER_ID||ticketFor(t,MEMBER_ID,MEMBER))&&passesFilter(t)&&passesSection(t);
 });
 function setFilter(f){FILTER=f;render();}
+function setSectionFilter(f){SECTION_FILTER=f;render();}
 function flash(el){if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}
 function goPage(p){PAGE=p;OPEN_TICKET=null;OPEN_COMMENT=null;closeModal();setHash();render();window.scrollTo(0,0);}
 function goScope(scope){
@@ -583,10 +604,10 @@ const PAGE_HELP={
   en:{body:'Tasks are grouped by project, with children indented under their parent. Done items are folded away.',
       steps:['Click a title to view and edit the ticket in a popup.','Add a subtask from the parent ticket\'s popup.']}},
  people:{
-  ja:{body:'組織図は役割ごとにメンバーが並びます。役割は「役割を設定」から付け替えます（ログインが必要）。タスクの割り当て状況は、実際に担当している件数と遅れ、担当依頼中を分けて出します。',
-      steps:['名前をクリックすると、その人で絞り込んだボードが出ます。','「役割を設定」でその人の役割を付け替えられます。','「全員に戻す」で絞り込みを解除できます。']},
-  en:{body:"The org chart groups people by role. Set or change a role with Set role (login required). Task assignments show assigned count, overdue, and assignment-pending separately.",
-      steps:['Click a name to see the board filtered to them.','Set role changes that person\'s role.','Show everyone clears the filter.']}},
+  ja:{body:'組織図はセクションごとに、リーダーの下にメンバーが並びます。セクションの作成・編集はマネージャーロールを持つ人だけが行えます。他の人は自分の所属（複数セクション可）とセクション内での役割を設定できます。タスクの割り当て状況は、実際に担当している件数と遅れ、担当依頼中を分けて出します。',
+      steps:['名前をクリックすると、その人で絞り込んだボードが出ます。','「セクションを追加」でセクションとリーダーを作れます（マネージャーのみ）。','「所属・役割を設定」で自分のセクションと役割を付け替えられます。','ボード等の「自分のセクション」で、自分のセクションの担当分だけに絞れます。','「全員に戻す」で絞り込みを解除できます。']},
+  en:{body:"The org chart shows each section with its leader and the members under them. Only people with the Manager role create or edit sections. Everyone else sets their own membership (several sections allowed) and role in each. Task assignments show assigned count, overdue, and assignment-pending separately.",
+      steps:['Click a name to see the board filtered to them.','Add section creates a section and its leader (managers only).','Set section & role changes your own sections and roles.','My section on the board filters to your section\'s work.','Show everyone clears the filter.']}},
  decisions:{
   ja:{body:'サーバー内のスレッドが議題として並びます。会話から拾うのではなく、スレッドそのものが基準です。個人の未完了タスクにはしません。',
       steps:['タイトルをクリックすると、説明と画像がポップアップで出ます。','「議題を作成」でDiscordにスレッドを作れます（ログインが必要）。','「解決」「ボツとしてマーク」で振り分け、「復活させる」で進行中に戻せます。']},
@@ -732,69 +753,148 @@ function loginBanner(){
     : `<span class="muted">${t.loginPending}</span>`;
   return `<section class="loginbar"><span>${t.loginHint}</span> ${btn}</section>`;
 }
-// Org chart: the circle at the top, one branch per role, members
-// under their role. Everyone is listed the same way -- having no
-// open ticket right now does not move a person into an "other"
-// bucket (Welt / ろんや / 神埼そらん were split off that way; their
-// tickets are simply all done). Roles live only in this app and
-// are set/updated by logged-in server members.
+// Org chart: section -> section leader -> members. Each section is
+// a branch: the section name, its leader under it, then the members
+// under the leader, each with their role within that section. A
+// person may belong to several sections and appears in each.
+// People in no section sit in a final セクション未所属 branch --
+// everyone is listed the same way, having no open ticket right now
+// does not split anyone off. Creating/editing sections is for
+// holders of the Discord マネージャー role only; everyone else
+// sets only their own assignments. All of it lives only in this
+// app, never synced to Bnder or Discord.
+const isManager=()=>!!(AUTH&&AUTH.authenticated&&AUTH.is_manager);
+const managerBtn=html=>isManager()?html
+  :`<span class="dis-wrap" data-tip="${esc(canEdit()?T[LANG].managerOnly:T[LANG].loginRequired)}">${html.replace('<button','<button disabled')}</span>`;
+const orgEditBtn=(e,html)=>(isManager()
+    ||(canEdit()&&meId()&&String(e.discord_id||'')===meId()))?html
+  :`<span class="dis-wrap" data-tip="${esc(canEdit()?T[LANG].ownOnly:T[LANG].loginRequired)}">${html.replace('<button','<button disabled')}</span>`;
 function orgChartCard(){
-  const t=T[LANG], roster=DATA.member_roster||[];
-  if(!roster.length) return '';
-  const groups=new Map();
-  for(const e of roster){
-    const role=(e.role||'').trim();
-    if(!groups.has(role)) groups.set(role,[]);
-    groups.get(role).push(e);
-  }
-  const roles=[...groups.keys()].filter(Boolean).sort();
-  if(groups.has('')) roles.push('');
-  const memberBox=e=>`<div class="org-member">`
+  const t=T[LANG], roster=DATA.member_roster||[], sections=DATA.sections||[];
+  if(!roster.length&&!sections.length) return '';
+  const byKey=new Map(roster.map(e=>[String(e.discord_id||('name:'+e.name)),e]));
+  const roleIn=(e,secId)=>secId?((e.section_roles||{})[secId]||''):(e.role||'');
+  const memberBox=(e,secId)=>`<div class="org-member">`
     +personLink(e.name,e.discord_id)
     +(meId()&&String(e.discord_id||'')===meId()?` <span class="muted">(${t.you})</span>`:'')
-    +editBtn(`<button type="button" class="org-edit" data-name="${esc(e.name)}" data-id="${esc(e.discord_id||'')}" data-role="${esc(e.role||'')}" onclick="openRoleEditor(this)">${t.editRole}</button>`)
+    +(roleIn(e,secId)?` <span class="org-member-role">${esc(roleIn(e,secId))}</span>`:'')
+    +orgEditBtn(e,`<button type="button" class="org-edit" data-name="${esc(e.name)}" data-id="${esc(e.discord_id||'')}" onclick="openMemberOrgEditor(this)">${t.editMemberOrg}</button>`)
     +'</div>';
-  const branch=role=>`<div class="org-branch">
-      <div class="org-role">${esc(role||t.roleUnset)}</div>
-      <div class="org-members">${groups.get(role).map(memberBox).join('')}</div>
+  const branch=sec=>{
+    const members=roster.filter(e=>(e.section_ids||[]).includes(sec.id));
+    const leader=sec.leader
+      ? (byKey.get(String(sec.leader.discord_id||('name:'+sec.leader.name)))
+         ||{name:sec.leader.name,discord_id:sec.leader.discord_id,section_roles:{}})
+      : null;
+    const rest=members.filter(e=>!leader
+      ||String(e.discord_id||('name:'+e.name))
+        !==String(leader.discord_id||('name:'+leader.name)));
+    return `<div class="org-branch">
+      <div class="org-section"><span>${esc(sec.name)}</span>`
+      +managerBtn(`<button type="button" class="org-edit" data-id="${esc(sec.id)}" onclick="openSectionEditor(this)">${t.editSection}</button>`)
+      +`</div>
+      <div class="org-leader"><span class="org-leader-label">${t.leader}</span>`
+      +(leader?personLink(leader.name,leader.discord_id)
+               +(roleIn(leader,sec.id)?` <span class="org-member-role">${esc(roleIn(leader,sec.id))}</span>`:'')
+             :`<span class="muted">${t.leaderUnset}</span>`)
+      +`</div>
+      <div class="org-members">${rest.map(e=>memberBox(e,sec.id)).join('')}</div>
     </div>`;
+  };
+  const unassigned=roster.filter(e=>!(e.section_ids||[]).length);
+  const unassignedBranch=unassigned.length?`<div class="org-branch">
+      <div class="org-section org-section-none"><span>${t.unassignedSection}</span></div>
+      <div class="org-members org-members-plain">${unassigned.map(e=>memberBox(e,null)).join('')}</div>
+    </div>`:'';
   return `<section class="card" id="members"><h2>${t.orgChart}</h2>
+    <div class="tform-actions">${managerBtn(`<button type="button" class="primary" onclick="openSectionEditor()">+ ${t.addSection}</button>`)}</div>
     <div class="org"><div class="org-root">${esc((DATA.circle_name&&(LANG==='en'?(DATA.circle_name.name_en||DATA.circle_name.name):DATA.circle_name.name))||t.members)}</div>
-    <div class="org-branches">${roles.map(branch).join('')}</div></div></section>`;
+    <div class="org-branches">${sections.map(branch).join('')}${unassignedBranch}</div></div></section>`;
 }
-function openRoleEditor(btn){
+function openMemberOrgEditor(btn){
   const t=T[LANG], name=btn.dataset.name, id=btn.dataset.id||'';
-  const known=[...new Set((DATA.member_roster||[]).map(e=>(e.role||'').trim()).filter(Boolean))].sort();
-  openModal(`<div class="detail-head"><h2>${esc(name)} — ${t.role}</h2></div>
-  <form id="roleForm" class="tform">
-    <label>${t.role}<input name="role" maxlength="60" list="roleList"
-      placeholder="${esc(t.rolePlaceholder)}" value="${esc(btn.dataset.role||'')}"></label>
+  const entry=(DATA.member_roster||[]).find(e=>String(e.discord_id||'')===id&&id)
+    ||(DATA.member_roster||[]).find(e=>e.name===name)||{};
+  const mine=new Set(entry.section_ids||[]);
+  const known=[...new Set((DATA.member_roster||[])
+    .flatMap(e=>[e.role||'',...Object.values(e.section_roles||{})])
+    .map(r=>(r||'').trim()).filter(Boolean))].sort();
+  openModal(`<div class="detail-head"><h2>${esc(name)} — ${t.section} / ${t.role}</h2></div>
+  <form id="memberOrgForm" class="tform">
+    ${(DATA.sections||[]).map(sec=>`<label class="org-assign">
+      <input type="checkbox" name="sec_${esc(sec.id)}"${mine.has(sec.id)?' checked':''}> ${esc(sec.name)}
+      <input name="role_${esc(sec.id)}" maxlength="60" list="roleList"
+        placeholder="${esc(t.roleInSection)}" value="${esc((entry.section_roles||{})[sec.id]||'')}"></label>`).join('')
+      ||`<p class="muted">${t.none}</p>`}
     <datalist id="roleList">${known.map(r=>`<option value="${esc(r)}">`).join('')}</datalist>
     <div class="tform-actions">
       <button type="submit" class="primary">${t.savePlain}</button>
-      <button type="button" id="roleClear">${t.clearRole}</button>
       <button type="button" onclick="closeDetail()">${t.close}</button></div>
-    <p id="roleResult" class="muted"></p>
+    <p id="memberOrgResult" class="muted"></p>
   </form>`);
-  const submit=async role=>{
-    const out=$('#roleResult');
+  $('#memberOrgForm').onsubmit=async ev=>{
+    ev.preventDefault();
+    const out=$('#memberOrgResult'), f=ev.target;
+    const assignments=(DATA.sections||[])
+      .filter(sec=>f['sec_'+sec.id]&&f['sec_'+sec.id].checked)
+      .map(sec=>({section_id:sec.id,role:f['role_'+sec.id].value.trim()}));
     try{
-      await apiPost('/api/members/role',{discord_id:id,name,role});
+      await apiPost('/api/members/section',{discord_id:id,name,assignments});
       closeDetail(); await reloadData();
     }catch(e){ if(out) out.textContent=t.failed+': '+e.message; }
   };
-  $('#roleForm').onsubmit=async ev=>{
+}
+function openSectionEditor(btn){
+  const t=T[LANG];
+  const sec=btn?(DATA.sections||[]).find(s=>String(s.id)===btn.dataset.id):null;
+  const leaderId=sec&&sec.leader?String(sec.leader.discord_id||''):'';
+  openModal(`<div class="detail-head"><h2>${sec?t.editSection:t.addSection}</h2></div>
+  <form id="sectionForm" class="tform">
+    <label>${t.sectionName}<input name="name" maxlength="60" required
+      placeholder="${esc(t.sectionPlaceholder)}" value="${esc(sec?sec.name:'')}"></label>
+    <label>${t.leader}<select name="leader_discord_id">
+      <option value=""${leaderId?'':' selected'}>${t.leaderUnset}</option>
+      ${assigneeOptions(leaderId?[leaderId]:[])}
+    </select></label>
+    <div class="tform-actions">
+      <button type="submit" class="primary">${t.savePlain}</button>
+      ${sec?`<button type="button" id="sectionDelete">${t.deleteSection}</button>`:''}
+      <button type="button" onclick="closeDetail()">${t.close}</button></div>
+    <p id="sectionResult" class="muted"></p>
+  </form>`);
+  const out=$('#sectionResult');
+  $('#sectionForm').onsubmit=async ev=>{
     ev.preventDefault();
-    await submit(ev.target.role.value.trim());
+    const f=ev.target, lid=f.leader_discord_id.value;
+    const leader=(DATA.member_roster||[]).find(e=>String(e.discord_id||'')===lid);
+    try{
+      await apiPost(sec?'/api/sections/'+sec.id:'/api/sections',
+        {name:f.name.value.trim(),leader_discord_id:lid,
+         leader_name:leader?leader.name:''});
+      closeDetail(); await reloadData();
+    }catch(e){ if(out) out.textContent=t.failed+': '+e.message; }
   };
-  $('#roleClear').onclick=async ()=>{ await submit(''); };
+  const del=$('#sectionDelete');
+  if(del) del.onclick=async ()=>{
+    if(!confirm(t.confirmDeleteSection)) return;
+    try{
+      await apiPost('/api/sections/'+sec.id+'/delete',{});
+      closeDetail(); await reloadData();
+    }catch(e){ if(out) out.textContent=t.failed+': '+e.message; }
+  };
 }
 function filterChips(){
   const t=T[LANG];
   const filters=[['all',t.fAll],['overdue',t.fOverdue],['soon',t.fSoon],['unassigned',t.fUnassigned],['nodate',t.fNoDate]];
   const memberBar=(SCOPE==='team'&&(MEMBER||MEMBER_ID))
     ? `<p class="sub member-filter">${esc(MEMBER)}${t.filteredBy} <button type="button" class="btn-small" onclick="clearMember()">× ${t.clear}</button></p>` : '';
-  return memberBar+`<div class="chips">${filters.map(([f,label])=>`<button class="chip ${FILTER===f?'on':''}" onclick="setFilter('${f}')">${label}</button>`).join('')}</div>`;
+  const sections=SCOPE==='team'?(DATA.sections||[]):[];
+  const sectionChips=sections.length?`<div class="chips">`
+    +`<button class="chip ${!SECTION_FILTER?'on':''}" onclick="setSectionFilter('')">${t.allSections}</button>`
+    +(mySectionIds().length?`<button class="chip ${SECTION_FILTER==='mine'?'on':''}" onclick="setSectionFilter('mine')">${t.mySection}</button>`:'')
+    +sections.map(sec=>`<button class="chip ${SECTION_FILTER===String(sec.id)?'on':''}" onclick="setSectionFilter('${sec.id}')">${esc(sec.name)}</button>`).join('')
+    +'</div>':'';
+  return memberBar+sectionChips+`<div class="chips">${filters.map(([f,label])=>`<button class="chip ${FILTER===f?'on':''}" onclick="setFilter('${f}')">${label}</button>`).join('')}</div>`;
 }
 function pageBoard(list){
   const t=T[LANG];
