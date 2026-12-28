@@ -440,6 +440,20 @@ body.org-dragging-section .org-insert-root{width:min(560px,92%)}
   header{padding:12px 14px 8px} main{padding:8px 14px 48px}
   .priority{position:static}
 }
+
+/* Required mark, invalid field, shake, confirm popup */
+.req-mark{color:var(--accent);font-weight:700;font-size:11.5px;white-space:nowrap}
+.field-invalid{border-color:var(--accent)!important;background:#fbeae6!important;outline:1px solid var(--accent)}
+.shake{animation:pt-shake .45s ease-in-out}
+@keyframes pt-shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-6px)}30%{transform:translateX(6px)}45%{transform:translateX(-5px)}60%{transform:translateX(5px)}75%{transform:translateX(-3px)}90%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+dialog#confirmDlg{border:2px solid var(--ink);border-radius:0;background:var(--paper);
+  color:var(--ink);max-width:440px;width:calc(100% - 32px);padding:22px 24px;
+  position:fixed;inset:0;margin:auto;height:fit-content;z-index:10000}
+dialog#confirmDlg::backdrop{background:rgba(27,24,21,.45)}
+.confirm-msg{margin:0 0 18px;line-height:1.65}
+dialog#confirmDlg .tform-actions{justify-content:flex-end}
+.comment-label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
 </style></head><body>
 <header><h1>project-tracker</h1><span class="circle" id="circleName"></span>
 <button id="langBtn" type="button" data-tip="Language / 言語" aria-label="Language / 言語"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg><span id="langLabel">English</span></button>
@@ -454,13 +468,14 @@ body.org-dragging-section .org-insert-root{width:min(560px,92%)}
 <span id="buildStamp"></span>
 </footer>
 <dialog id="detail" aria-label="チケット"></dialog>
+<dialog id="confirmDlg" aria-label="確認"></dialog>
 <script>
 (function(){
   // GitHub Pages sends Cache-Control: max-age=600 and a Discord
   // Activity cannot be reloaded, so an unversioned app.js kept
   // serving the previous build. Ask version.json without cache
   // and load exactly that app.js; bump version.json on deploy.
-  var BUILD='202612281742';
+  var BUILD='202612281744';
   window.PROJECT_TRACKER_BUILD=BUILD;
   var done=false;
   function load(v){

@@ -132,12 +132,12 @@ const T={
      topics:'次の作業',board:'ボード',load:'タスクの割り当て状況',loadLegend:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明　書類＝担当依頼中',loadLegendNoWaiting:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明',filteredBy:'で絞り込み中',
      colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',colDone:'完了',reopen:'戻す',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
-     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'編集や「自分の作業」は、DiscordのActivityから開くと自動で認証されて使えます。ブラウザでは閲覧のみです。',activityAuthing:'Discordで自動認証しています…',activityAuthFailed:'Discordでの自動認証に失敗しました。閲覧のみになっています。',activityRetry:'再試行',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集はDiscordのActivityから開いてください（このサーバーのメンバーとして自動で認証されます）',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discForum:'拾うフォーラム',discForumSet:'設定',adminOnly:'この設定は管理者ロールを持つ人だけが変更できます',adminOnlyServerAdmin:'管理者ロールが無いため、この設定はサーバー管理者だけが変更できます',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能はDiscordのActivityから開いたときに使えます（自動で認証されます）',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',managerOnlyServerAdmin:'マネージャーロールが無いため、セクションの作成・編集はサーバー管理者だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',allProjects:'全プロジェクト',noProject:'（プロジェクト未設定）',project:'プロジェクト',projectNote:'このチケットが属するプロジェクトです。Bnderと連携したプロジェクトを選ぶと、Bnder側のタスクもそのプロジェクトへ移ります。連携していないプロジェクトは、このアプリ上の分類だけです。',addProject:'プロジェクトを追加',editProject:'プロジェクトを編集',projectName:'プロジェクト名',projectDeadline:'プロジェクトの期限（任意）',saveProject:'プロジェクトを保存',projectSaved:'プロジェクトを保存しました',projectManagerOnly:'プロジェクトの作成・編集はマネージャーロールを持つ人だけが行えます',projectManagerOnlyServerAdmin:'マネージャーロールが無いため、プロジェクトの作成・編集はサーバー管理者だけが行えます',startWork:'進行中にする',backTodo:'未着手に戻す',requiredNote:'＊は必須項目です',requiredMissing:'必須項目が未入力です',sectionUnset:'（未設定）',sectionNote:'このチケットの作業のセクションです（このアプリ上だけの設定で、Bnderには送られません）。セクションで絞り込むと、そのセクションの作業だけが出ます。',inTaskFilter:'ボードの絞り込みに出す（作業のセクション）',adoptSections:'このセクションの下に移す（中間セクションにする）',moveLeft:'左へ並び替え',moveRight:'右へ並び替え',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）',dropBetween:'ここに入れる（%sの下）',dropTop:'ここに入れる（最上位）',currentHere:'現在ここ'},
+     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'編集や「自分の作業」は、DiscordのActivityから開くと自動で認証されて使えます。ブラウザでは閲覧のみです。',activityAuthing:'Discordで自動認証しています…',activityAuthFailed:'Discordでの自動認証に失敗しました。閲覧のみになっています。',activityRetry:'再試行',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集はDiscordのActivityから開いてください（このサーバーのメンバーとして自動で認証されます）',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discForum:'拾うフォーラム',discForumSet:'設定',adminOnly:'この設定は管理者ロールを持つ人だけが変更できます',adminOnlyServerAdmin:'管理者ロールが無いため、この設定はサーバー管理者だけが変更できます',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能はDiscordのActivityから開いたときに使えます（自動で認証されます）',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',managerOnlyServerAdmin:'マネージャーロールが無いため、セクションの作成・編集はサーバー管理者だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',allProjects:'全プロジェクト',noProject:'（プロジェクト未設定）',project:'プロジェクト',projectNote:'このチケットが属するプロジェクトです。Bnderと連携したプロジェクトを選ぶと、Bnder側のタスクもそのプロジェクトへ移ります。連携していないプロジェクトは、このアプリ上の分類だけです。',addProject:'プロジェクトを追加',editProject:'プロジェクトを編集',projectName:'プロジェクト名',projectDeadline:'プロジェクトの期限（任意）',saveProject:'プロジェクトを保存',projectSaved:'プロジェクトを保存しました',projectManagerOnly:'プロジェクトの作成・編集はマネージャーロールを持つ人だけが行えます',projectManagerOnlyServerAdmin:'マネージャーロールが無いため、プロジェクトの作成・編集はサーバー管理者だけが行えます',startWork:'進行中にする',backTodo:'未着手に戻す',requiredMark:'*必須',requiredMissing:'必須項目が未入力です',confirmClose:'保存していない変更があります。閉じますか？',discardClose:'閉じる',cancel:'戻る',confirmDeletePersonal:'この個人タスクを削除します。よろしいですか？',dateOrder:'終了日は開始日以降にしてください',sectionUnset:'（未設定）',sectionNote:'このチケットの作業のセクションです（このアプリ上だけの設定で、Bnderには送られません）。セクションで絞り込むと、そのセクションの作業だけが出ます。',inTaskFilter:'ボードの絞り込みに出す（作業のセクション）',adoptSections:'このセクションの下に移す（中間セクションにする）',moveLeft:'左へ並び替え',moveRight:'右へ並び替え',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）',dropBetween:'ここに入れる（%sの下）',dropTop:'ここに入れる（最上位）',currentHere:'現在ここ'},
  en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a Circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could Not Load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone (dashed line = its date)',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal Tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Task Assignments',loadLegend:'Ticket = assigned, circled ! = overdue, circled ? = no due date, document = assignment pending',loadLegendNoWaiting:'Ticket = assigned, circled ! = overdue, circled ? = no due date',filteredBy:'Showing only ',
      colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',colDone:'Done',reopen:'Reopen',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
-     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Open this from the Discord Activity to be authenticated automatically for editing and My Work. In a browser this page is view-only.',activityAuthing:'Authenticating with Discord…',activityAuthFailed:'Discord authentication failed. This page is view-only.',activityRetry:'Retry',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New Ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Open this from the Discord Activity to edit (you are authenticated automatically as a member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees',addSubAssignee:'Add sub assignee',removeSubAssignee:'Remove this sub assignee',selectPerson:'(Select a person)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add Subtask',help:'Help',helpTitle:'What You Can Do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open Topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discForum:'Forum to Pull From',discForumSet:'Settings',adminOnly:'Only holders of the admin role can change this setting',adminOnlyServerAdmin:'There is no admin role, so only server administrators can change this setting',createTopic:'Create Topic',topicTitle:'Thread title',topicImage:'Image (optional)',createTopicBtn:'Create thread',openInDiscord:'Open in Discord',loginRequired:'Open this from the Discord Activity to use this feature (you are authenticated automatically)',orgChart:'Organization Chart',role:'Role',roleUnset:'No role yet',editRole:'Set role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear role',section:'Section',leader:'Leader',leaderUnset:'No leader yet',addSection:'Add Section',editSection:'Edit Section',sectionName:'Section name',sectionPlaceholder:'e.g. Script section',noSection:'(No section)',unassignedSection:'No section',deleteSection:'Delete section',confirmDeleteSection:'Delete this section? Its members become unassigned.',editMemberOrg:'Set section & role',roleInSection:'Role in section',managerOnly:'Only people with the Manager role can create or edit sections',managerOnlyServerAdmin:'There is no Manager role, so only server administrators can create or edit sections',ownOnly:'You can only set your own assignments',mySection:'My section',allSections:'All sections',allProjects:'All Projects',noProject:'(No project)',project:'Project',projectNote:'The project this ticket belongs to. Choosing a project linked to Bnder also moves the Bnder task there; an unlinked project is classification in this app only.',addProject:'Add Project',editProject:'Edit Project',projectName:'Project name',projectDeadline:'Project deadline (optional)',saveProject:'Save Project',projectSaved:'Project saved',projectManagerOnly:'Only people with the Manager role can create or edit projects',projectManagerOnlyServerAdmin:'There is no Manager role, so only server administrators can create or edit projects',startWork:'Start',backTodo:'Back to To do',requiredNote:'* Required',requiredMissing:'Required fields are missing',sectionUnset:'(Not set)',sectionNote:'The section this work belongs to (only in this app, not sent to Bnder). Filtering by a section shows only that section\'s work.',inTaskFilter:'Show in board filter (work section)',adoptSections:'Move under this section (make it an intermediate section)',moveLeft:'Move left',moveRight:'Move right',addMilestone:'Add Milestone',editMilestone:'Edit Milestone',milestoneName:'Name',date:'Date',askedOf:'Who',actions:'Actions',rolesOf:'Roles',seeBoard:'See on board',stepDown:'Step down as leader',representative:'Representative',representativeUnset:'No representative yet',subsection:'Subsection',addSubsection:'Add Subsection',parentSection:'Parent section',noParent:'(No parent = section)',dropBetween:'Drop here (under %s)',dropTop:'Drop here (top level)',currentHere:'already here'}};
+     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Open this from the Discord Activity to be authenticated automatically for editing and My Work. In a browser this page is view-only.',activityAuthing:'Authenticating with Discord…',activityAuthFailed:'Discord authentication failed. This page is view-only.',activityRetry:'Retry',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New Ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Open this from the Discord Activity to edit (you are authenticated automatically as a member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees',addSubAssignee:'Add sub assignee',removeSubAssignee:'Remove this sub assignee',selectPerson:'(Select a person)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add Subtask',help:'Help',helpTitle:'What You Can Do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open Topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discForum:'Forum to Pull From',discForumSet:'Settings',adminOnly:'Only holders of the admin role can change this setting',adminOnlyServerAdmin:'There is no admin role, so only server administrators can change this setting',createTopic:'Create Topic',topicTitle:'Thread title',topicImage:'Image (optional)',createTopicBtn:'Create thread',openInDiscord:'Open in Discord',loginRequired:'Open this from the Discord Activity to use this feature (you are authenticated automatically)',orgChart:'Organization Chart',role:'Role',roleUnset:'No role yet',editRole:'Set role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear role',section:'Section',leader:'Leader',leaderUnset:'No leader yet',addSection:'Add Section',editSection:'Edit Section',sectionName:'Section name',sectionPlaceholder:'e.g. Script section',noSection:'(No section)',unassignedSection:'No section',deleteSection:'Delete section',confirmDeleteSection:'Delete this section? Its members become unassigned.',editMemberOrg:'Set section & role',roleInSection:'Role in section',managerOnly:'Only people with the Manager role can create or edit sections',managerOnlyServerAdmin:'There is no Manager role, so only server administrators can create or edit sections',ownOnly:'You can only set your own assignments',mySection:'My section',allSections:'All sections',allProjects:'All Projects',noProject:'(No project)',project:'Project',projectNote:'The project this ticket belongs to. Choosing a project linked to Bnder also moves the Bnder task there; an unlinked project is classification in this app only.',addProject:'Add Project',editProject:'Edit Project',projectName:'Project name',projectDeadline:'Project deadline (optional)',saveProject:'Save Project',projectSaved:'Project saved',projectManagerOnly:'Only people with the Manager role can create or edit projects',projectManagerOnlyServerAdmin:'There is no Manager role, so only server administrators can create or edit projects',startWork:'Start',backTodo:'Back to To do',requiredMark:'*Required',requiredMissing:'Required fields are missing',confirmClose:'You have unsaved changes. Close anyway?',discardClose:'Close',cancel:'Back',confirmDeletePersonal:'Delete this personal task?',dateOrder:'The end date must be on or after the start date',sectionUnset:'(Not set)',sectionNote:'The section this work belongs to (only in this app, not sent to Bnder). Filtering by a section shows only that section\'s work.',inTaskFilter:'Show in board filter (work section)',adoptSections:'Move under this section (make it an intermediate section)',moveLeft:'Move left',moveRight:'Move right',addMilestone:'Add Milestone',editMilestone:'Edit Milestone',milestoneName:'Name',date:'Date',askedOf:'Who',actions:'Actions',rolesOf:'Roles',seeBoard:'See on board',stepDown:'Step down as leader',representative:'Representative',representativeUnset:'No representative yet',subsection:'Subsection',addSubsection:'Add Subsection',parentSection:'Parent section',noParent:'(No parent = section)',dropBetween:'Drop here (under %s)',dropTop:'Drop here (top level)',currentHere:'already here'}};
 // Bnder task number in front of the title, Lychee Redmine style:
 // "#29 第1話の脚本製作". Unlinked tickets have no number yet.
 const num=t=>t&&t.bnder_task_id?'#'+t.bnder_task_id+' ':'';
@@ -463,10 +463,10 @@ function board(list){
     return `<div class="col"${canEdit()?` ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropOnColumn(event,'${key}')"` :''}><h4>${label} <span class="n">${cards.length}</span></h4>`+
       cards.map(t=>{const depth=depthOf(t);
         const tags=key==='done'?[]:nextTags(t);
-        const actions=key==='done'
-          ? editBtn(`<button type="button" class="btn-small" onclick="event.stopPropagation();setTicketStatus(${t.id},'todo')">${T[LANG].reopen}</button>`)
-          : editBtn(`<button type="button" class="btn-small" onclick="event.stopPropagation();setTicketStatus(${t.id},'${key==='todo'?'in_progress':'todo'}')">${key==='todo'?T[LANG].startWork:T[LANG].backTodo}</button>`)
-            +' '+editBtn(`<button type="button" class="btn-small" onclick="event.stopPropagation();setTicketStatus(${t.id},'done')">${T[LANG].complete}</button>`);
+        // Card button is complete only; other status changes
+        // happen in the ticket popup (or by dragging columns).
+        const actions=key==='done'?''
+          : editBtn(`<button type="button" class="btn-small" onclick="event.stopPropagation();setTicketStatus(${t.id},'done')">${T[LANG].complete}</button>`);
         return `<div class="kcard" role="button" tabindex="0" onclick="openDetail(${t.id})" onkeydown="if(event.key==='Enter')openDetail(${t.id})" style="margin-left:${depth*14}px"${dragAttrs(t.id)}><span class="t">${depth?'↳ ':''}${esc(titleOf(t))}</span>
         <span class="meta">${people(t)}${childrenLabel(t)?' ・ '+childrenLabel(t):''}</span>
         ${parentLabel(t)?`<span class="meta">${parentLabel(t)}</span>`:''}
@@ -648,6 +648,108 @@ function timeline(list,showMilestones){
    +'</div>';
 }
 
+
+// ---- Required fields & confirmations (2026-12-28 instruction) ----
+// Required labels carry a red *必須 mark. Trying to save with a
+// required field unfilled shakes that field and turns its input
+// area red instead of the browser's native bubble (forms carry
+// novalidate). Deleting, and closing a popup with unsaved
+// changes, ask in an in-app confirm popup.
+const reqMark=()=>` <span class="req-mark">${T[LANG].requiredMark}</span>`;
+function shakeField(el){
+  if(!el) return;
+  el.classList.remove('shake'); void el.offsetWidth;
+  el.classList.add('shake');
+  setTimeout(()=>el.classList.remove('shake'),600);
+}
+function markInvalid(el,bad){
+  el.classList.toggle('field-invalid',!!bad);
+  if(bad) el.setAttribute('aria-invalid','true');
+  else el.removeAttribute('aria-invalid');
+}
+// Validate a form's [required] fields (plus any extra fields the
+// caller names). Unfilled fields go red and shake; the first one
+// takes focus. Returns true when everything is filled.
+function validateRequired(form,extra){
+  if(!form) return true;
+  const fields=[...form.querySelectorAll('[required]:not([disabled])'),
+    ...(extra||[])];
+  const bad=[];
+  for(const el of fields){
+    const empty=el.type==='checkbox'?!el.checked:!String(el.value??'').trim();
+    markInvalid(el,empty);
+    if(empty) bad.push(el);
+  }
+  if(!bad.length) return true;
+  bad.forEach(shakeField);
+  bad[0].focus({preventScroll:false});
+  return false;
+}
+// Clear the red mark as soon as a field is filled in.
+document.addEventListener('input',ev=>{
+  const el=ev.target;
+  if(el.classList&&el.classList.contains('field-invalid')
+     &&String(el.value??'').trim()) markInvalid(el,false);
+});
+document.addEventListener('change',ev=>{
+  const el=ev.target;
+  if(el.classList&&el.classList.contains('field-invalid')
+     &&String(el.value??'').trim()) markInvalid(el,false);
+});
+// In-app confirm popup (a second dialog, so it can sit above the
+// ticket popup). Resolves true only when the OK button is used;
+// Esc, the backdrop and the cancel button all resolve false.
+function showConfirm(message,okLabel,danger){
+  return new Promise(resolve=>{
+    const d=$('#confirmDlg'), t=T[LANG];
+    d.innerHTML=`<p class="confirm-msg">${esc(message)}</p>
+      <div class="tform-actions">
+        <button type="button" class="confirm-cancel">${t.cancel}</button>
+        <button type="button" class="confirm-ok ${danger?'danger':'primary'}">${esc(okLabel||t.close)}</button>
+      </div>`;
+    let done=false;
+    const finish=v=>{if(done)return;done=true;if(d.open)d.close();resolve(v);};
+    d.querySelector('.confirm-cancel').onclick=()=>finish(false);
+    d.querySelector('.confirm-ok').onclick=()=>finish(true);
+    d.oncancel=ev=>{ev.preventDefault();finish(false);};
+    d.onclick=ev=>{
+      const r=d.getBoundingClientRect();
+      if(ev.clientX<r.left||ev.clientX>r.right
+         ||ev.clientY<r.top||ev.clientY>r.bottom) finish(false);
+    };
+    d.showModal();
+    d.querySelector('.confirm-cancel').focus({preventScroll:true});
+  });
+}
+// Unsaved-changes tracking for the popup: snapshot every control
+// when the popup opens, compare when something tries to close or
+// replace it. Programmatic fills (project editor) refresh their
+// own baseline entries so they do not count as user edits.
+let MODAL_BASELINE=null;
+const controlValue=el=>el.type==='checkbox'||el.type==='radio'
+  ?String(el.checked)
+  :el.type==='file'?String((el.files&&el.files[0]&&el.files[0].name)||'')
+  :String(el.value??'');
+const modalControls=()=>{const d=$('#detail');
+  return d?[...d.querySelectorAll('input,select,textarea')]:[];};
+function snapshotModal(){
+  MODAL_BASELINE=new Map(modalControls().map(el=>[el,controlValue(el)]));
+}
+function modalDirty(){
+  const d=$('#detail');
+  if(!d||!d.open||!MODAL_BASELINE) return false;
+  const controls=modalControls();
+  if(controls.length!==MODAL_BASELINE.size) return true;
+  return controls.some(el=>!MODAL_BASELINE.has(el)
+    ||MODAL_BASELINE.get(el)!==controlValue(el));
+}
+// Ask before discarding unsaved popup edits. Resolves true when
+// it is safe to close/replace the popup.
+async function confirmDiscard(){
+  if(!modalDirty()) return true;
+  return showConfirm(T[LANG].confirmClose,T[LANG].discardClose,false);
+}
+
 // Clicking a project's milestone line: the date at the click
 // position becomes the new milestone's initial date.
 function milestoneLineClick(ev,projectId,min,max){
@@ -668,9 +770,9 @@ function closeMilestoneChip(){
   document.removeEventListener('keydown',msChipKey,true);
 }
 function msChipOutside(ev){
-  if(MS_CHIP&&!MS_CHIP.contains(ev.target)) closeMilestoneChip();
+  if(MS_CHIP&&!MS_CHIP.contains(ev.target)&&MS_CHIP._requestClose) MS_CHIP._requestClose();
 }
-function msChipKey(ev){ if(ev.key==='Escape') closeMilestoneChip(); }
+function msChipKey(ev){ if(ev.key==='Escape'&&MS_CHIP&&MS_CHIP._requestClose) MS_CHIP._requestClose(); }
 function openMilestoneEditor(id,projectId,date,ev){
   const t=T[LANG];
   const m=id?(DATA.milestones||[]).find(x=>x.id===id):null;
@@ -679,12 +781,12 @@ function openMilestoneEditor(id,projectId,date,ev){
   closeMilestoneChip(); hideTip();
   const chip=document.createElement('div');
   chip.className='ms-edit-chip';
-  chip.innerHTML=`<form id="milestoneForm">
+  chip.innerHTML=`<form id="milestoneForm" novalidate>
     <div class="ms-edit-head"><span>◆ ${m?t.editMilestone:t.addMilestone}</span>
       <button type="button" class="ms-edit-close" aria-label="${esc(t.close)}">×</button></div>
-    <label>${t.milestoneName}<input name="name" maxlength="32" required
+    <label><span>${t.milestoneName}${reqMark()}</span><input name="name" maxlength="32" required
       value="${esc(m?m.name:'')}"></label>
-    <label>${t.date}<input name="date" type="date" required
+    <label><span>${t.date}${reqMark()}</span><input name="date" type="date" required
       value="${esc(m?m.date:(date||today()))}"></label>
     <div class="tform-actions">
       <button type="submit" class="primary">${t.savePlain}</button>
@@ -699,8 +801,18 @@ function openMilestoneEditor(id,projectId,date,ev){
   const w=chip.offsetWidth, h=chip.offsetHeight;
   chip.style.left=Math.max(8,Math.min(cx-w/2,innerWidth-w-8))+'px';
   chip.style.top=(cy-h-12>=8?cy-h-12:Math.min(cy+14,innerHeight-h-8))+'px';
-  chip.querySelector('.ms-edit-close').onclick=closeMilestoneChip;
-  chip.querySelector('.ms-edit-cancel').onclick=closeMilestoneChip;
+  const chipBaseline=[...chip.querySelectorAll('input')]
+    .map(el=>controlValue(el)).join('\n');
+  const requestCloseChip=async()=>{
+    const now=[...chip.querySelectorAll('input')]
+      .map(el=>controlValue(el)).join('\n');
+    if(now!==chipBaseline
+       &&!await showConfirm(t.confirmClose,t.discardClose,false)) return;
+    closeMilestoneChip();
+  };
+  chip.querySelector('.ms-edit-close').onclick=requestCloseChip;
+  chip.querySelector('.ms-edit-cancel').onclick=requestCloseChip;
+  chip._requestClose=requestCloseChip;
   document.addEventListener('mousedown',msChipOutside,true);
   document.addEventListener('keydown',msChipKey,true);
   const nameInput=chip.querySelector('input[name="name"]');
@@ -708,6 +820,7 @@ function openMilestoneEditor(id,projectId,date,ev){
   chip.querySelector('#milestoneForm').onsubmit=async e2=>{
     e2.preventDefault();
     const out=chip.querySelector('#milestoneResult'), f=e2.target;
+    if(!validateRequired(f)){out.textContent=t.requiredMissing;return;}
     try{
       await apiPost(m?'/api/milestones/'+m.id:'/api/milestones',
         {name:f.name.value.trim(),date:f.date.value,
@@ -855,14 +968,14 @@ const projectBtn=html=>isManager()?html
   :`<span class="dis-wrap" data-tip="${esc(canEdit()?projectManagerText():T[LANG].loginRequired)}">${html.replace('<button','<button disabled')}</span>`;
 function projectField(t,dis,required){
   const x=T[LANG];
-  return `<div class="sub-field"><span class="field-label">${x.project}${required?'＊':''} ${tip(x.projectNote)}</span>
+  return `<div class="sub-field"><span class="field-label">${x.project}${required?reqMark():''} ${tip(x.projectNote)}</span>
     <select name="project_id"${dis}${required?' required':''}>${projectOptions(t)}</select>
     <div class="tform-actions">
       ${projectBtn(`<button type="button" class="btn-small" onclick="toggleProjectEditor(this,'new')">+ ${x.addProject}</button>`)}
       ${projectBtn(`<button type="button" class="btn-small" onclick="toggleProjectEditor(this,'edit')">${x.editProject}</button>`)}
     </div>
     <div class="project-editor" hidden>
-      <label>${x.projectName}＊<input name="project_name" maxlength="32" onkeydown="if(event.key==='Enter'){event.preventDefault();saveProjectEditor(this);}"></label>
+      <label><span>${x.projectName}${reqMark()}</span><input name="project_name" maxlength="32" onkeydown="if(event.key==='Enter'){event.preventDefault();saveProjectEditor(this);}"></label>
       <label>${x.projectDeadline}<input type="date" name="project_deadline"></label>
       <div class="tform-actions">
         <button type="button" class="btn-small" onclick="saveProjectEditor(this)">${x.saveProject}</button>
@@ -889,6 +1002,9 @@ function toggleProjectEditor(btn,mode){
   }
   if(out)out.textContent='';
   ed.hidden=false;
+  // The programmatic fill is the new baseline, not a user edit.
+  if(MODAL_BASELINE) for(const el of [nameIn,dateIn])
+    MODAL_BASELINE.set(el,controlValue(el));
   nameIn.focus({preventScroll:true});
 }
 async function saveProjectEditor(el){
@@ -897,7 +1013,12 @@ async function saveProjectEditor(el){
   const out=ed.querySelector('.project-editor-result');
   const name=ed.querySelector('input[name="project_name"]').value.trim();
   const deadline=ed.querySelector('input[name="project_deadline"]').value||null;
-  if(!name){if(out)out.textContent=T[LANG].failed+': '+T[LANG].projectName;return;}
+  if(!name){
+    const nameIn=ed.querySelector('input[name="project_name"]');
+    markInvalid(nameIn,true); shakeField(nameIn);
+    nameIn.focus({preventScroll:false});
+    if(out)out.textContent=T[LANG].requiredMissing;return;
+  }
   const pid=ed.dataset.projectId||'';
   try{
     const data=await apiPost(pid?'/api/projects/'+encodeURIComponent(pid)+'/update':'/api/projects',
@@ -910,6 +1031,11 @@ async function saveProjectEditor(el){
     sel.innerHTML=projectOptions({project_id:chosen});
     sel.value=chosen;
     ed.hidden=true;
+    if(MODAL_BASELINE){
+      MODAL_BASELINE.set(sel,controlValue(sel));
+      for(const el of ed.querySelectorAll('input'))
+        MODAL_BASELINE.set(el,controlValue(el));
+    }
     const res=f.querySelector('#formResult');
     if(res)res.textContent=data.warning||T[LANG].projectSaved;
   }catch(e){if(out)out.textContent=T[LANG].failed+': '+e.message;}
@@ -928,17 +1054,16 @@ function ticketForm(t,waitingId,forceNew,childrenHtml){
   // section, parent and description stay optional. Editing an
   // existing ticket only requires the title, so legacy tickets
   // without dates/project can still be edited.
-  const req=isNew?' required':'', mark=isNew?'＊':'';
-  return `<form id="ticketForm" class="tform" data-waiting="${waitingId||''}">
-    ${isNew?`<p class="muted">${x.requiredNote}</p>`:''}
-    <label>${x.title}＊<input name="title" required maxlength="1250" value="${esc(t.title)}"${dis}></label>
+  const req=isNew?' required':'', mark=isNew?reqMark():'';
+  return `<form id="ticketForm" class="tform" novalidate data-waiting="${waitingId||''}">
+    <label><span>${x.title}${reqMark()}</span><input name="title" required maxlength="1250" value="${esc(t.title)}"${dis}></label>
     <label>${x.status}<select name="status"${dis}>
       ${[['todo',x.stTodo],['in_progress',x.stDoing],['done',x.stDone]]
         .map(([v,l])=>`<option value="${v}"${(t.status===v||(v==='todo'&&t.status==='open'))?' selected':''}>${l}</option>`).join('')}
     </select></label>
     <div class="tform-grid">
-      <label>${x.start}${mark}<input type="date" name="start_date" value="${esc(t.start_date||'')}"${dis}${req}></label>
-      <label>${x.end}${mark}<input type="date" name="end_date" value="${esc(t.end_date||'')}"${dis}${req}></label>
+      <label><span>${x.start}${mark}</span><input type="date" name="start_date" value="${esc(t.start_date||'')}"${dis}${req}></label>
+      <label><span>${x.end}${mark}</span><input type="date" name="end_date" value="${esc(t.end_date||'')}"${dis}${req}></label>
     </div>
     <label>${x.mainAssignee}<select name="main_assignee"${dis}><option value="">${x.noMain}</option>${assigneeOptions(mainSel?[mainSel]:[],subSel)}</select></label>
     <div class="sub-field"><span class="field-label">${x.subAssignees} ${tip(x.assigneeNote)}</span>
@@ -983,7 +1108,9 @@ function openModal(html){
   if(!d.open) d.showModal();
   if(scrollX!==sx||scrollY!==sy) scrollTo(sx,sy);
   bindAssigneePickers(d.querySelector('#ticketForm'));
+  snapshotModal();
   d.scrollTop=0;
+  d.oncancel=ev=>{ev.preventDefault();closeDetail();}; // Esc
   d.onclick=ev=>{ // click on the backdrop closes the popup
     const r=d.getBoundingClientRect();
     if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)
@@ -992,9 +1119,10 @@ function openModal(html){
   d.onclose=()=>{if(OPEN_TICKET){OPEN_TICKET=null;OPEN_COMMENT=null;setHash();}};
 }
 function closeModal(){const d=$('#detail');if(d&&d.open)d.close();}
-function openDetail(id,commentNum){
+async function openDetail(id,commentNum){
   const t=DATA.tickets.find(x=>x.id===id);
   if(!t) return;
+  if(OPEN_TICKET!==id&&!await confirmDiscard()) return;
   if(OPEN_TICKET!==id) pushNav();
   OPEN_TICKET=id; OPEN_COMMENT=commentNum||null; setHash();
   const proj=DATA.projects.find(p=>p.id===t.project_id);
@@ -1006,8 +1134,9 @@ function openDetail(id,commentNum){
      +ticketForm(t,null,false,subtasksHtml(t))
     +`<section class="comments" id="comments"><h3>${T[LANG].comments}</h3>
        <div id="commentList"><p class="muted">${T[LANG].loadingComments}</p></div>
-       <form id="commentForm" class="comment-form">
-              <textarea name="text" rows="3" maxlength="4000" required placeholder="${T[LANG].commentPlaceholder}"${canEdit()?'':' disabled'}></textarea>
+       <form id="commentForm" class="comment-form" novalidate>
+              <label class="comment-label"><span>${T[LANG].comments}${reqMark()}</span>
+              <textarea name="text" rows="3" maxlength="4000" required placeholder="${T[LANG].commentPlaceholder}"${canEdit()?'':' disabled'}></textarea></label>
               <div class="tform-actions">${editBtn(`<button type="submit" class="primary">${T[LANG].postComment}</button>`)}</div>
               <p id="commentResult" class="muted"></p></form>
      </section>`);
@@ -1028,9 +1157,10 @@ function openNew(waitingId,title){
 }
 // New ticket as a child of the given parent: the parent select
 // comes pre-set to that ticket.
-function openNewChild(parentId){
+async function openNewChild(parentId){
   const par=ticketById(parentId);
   if(!par) return;
+  if(!await confirmDiscard()) return;
   OPEN_TICKET=null; OPEN_COMMENT=null;
   openModal(`<div class="detail-head"><h2>${T[LANG].addSubtask}</h2>
     <p class="meta">↳ ${T[LANG].childOf}: ${esc(titleOf(par))}</p></div>`
@@ -1052,9 +1182,9 @@ const helpBtn=page=>`<button type="button" class="page-help" onclick="openHelp('
 const PAGE_HELP={
  board:{
   ja:{body:'未着手／進行中／完了のステータス列で、いまの立ち位置が見えます。遅れや期限不明はカードの表示と絞り込みで分かります。「自分の作業」では自分の担当だけが出ます。',
-      steps:['カードをクリックすると、ポップアップでチケットを見て編集できます。','プロジェクトのドロップダウンで、そのプロジェクトの作業だけに絞れます（チームの状態・自分の作業とも）。','セクションのドロップダウンで、そのセクションの作業だけに絞れます。チケットのセクションはポップアップで設定します。','カードを別の列へドラッグするか、カードのボタンでステータスを変えられます。','チケットのプロジェクトはポップアップで設定します。プロジェクトの追加・編集もポップアップからできます。','タスクを別のタスクに重ねると子タスクになります（このアプリ上だけの設定です）。']},
+      steps:['カードをクリックすると、ポップアップでチケットを見て編集できます。','プロジェクトのドロップダウンで、そのプロジェクトの作業だけに絞れます（チームの状態・自分の作業とも）。','セクションのドロップダウンで、そのセクションの作業だけに絞れます。チケットのセクションはポップアップで設定します。','カードの「完了」ボタンでその場で完了にできます。他のステータス変更はポップアップか列へのドラッグでできます。','チケットのプロジェクトはポップアップで設定します。プロジェクトの追加・編集もポップアップからできます。','タスクを別のタスクに重ねると子タスクになります（このアプリ上だけの設定です）。']},
   en:{body:'To do / In progress / Done status columns show where things stand. Overdue and no due date show as card tags and filters. My Work shows only your tickets.',
-      steps:['Click a card to view and edit the ticket in a popup.','The Project dropdown narrows to that project\'s work (both Team Status and My Work).','The Section dropdown narrows to that section\'s work. A ticket\'s section is set in its popup.','Drag a card to another column, or use its buttons, to change its status.','A ticket\'s project is set in its popup, where projects can also be added and edited.','Drop a task onto another task to make it a child (only in this app).']}},
+      steps:['Click a card to view and edit the ticket in a popup.','The Project dropdown narrows to that project\'s work (both Team Status and My Work).','The Section dropdown narrows to that section\'s work. A ticket\'s section is set in its popup.','A card\'s Done button completes it on the spot. Other status changes happen in the popup or by dragging between columns.','A ticket\'s project is set in its popup, where projects can also be added and edited.','Drop a task onto another task to make it a child (only in this app).']}},
  waiting:{
   ja:{body:'誰かに担当をお願いしていて、返事を待っていることが並びます。ボードの状態ではなく、独立した項目です。合意が取れるまでは、その人の担当や遅れにはなりません。「自分の作業」では自分宛ての分だけが出ます。',
       steps:['「完了」で消せます。チケットを作るまでもないものはこれで終わらせます。','「チケット作成」でチケットにできます。対応するチケットが作られると自動で完了になります。']},
@@ -1099,7 +1229,9 @@ function openHelp(page){
     <ol class="help-steps">${c.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
     <div class="tform-actions"><button type="button" onclick="closeDetail()">${T[LANG].close}</button></div>`);
 }
-function closeDetail(){
+async function closeDetail(force){
+  if(!force&&!await confirmDiscard()) return;
+  MODAL_BASELINE=null;
   closeModal();
   if(OPEN_TICKET){OPEN_TICKET=null;OPEN_COMMENT=null;setHash();}
   if(LAST_FOCUS&&LAST_FOCUS.focus)LAST_FOCUS.focus({preventScroll:true});
@@ -1155,11 +1287,12 @@ async function loadComments(id){
   }
 }
 async function postComment(id,f){
-  const text=f.text.value.trim(); if(!text) return;
   const out=$('#commentResult');
+  if(!validateRequired(f)){if(out)out.textContent=T[LANG].requiredMissing;return;}
+  const text=f.text.value.trim();
   try{
     const data=await apiPost('/api/tickets/'+id+'/comments',{text});
-    f.reset(); renderComments(data);
+    f.reset(); if(MODAL_BASELINE)MODAL_BASELINE.set(f.text,''); renderComments(data);
     const list=data.comments||[];
     if(list.length){
       const el=document.getElementById('comment-'+list[list.length-1].number);
@@ -1169,6 +1302,17 @@ async function postComment(id,f){
   }catch(e){if(out)out.textContent=T[LANG].failed+': '+e.message;}
 }
 async function saveTicket(id,f){
+  const out0=$('#formResult');
+  if(!validateRequired(f)){
+    if(out0)out0.textContent=T[LANG].requiredMissing;return;
+  }
+  const startEl=f.querySelector('input[name="start_date"]');
+  const endEl=f.querySelector('input[name="end_date"]');
+  if(startEl&&endEl&&startEl.value&&endEl.value&&endEl.value<startEl.value){
+    markInvalid(endEl,true); shakeField(endEl);
+    endEl.focus({preventScroll:false});
+    if(out0)out0.textContent=T[LANG].dateOrder;return;
+  }
   const fd=new FormData(f);
   const payload={title:fd.get('title'),status:fd.get('status'),
     start_date:fd.get('start_date')||null,end_date:fd.get('end_date')||null,
@@ -1183,14 +1327,14 @@ async function saveTicket(id,f){
   try{
     if(id==null) await apiPost('/api/tickets',payload);
     else await apiPost('/api/tickets/'+id+'/update',payload);
-    closeDetail();await reloadData();
+    closeDetail(true);await reloadData();
   }catch(e){if(out)out.textContent=T[LANG].failed+': '+e.message;}
 }
 async function deleteTicket(id){
-  if(!confirm(T[LANG].confirmDelete)) return;
+  if(!await showConfirm(T[LANG].confirmDelete,T[LANG].del,true)) return;
   try{
     await apiPost('/api/tickets/'+id+'/delete',{confirm:true});
-    closeDetail();await reloadData();
+    closeDetail(true);await reloadData();
   }catch(e){alert(T[LANG].failed+': '+e.message);}
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail();});
@@ -1656,7 +1800,7 @@ function openMemberOrgEditor(btn){
     .flatMap(e=>[e.role||'',...Object.values(e.section_roles||{})])
     .map(r=>(r||'').trim()).filter(Boolean))].sort();
   openModal(`<div class="detail-head"><h2>${esc(name)} — ${t.section} / ${t.role}</h2></div>
-  <form id="memberOrgForm" class="tform">
+  <form id="memberOrgForm" class="tform" novalidate>
     ${orderedSections().map(sec=>`<label class="org-assign">
       <input type="checkbox" name="sec_${esc(sec.id)}"${mine.has(sec.id)?' checked':''}> ${'　'.repeat(sec._depth||0)}${sec._depth?'└ ':''}${esc(sec.name)}
       <input name="role_${esc(sec.id)}" maxlength="60" list="roleList"
@@ -1676,7 +1820,7 @@ function openMemberOrgEditor(btn){
       .map(sec=>({section_id:sec.id,role:f['role_'+sec.id].value.trim()}));
     try{
       await apiPost('/api/members/section',{discord_id:id,name,assignments});
-      closeDetail(); await reloadData();
+      closeDetail(true); await reloadData();
     }catch(e){ if(out) out.textContent=t.failed+': '+e.message; }
   };
 }
@@ -1706,8 +1850,8 @@ function openSectionEditor(btn,presetLeader,opts){
       &&!ancestors.has(x.id)&&(!sec||x.parent_id!==sec.id))
     .map(x=>`<label class="org-assign"><input type="checkbox" name="adopt_${esc(x.id)}"> ${'　'.repeat(x._depth||0)}${x._depth?'└ ':''}${esc(x.name)}</label>`).join('');
   openModal(`<div class="detail-head"><h2>${sec?t.editSection:t.addSection}</h2></div>
-  <form id="sectionForm" class="tform">
-    <label>${t.sectionName}<input name="name" maxlength="60" required
+  <form id="sectionForm" class="tform" novalidate>
+    <label><span>${t.sectionName}${reqMark()}</span><input name="name" maxlength="60" required
       placeholder="${esc(t.sectionPlaceholder)}" value="${esc(sec?sec.name:'')}"></label>
     <label>${t.parentSection}<select name="parent_id">
       <option value="">${t.noParent}</option>
@@ -1730,6 +1874,7 @@ function openSectionEditor(btn,presetLeader,opts){
   form.onsubmit=async ev=>{
     ev.preventDefault();
     const f=ev.target;
+    if(!validateRequired(f)){out.textContent=t.requiredMissing;return;}
     const lid=f.leader_discord_id.value;
     const e=(DATA.member_roster||[])
       .find(x=>String(x.discord_id||'')===lid);
@@ -1753,15 +1898,15 @@ function openSectionEditor(btn,presetLeader,opts){
       // from representative happens only once creation succeeds.
       if(opts&&opts.fromRepresentative)
         await apiPost('/api/representative',{discord_id:'',name:''});
-      closeDetail(); await reloadData();
+      closeDetail(true); await reloadData();
     }catch(e){ if(out) out.textContent=t.failed+': '+e.message; }
   };
   const del=$('#sectionDelete');
   if(del) del.onclick=async ()=>{
-    if(!confirm(t.confirmDeleteSection)) return;
+    if(!await showConfirm(t.confirmDeleteSection,t.deleteSection,true)) return;
     try{
       await apiPost('/api/sections/'+sec.id+'/delete',{});
-      closeDetail(); await reloadData();
+      closeDetail(true); await reloadData();
     }catch(e){ if(out) out.textContent=t.failed+': '+e.message; }
   };
 }
@@ -1887,10 +2032,9 @@ function openDiscussion(id){
 function openCreateTopic(){
   const t=T[LANG];
   openModal(`<div class="detail-head"><h2>${t.createTopic}</h2></div>
-  <form id="topicForm" class="tform">
-    <p class="muted">${t.requiredNote}</p>
-    <label>${t.topicTitle}＊<input name="title" required maxlength="100"></label>
-    <label>${t.description}＊<textarea name="description" rows="5" maxlength="2000" required></textarea></label>
+  <form id="topicForm" class="tform" novalidate>
+    <label><span>${t.topicTitle}${reqMark()}</span><input name="title" required maxlength="100"></label>
+    <label><span>${t.description}${reqMark()}</span><textarea name="description" rows="5" maxlength="2000" required></textarea></label>
     <label>${t.topicImage}<input type="file" name="image" accept="image/*"></label>
     <div class="tform-actions"><button type="submit" class="primary">${t.createTopicBtn}</button>
       <button type="button" onclick="closeDetail()">${t.close}</button></div>
@@ -1899,6 +2043,7 @@ function openCreateTopic(){
   $('#topicForm').onsubmit=async ev=>{
     ev.preventDefault();
     const f=ev.target, out=$('#topicResult');
+    if(!validateRequired(f)){out.textContent=t.requiredMissing;return;}
     const payload={title:f.title.value.trim(),description:f.description.value.trim()};
     const file=f.image.files&&f.image.files[0];
     if(file){
@@ -1911,7 +2056,7 @@ function openCreateTopic(){
     }
     try{
       await apiPost('/api/discussions/create',payload);
-      closeDetail(); await reloadData();
+      closeDetail(true); await reloadData();
     }catch(e){out.textContent=t.failed+': '+e.message;}
   };
 }
@@ -1919,8 +2064,8 @@ function openForumSetting(){
   const t=T[LANG], cur=(DATA.discussion_forum||{}).id||'';
   const forums=DATA.discussion_forums||[];
   openModal(`<div class="detail-head"><h2>${t.discForum}</h2></div>
-  <form id="forumForm" class="tform">
-    <label>${t.discForum}<select name="forum_id">${forums.map(f=>
+  <form id="forumForm" class="tform" novalidate>
+    <label><span>${t.discForum}${reqMark()}</span><select name="forum_id" required>${forums.map(f=>
       `<option value="${esc(f.id)}"${f.id===cur?' selected':''}>${esc(f.name)}</option>`).join('')}</select></label>
     <div class="tform-actions"><button type="submit" class="primary">${t.savePlain}</button>
       <button type="button" onclick="closeDetail()">${t.close}</button></div>
@@ -1929,15 +2074,16 @@ function openForumSetting(){
   $('#forumForm').onsubmit=async ev=>{
     ev.preventDefault();
     const out=$('#forumResult');
+    if(!validateRequired(ev.target)){out.textContent=t.requiredMissing;return;}
     try{
       await apiPost('/api/discussions/forum',{forum_id:ev.target.forum_id.value});
-      closeDetail(); await reloadData();
+      closeDetail(true); await reloadData();
     }catch(e){out.textContent=t.failed+': '+e.message;}
   };
 }
 async function discussionState(id,state){
   if(!canEdit()){alert(T[LANG].loginToEdit);return;}
-  try{await apiPost('/api/discussions/'+id+'/state',{state});closeDetail();await reloadData();}
+  try{await apiPost('/api/discussions/'+id+'/state',{state});closeDetail(true);await reloadData();}
   catch(e){alert(T[LANG].failed+': '+e.message);}
 }
 
@@ -1947,15 +2093,20 @@ async function discussionState(id,state){
 const personalKey=()=>'pt-personal-'+(CIRCLE||'')+'-'+(meId()||'anon');
 const personalTasks=()=>{try{return JSON.parse(localStorage.getItem(personalKey())||'[]')}catch(e){return[]}};
 function savePersonal(list){try{localStorage.setItem(personalKey(),JSON.stringify(list));}catch(e){}render();}
-function addPersonal(ev){ev.preventDefault();const v=ev.target.task.value.trim();if(!v)return;
+function addPersonal(ev){ev.preventDefault();
+  if(!validateRequired(ev.target))return;
+  const v=ev.target.task.value.trim();
   savePersonal([...personalTasks(),{id:Date.now(),title:v,done:false}]);}
 function togglePersonal(id){savePersonal(personalTasks().map(x=>x.id===id?{...x,done:!x.done}:x));}
-function deletePersonal(id){savePersonal(personalTasks().filter(x=>x.id!==id));}
+async function deletePersonal(id){
+  if(!await showConfirm(T[LANG].confirmDeletePersonal,T[LANG].del,true))return;
+  savePersonal(personalTasks().filter(x=>x.id!==id));
+}
 function personalSection(){
   const t=T[LANG], mine=personalTasks();
   return `<section class="card" id="personal"><h2>${t.personalTasks} ${tip(t.personalNote)}</h2>
-      <form class="personal-add" onsubmit="addPersonal(event)">
-        <input name="task" placeholder="${t.taskPlaceholder}" maxlength="200">
+      <form class="personal-add" novalidate onsubmit="addPersonal(event)">
+        <input name="task" required placeholder="${t.taskPlaceholder}" maxlength="200">
         <button type="submit">${t.addTask}</button></form>
       <ul class="priority" style="position:static;padding:0;border:none">${mine.map(x=>`<li class="${x.done?'done-task':''}">
         <label><input type="checkbox" ${x.done?'checked':''} onchange="togglePersonal(${x.id})"> ${esc(x.title)}</label>
