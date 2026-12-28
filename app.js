@@ -72,23 +72,62 @@ const T={
 const num=t=>t&&t.bnder_task_id?'#'+t.bnder_task_id+' ':'';
 const titleOf=t=>num(t)+t.title;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// Explanations live in tooltips, not as always-visible text:
-// hover/focus on desktop, tap to toggle on touch screens.
+// Explanations live in tooltips, not as always-visible text.
+// One tooltip style everywhere (2026-12-28 user instruction):
+// a single fixed bubble, so it is never clipped by the popup
+// frame and never looks different from place to place. Hover or
+// focus shows it; tapping a ? pins it, tapping again hides it.
 const tip=text=>`<button type="button" class="tip" data-tip="${esc(text)}" aria-label="${esc(text)}" onclick="toggleTip(event,this)">?</button>`;
-function toggleTip(ev,el){
-  ev.preventDefault();ev.stopPropagation();
-  const on=el.classList.contains('on');
-  document.querySelectorAll('.tip.on').forEach(x=>x.classList.remove('on'));
-  el.classList.remove('on');
-  if(!on)el.classList.add('on');
+let TIP_EL=null, TIP_FOR=null, TIP_PINNED=false;
+function showTip(el){
+  const text=el&&el.dataset?el.dataset.tip:'';
+  if(!text) return;
+  if(!TIP_EL){
+    TIP_EL=document.createElement('div');
+    TIP_EL.id='tipBubble'; TIP_EL.setAttribute('role','tooltip');
+  }
+  TIP_EL.textContent=text;
+  // Inside the dialog when the trigger is, so it sits in the
+  // popup's top layer; fixed positioning escapes its clipping.
+  (el.closest('dialog')||document.body).appendChild(TIP_EL);
+  TIP_FOR=el;
+  TIP_EL.classList.add('on');
+  const r=el.getBoundingClientRect(), bw=TIP_EL.offsetWidth, bh=TIP_EL.offsetHeight;
+  const left=Math.max(8,Math.min(r.left+r.width/2-bw/2,innerWidth-bw-8));
+  let top=r.top-bh-8;
+  if(top<8) top=r.bottom+8;
+  TIP_EL.style.left=left+'px'; TIP_EL.style.top=top+'px';
 }
-document.addEventListener('click',ev=>{
-  if(!ev.target.closest||!ev.target.closest('.tip'))
-    document.querySelectorAll('.tip.on').forEach(x=>x.classList.remove('on'));
+function hideTip(){
+  if(TIP_EL) TIP_EL.classList.remove('on');
+  TIP_FOR=null; TIP_PINNED=false;
+}
+function toggleTip(ev,el){
+  ev.preventDefault(); ev.stopPropagation();
+  if(TIP_FOR===el&&TIP_PINNED){hideTip();return;}
+  showTip(el); TIP_PINNED=true;
+}
+document.addEventListener('mouseover',ev=>{
+  const el=ev.target.closest?ev.target.closest('[data-tip]'):null;
+  if(el&&el!==TIP_FOR&&!TIP_PINNED) showTip(el);
 });
+document.addEventListener('mouseout',ev=>{
+  const el=ev.target.closest?ev.target.closest('[data-tip]'):null;
+  if(el&&el===TIP_FOR&&!TIP_PINNED) hideTip();
+});
+document.addEventListener('focusin',ev=>{
+  const el=ev.target.closest?ev.target.closest('[data-tip]'):null;
+  if(el&&!TIP_PINNED) showTip(el);
+});
+document.addEventListener('focusout',()=>{if(!TIP_PINNED)hideTip();});
+document.addEventListener('click',ev=>{
+  if(!ev.target.closest||!ev.target.closest('.tip')) hideTip();
+});
+addEventListener('scroll',()=>hideTip(),true);
+addEventListener('resize',()=>hideTip());
 const today=()=>new Date().toLocaleDateString('sv-SE');
 const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
-const personLink=(name,id)=>`<button class="linklike" title="${esc(name)}" onclick="event.stopPropagation();goMember(this.dataset.name,this.dataset.id)" data-name="${esc(name)}" data-id="${esc(id||'')}">${esc(name)}</button>`;
+const personLink=(name,id)=>`<button class="linklike" onclick="event.stopPropagation();goMember(this.dataset.name,this.dataset.id)" data-name="${esc(name)}" data-id="${esc(id||'')}">${esc(name)}</button>`;
 // Pending assignees are marked with the plain words 担当依頼中, nothing mechanical.
 // 主担当/副担当 are app-only (Bnder free plan cannot hold multiple
 // assignees); shown plainly as 主担当 X / 副担当 Y, Z.
@@ -248,7 +287,7 @@ function board(list,waitingMode){
     const cards=treeOrder(list.filter(t=>periodState(t)===key));
     return `<div class="col"><h4>${label} <span class="n">${cards.length}</span></h4>`+
       cards.map(t=>{const depth=depthOf(t);
-        return `<div class="kcard" role="button" tabindex="0" onclick="openDetail(${t.id})" onkeydown="if(event.key==='Enter')openDetail(${t.id})" title="${esc(titleOf(t))}" style="margin-left:${depth*14}px"${dragAttrs(t.id)}><span class="t">${depth?'↳ ':''}${esc(titleOf(t))}</span>
+        return `<div class="kcard" role="button" tabindex="0" onclick="openDetail(${t.id})" onkeydown="if(event.key==='Enter')openDetail(${t.id})" style="margin-left:${depth*14}px"${dragAttrs(t.id)}><span class="t">${depth?'↳ ':''}${esc(titleOf(t))}</span>
         <span class="meta">${people(t)}${childrenLabel(t)?' ・ '+childrenLabel(t):''}</span>
         ${parentLabel(t)?`<span class="meta">${parentLabel(t)}</span>`:''}
         <span class="meta">${dateLabel(t)}</span></div>`;}).join('')+'</div>';
@@ -327,7 +366,7 @@ function timeline(list,showMilestones){
     }
     const depth=depthOf(t);
     return `<div class="g-row"${dragAttrs(t.id)}><div style="padding-left:${depth*16}px">${depth?'↳ ':''}<button class="linklike" onclick="openDetail(${t.id})">${esc(titleOf(t))}</button>${childrenLabel(t)?' '+childrenLabel(t):''}</div>
-     <div class="g-track">${todayLine}<button type="button" class="${cls}" title="${esc(titleOf(t))} ${label}" onclick="openDetail(${t.id})" style="${style}"></button></div>
+     <div class="g-track">${todayLine}<button type="button" class="${cls}" data-tip="${esc(titleOf(t))} ${label}" onclick="openDetail(${t.id})" style="${style}"></button></div>
      <div class="g-dates ${late?'overdue':''}">${label}</div></div>`;
   };
   const nodate=treeOrder(list.filter(t=>!t.end_date&&t.status!=='done'));
@@ -338,7 +377,7 @@ function timeline(list,showMilestones){
    <div class="axis"><div></div><div class="ticks">${ticks}</div><div></div></div>`+
    dated.map(bar).join('')+
    (showMilestones?DATA.milestones:[]).filter(m=>m.date>=min&&m.date<=max).map(m=>`<div class="g-row"><div><button class="linklike" onclick="goProject('${esc(m.project_id)}')">◆ ${esc(m.name)}</button></div>
-     <div class="g-track">${todayLine}<button type="button" class="g-ms clickable" title="${esc(m.name)} ${esc(m.date)}" onclick="goProject('${esc(m.project_id)}')" style="left:${pos(m.date)}%"></button></div>
+     <div class="g-track">${todayLine}<button type="button" class="g-ms clickable" data-tip="${esc(m.name)} ${esc(m.date)}" onclick="goProject('${esc(m.project_id)}')" style="left:${pos(m.date)}%"></button></div>
      <div class="g-dates">${esc(m.date.slice(5))}</div></div>`).join('')
    +(nodate.length?`<h3>${T[LANG].unknown} <span class="muted">${nodate.length}${T[LANG].items}</span></h3>`
      +nodate.map(ticketRow).join(''):'')
@@ -390,6 +429,8 @@ function ticketForm(t,waitingId,forceNew){
   const mainSel=String(((t.assignees||[]).find(a=>(a.role||'main')==='main')||{}).discord_id||'');
   const subSel=(t.assignees||[]).filter(a=>a.role==='sub')
     .map(a=>String(a.discord_id||'')).filter(Boolean);
+  // 主担当/副担当 stack vertically: side by side, the tall sub
+  // list stretches the main dropdown to its height.
   return `<form id="ticketForm" class="tform" data-waiting="${waitingId||''}">
     <label>${x.title}<input name="title" required maxlength="1250" value="${esc(t.title)}"></label>
     <label>${x.status}<select name="status">
@@ -400,10 +441,8 @@ function ticketForm(t,waitingId,forceNew){
       <label>${x.start}<input type="date" name="start_date" value="${esc(t.start_date||'')}"></label>
       <label>${x.end}<input type="date" name="end_date" value="${esc(t.end_date||'')}"></label>
     </div>
-    <div class="tform-grid">
-      <label>${x.mainAssignee}<select name="main_assignee"><option value="">${x.noMain}</option>${assigneeOptions(mainSel?[mainSel]:[])}</select></label>
-      <label><span>${x.subAssignees} ${tip(x.assigneeNote)}</span><select name="sub_assignees" multiple size="7">${assigneeOptions(subSel)}</select></label>
-    </div>
+    <label>${x.mainAssignee}<select name="main_assignee"><option value="">${x.noMain}</option>${assigneeOptions(mainSel?[mainSel]:[])}</select></label>
+    <label><span>${x.subAssignees} ${tip(x.assigneeNote)}</span><select name="sub_assignees" multiple size="7">${assigneeOptions(subSel)}</select></label>
     <label><span>${x.parent} ${tip(x.parentNote)}</span><select name="parent_id">${parentOptions(t)}</select></label>
     <label>${x.description}<textarea name="description" rows="4" maxlength="2000">${esc(t.description||'')}</textarea></label>
     ${canEdit()
@@ -578,7 +617,7 @@ function renderComments(data){
   const list=(data&&data.comments)||[];
   box.innerHTML=(data&&!data.linked?`<p class="muted">${T[LANG].commentsUnlinked}</p>`:'')
     +(list.length?list.map(c=>`<article class="comment" id="comment-${c.number}">
-        <p class="comment-head"><button type="button" class="comment-num" onclick="commentLink(${c.number},this)" title="${T[LANG].copyLink}">#${c.number}</button>
+        <p class="comment-head"><button type="button" class="comment-num" onclick="commentLink(${c.number},this)" data-tip="${T[LANG].copyLink}">#${c.number}</button>
         <span class="comment-author">${esc(c.author_name||'')}</span>
         <span class="muted">${esc(commentDate(c.created_at))}</span></p>
         <p class="comment-body">${esc(c.text)}</p></article>`).join('')

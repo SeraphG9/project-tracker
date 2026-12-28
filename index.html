@@ -45,18 +45,17 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .card h2{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 2px}
 .card h3{font-size:13px;font-weight:700;letter-spacing:.06em;margin:20px 0 4px}
 .sub{color:var(--muted);font-size:12.5px;margin:0 0 12px;max-width:60ch}
-/* Explanations as tooltips: hover/focus, tap toggles (.on) */
-.tip{position:relative;display:inline-flex;align-items:center;justify-content:center;
+/* One tooltip everywhere: a fixed bubble above everything,
+   including the ticket popup (never clipped by its frame). */
+.tip{display:inline-flex;align-items:center;justify-content:center;
   width:17px;height:17px;padding:0;border:1px solid var(--muted);border-radius:50%;
   background:transparent;color:var(--muted);font:inherit;font-size:11px;line-height:1;
   cursor:pointer;vertical-align:2px}
-.tip:hover,.tip.on{color:var(--ink);border-color:var(--ink)}
-.tip::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);
-  transform:translateX(-50%);width:max-content;max-width:min(280px,80vw);
-  white-space:normal;background:var(--ink);color:var(--paper);padding:8px 10px;
-  font-size:12.5px;font-weight:400;line-height:1.5;letter-spacing:normal;
-  text-align:left;opacity:0;pointer-events:none;z-index:60}
-.tip:hover::after,.tip:focus-visible::after,.tip.on::after{opacity:1}
+.tip:hover{color:var(--ink);border-color:var(--ink)}
+#tipBubble{position:fixed;z-index:9999;background:var(--ink);color:var(--paper);
+  padding:8px 10px;font-size:12.5px;line-height:1.5;max-width:min(280px,80vw);
+  pointer-events:none;opacity:0;transition:opacity .12s}
+#tipBubble.on{opacity:1}
 .personal{border-bottom:2px solid var(--ink)}
 .personal h2{font-size:23px}
 .badge{font-size:12px;color:var(--muted);white-space:nowrap}
@@ -271,7 +270,7 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
 }
 </style></head><body>
 <header><h1>project-tracker</h1><span class="circle" id="circleName"></span>
-<button id="langBtn" type="button" title="Language / 言語" aria-label="Language / 言語"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg><span id="langLabel">English</span></button>
+<button id="langBtn" type="button" data-tip="Language / 言語" aria-label="Language / 言語"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg><span id="langLabel">English</span></button>
 <span id="authBox"></span>
 </header>
 <main id="app">読み込み中…</main>
