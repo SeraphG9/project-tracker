@@ -150,15 +150,19 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .waiting-actions button{font:inherit;font-size:12.5px;background:transparent;color:var(--ink);
   border:1px solid var(--ink);border-radius:0;padding:4px 10px;cursor:pointer}
 .waiting-actions button:hover{background:var(--ink);color:var(--paper)}
-.load-row{display:grid;grid-template-columns:104px 1fr;gap:10px;
+.load-row{display:grid;grid-template-columns:104px 148px 1fr;gap:10px;
   align-items:center;margin:7px 0;font-size:13px}
+.load-counts{display:flex;gap:8px;white-space:nowrap}
+.load-count{display:inline-flex;align-items:center;gap:3px;font-family:var(--mono)}
+.load-count svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.load-count-assigned{color:var(--indigo)}
+.load-count-late{color:var(--accent)}
+.load-count-nodate{color:#5b7186}
+.load-count-pending{color:#a97614}
+.load-legend .load-count{vertical-align:-3px;margin-right:4px}
 .load-track{height:6px;background:#ece5d8;position:relative;cursor:pointer}
 .load-track:focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
-.load-legend .sw{display:inline-block;width:14px;height:6px;margin-right:5px;vertical-align:middle}
-.sw-assigned{background:var(--indigo)}
-.sw-late{background:var(--accent)}
-.sw-pending{background:repeating-linear-gradient(45deg,#c98a1b 0 3px,transparent 3px 7px)}
-.sw-nodate{background:repeating-linear-gradient(90deg,rgba(46,64,87,.55) 0 3px,transparent 3px 6px)}
 .member-filter{margin:0 0 8px}
 .load-bar{position:absolute;left:0;top:0;bottom:0;background:var(--indigo)}
 .load-late{position:absolute;top:0;bottom:0;background:var(--accent)}
@@ -392,7 +396,8 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
   .board{grid-template-columns:1fr;gap:18px;overflow-x:visible}
   .g-row,.axis{grid-template-columns:104px minmax(120px,1fr) 76px;gap:8px}
   .gantt{--g-name:104px;--g-dates:76px;--g-gap:8px}
-  .load-row{grid-template-columns:84px 1fr}
+  .load-row{grid-template-columns:76px 132px minmax(48px,1fr);gap:8px}
+  .load-counts{gap:6px}
   header{padding:12px 14px 8px} main{padding:8px 14px 48px}
   .priority{position:static}
 }

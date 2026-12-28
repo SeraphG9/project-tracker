@@ -58,15 +58,15 @@ const hashFor=()=>'#'+SCOPE+'/'+PAGE
 const setHash=()=>history.replaceState(null,'',hashFor());
 const T={
  ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',prev:'前へ',nextWin:'次へ',backToday:'今日へ',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン（プロジェクトごとに1列、破線がその日付）',legendMine:'赤線＝今日',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
-     topics:'次の作業',board:'ボード',load:'タスクの割り当て状況',loadLegend:'紺＝担当　朱＝遅れあり　斜線＝担当依頼中',loadLegendNoWaiting:'紺＝担当　朱＝遅れあり',filteredBy:'で絞り込み中',
+     topics:'次の作業',board:'ボード',load:'タスクの割り当て状況',loadLegend:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明　書類＝担当依頼中',loadLegendNoWaiting:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明',filteredBy:'で絞り込み中',
      colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
-     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discArchived:'アーカイブ済み',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能を利用するにはDiscordでログインする必要があります',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',dragOrgHint:'メンバーをセクションへドラッグで移動、リーダー枠へドラッグでリーダー交代、代表者枠へドラッグで代表者交代。新しいセクションは「セクションを追加」ボタンで作ります。リーダーがいないセクションは、セクション編集でリーダーをつけるまでリーダーを表示しません。',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）'},
+     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discArchived:'アーカイブ済み',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能を利用するにはDiscordでログインする必要があります',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',dragOrgHint:'メンバーをセクションへドラッグで移動、リーダー枠へドラッグでリーダー交代、代表者枠へドラッグで代表者交代。セクション名の⠿をドラッグすると、別のセクションの下へ入れたり、最上位（サークル名や代表者の上）へ戻したりできます。新しいセクションは「セクションを追加」ボタンで作ります。リーダーがいないセクションは、セクション編集でリーダーをつけるまでリーダーを表示しません。',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）'},
  en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could not load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone (dashed line = its date)',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
-     topics:"What's Next",board:'Board',load:'Task assignments',loadLegend:'Indigo = assigned, vermilion = overdue, hatched = assignment pending',loadLegendNoWaiting:'Indigo = assigned, vermilion = overdue',filteredBy:'Showing only ',
+     topics:"What's Next",board:'Board',load:'Task assignments',loadLegend:'Ticket = assigned, circled ! = overdue, circled ? = no due date, document = assignment pending',loadLegendNoWaiting:'Ticket = assigned, circled ! = overdue, circled ? = no due date',filteredBy:'Showing only ',
      colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
-     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees',addSubAssignee:'Add sub assignee',removeSubAssignee:'Remove this sub assignee',selectPerson:'(Select a person)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add subtask',help:'Help',helpTitle:'What you can do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discArchived:'archived',createTopic:'Create topic',topicTitle:'Thread title',topicImage:'Image (optional)',createTopicBtn:'Create thread',openInDiscord:'Open in Discord',loginRequired:'You need to log in with Discord to use this feature',orgChart:'Org chart',role:'Role',roleUnset:'No role yet',editRole:'Set role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear role',section:'Section',leader:'Leader',leaderUnset:'No leader yet',addSection:'Add section',editSection:'Edit section',sectionName:'Section name',sectionPlaceholder:'e.g. Script section',noSection:'(No section)',unassignedSection:'No section',deleteSection:'Delete section',confirmDeleteSection:'Delete this section? Its members become unassigned.',editMemberOrg:'Set section & role',roleInSection:'Role in section',managerOnly:'Only people with the Manager role can create or edit sections',ownOnly:'You can only set your own assignments',mySection:'My section',allSections:'All sections',addMilestone:'Add milestone',editMilestone:'Edit milestone',milestoneName:'Name',date:'Date',askedOf:'Who',actions:'Actions',rolesOf:'Roles',seeBoard:'See on board',dragOrgHint:'Drag a member onto a section to move them, onto the leader slot to change the leader, onto the representative slot to change representative. Create a new section with the Add section button. A section with no leader shows no leader row until one is set in the section editor.',stepDown:'Step down as leader',representative:'Representative',representativeUnset:'No representative yet',subsection:'Subsection',addSubsection:'Add subsection',parentSection:'Parent section',noParent:'(No parent = section)'}};
+     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees',addSubAssignee:'Add sub assignee',removeSubAssignee:'Remove this sub assignee',selectPerson:'(Select a person)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add subtask',help:'Help',helpTitle:'What you can do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discArchived:'archived',createTopic:'Create topic',topicTitle:'Thread title',topicImage:'Image (optional)',createTopicBtn:'Create thread',openInDiscord:'Open in Discord',loginRequired:'You need to log in with Discord to use this feature',orgChart:'Org chart',role:'Role',roleUnset:'No role yet',editRole:'Set role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear role',section:'Section',leader:'Leader',leaderUnset:'No leader yet',addSection:'Add section',editSection:'Edit section',sectionName:'Section name',sectionPlaceholder:'e.g. Script section',noSection:'(No section)',unassignedSection:'No section',deleteSection:'Delete section',confirmDeleteSection:'Delete this section? Its members become unassigned.',editMemberOrg:'Set section & role',roleInSection:'Role in section',managerOnly:'Only people with the Manager role can create or edit sections',ownOnly:'You can only set your own assignments',mySection:'My section',allSections:'All sections',addMilestone:'Add milestone',editMilestone:'Edit milestone',milestoneName:'Name',date:'Date',askedOf:'Who',actions:'Actions',rolesOf:'Roles',seeBoard:'See on board',dragOrgHint:'Drag a member onto a section to move them, onto the leader slot to change the leader, onto the representative slot to change representative. Drag the ⠿ by a section name to nest it under another section or bring it back to the top level (drop on the circle name or representative). Create a new section with the Add section button. A section with no leader shows no leader row until one is set in the section editor.',stepDown:'Step down as leader',representative:'Representative',representativeUnset:'No representative yet',subsection:'Subsection',addSubsection:'Add subsection',parentSection:'Parent section',noParent:'(No parent = section)'}};
 // Bnder task number in front of the title, Lychee Redmine style:
 // "#29 第1話の脚本製作". Unlinked tickets have no number yet.
 const num=t=>t&&t.bnder_task_id?'#'+t.bnder_task_id+' ':'';
@@ -327,6 +327,16 @@ async function completeWaiting(id){
   try{await apiPost('/api/waiting/'+id+'/complete',{});await reloadData();}
   catch(e){alert(T[LANG].failed+': '+e.message);}
 }
+// Workload count icons, each in its bar segment's colour:
+// ticket = assigned, circled ! = overdue, circled ? = no due
+// date, document = assignment pending.
+const LOAD_ICONS={
+ assigned:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>',
+ late:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>',
+ nodate:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4.3M12 17.5v.5"/></svg>',
+ pending:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>'};
+const loadCount=(kind,count,label)=>
+  `<span class="load-count load-count-${kind}" role="img" aria-label="${esc(label)}：${count}" title="${esc(label)}：${count}">${LOAD_ICONS[kind]}<span class="load-num">${count}</span></span>`;
 function workload(){
   // Assigned (agreed) and assignment-pending are separate numbers, so
   // "N assigned, M of them overdue, and K more being asked of them"
@@ -365,17 +375,22 @@ function workload(){
     const nameHtml=e.name===t.unassigned
       ? `<button class="linklike muted" onclick="clearMember();setFilter('unassigned');goPage('board')">${esc(e.name)}</button>`
       : personLink(e.name||e.id,e.id);
-    // Counts are not printed beside the bar: their text length
-    // varied per person and broke the row layout. They show in a
-    // tooltip on hover / tap / focus instead (担当：2件 ...).
-    const notes=[e.late?`${t.overdue}：${e.late}${t.items}`:'',
-      e.nodate?`${t.colNoDate}：${e.nodate}${t.items}`:''].filter(Boolean).join('・');
-    const label=`${t.assigned}：${e.assigned}${t.items}`
-      +(notes?`（${notes}）`:'')
-      +(e.pending?`　${t.pendingPlus}：${e.pending}${t.items}`
-        +(e.nodatePending?`（${t.colNoDate}：${e.nodatePending}${t.items}）`:''):'');
+    // Icon counts sit between the name and the bar, each in its
+    // segment's colour, in a fixed-width column so the bar always
+    // starts at the same place: ticket = assigned, circled ! =
+    // overdue, circled ? = no due date (assigned + pending, so
+    // EzoGaming's pending no-date tickets show), document =
+    // assignment pending.
+    const nodateTotal=e.nodate+e.nodatePending;
+    const label=`${t.assigned}：${e.assigned}${t.items}　${t.overdue}：${e.late}${t.items}　${t.colNoDate}：${nodateTotal}${t.items}`
+      +(NO_WAITING?'':`　${t.pendingPlus}：${e.pending}${t.items}`);
+    const counts=loadCount('assigned',e.assigned,t.assigned)
+      +loadCount('late',e.late,t.overdue)
+      +loadCount('nodate',nodateTotal,t.colNoDate)
+      +(NO_WAITING?'':loadCount('pending',e.pending,t.pendingPlus));
     const dated=Math.max(e.assigned-e.late-e.nodate,0);
     return `<div class="load-row"><div>${nameHtml}</div>
+    <div class="load-counts">${counts}</div>
     <div class="load-track" tabindex="0" role="button" aria-label="${esc(label)}" data-tip="${esc(label)}" onclick="toggleTip(event,this)"><div class="load-bar" style="width:${dated/max*100}%"></div>${e.late?`<div class="load-late" style="left:${dated/max*100}%;width:${e.late/max*100}%"></div>`:''}${e.nodate?`<div class="load-nodate" style="left:${(dated+e.late)/max*100}%;width:${e.nodate/max*100}%"></div>`:''}${e.pending?`<div class="load-pending" style="left:${e.assigned/max*100}%;width:${e.pending/max*100}%"></div>`:''}</div></div>`;
   }).join('');
 }
@@ -734,10 +749,10 @@ const PAGE_HELP={
   en:{body:'Tasks are grouped by project, with children indented under their parent. Done items are folded away.',
       steps:['Click a title to view and edit the ticket in a popup.','Add a subtask from the parent ticket\'s popup.']}},
  people:{
-  ja:{body:'組織図はサークル名の下に代表者、その下にセクションごとにリーダーとメンバーが並びます。リーダーは1人で、複数人を上に置きたい場合はサブセクションを重ねて上下関係を作ります。リーダーがいないセクションは、セクション編集でリーダーをつけるまでリーダーを表示しません。代表者もリーダーもドラッグで交代できます。セクションの作成・編集はマネージャーロールを持つ人だけが行えます。他の人は自分の所属（複数セクション可）とセクション内での役割を設定できます。タスクの割り当て状況は期限不明のチケットも含み、実際に担当している件数と遅れ・期限不明の内訳、担当依頼中を分けて出します。',
-      steps:['名前をクリックすると、その人で絞り込んだボードが出ます。','「セクションを追加」でセクションとリーダーを作れます（マネージャーのみ）。','「所属・役割を設定」で自分のセクションと役割を付け替えられます。','ボード等の「自分のセクション」で、自分のセクションの担当分だけに絞れます。','「全員に戻す」で絞り込みを解除できます。']},
-  en:{body:"The org chart shows the representative under the circle name, then each section with its leader and members. A section has one leader; to put several people over a section, nest subsections so the hierarchy shows. A section with no leader shows no leader row until one is set in the section editor. Representative and leader can be changed by dragging. Only people with the Manager role create or edit sections. Everyone else sets their own membership (several sections allowed) and role in each. Task assignments include tickets with no due date, showing the assigned count with overdue / no-due-date breakdown and assignment-pending separately.",
-      steps:['Click a name to see the board filtered to them.','Add section creates a section and its leader (managers only).','Set section & role changes your own sections and roles.','My section on the board filters to your section\'s work.','Show everyone clears the filter.']}},
+  ja:{body:'組織図はサークル名の下に代表者、その下にセクションごとにリーダーとメンバーが並びます。リーダーは1人で、複数人を上に置きたい場合はサブセクションを重ねて上下関係を作ります。リーダーがいないセクションは、セクション編集でリーダーをつけるまでリーダーを表示しません。代表者もリーダーもドラッグで交代できます。セクションの作成・編集はマネージャーロールを持つ人だけが行えます。他の人は自分の所属（複数セクション可）とセクション内での役割を設定できます。タスクの割り当て状況は、名前の横にチケットのアイコン＝担当数、丸で囲まれた！＝遅れ件数、丸で囲まれた？＝期限不明の件数、書類のアイコン＝担当依頼中の件数をそれぞれの色で出し、その横にバーを出します。期限不明は担当・担当依頼中の両方を含みます。',
+      steps:['名前をクリックすると、その人で絞り込んだボードが出ます。','「セクションを追加」でセクションとリーダーを作れます（マネージャーのみ）。セクション名の⠿をドラッグすると、別のセクションの下へ入れたり最上位へ戻したりできます。','「所属・役割を設定」で自分のセクションと役割を付け替えられます。','ボード等の「自分のセクション」で、自分のセクションの担当分だけに絞れます。','「全員に戻す」で絞り込みを解除できます。']},
+  en:{body:"The org chart shows the representative under the circle name, then each section with its leader and members. A section has one leader; to put several people over a section, nest subsections so the hierarchy shows. A section with no leader shows no leader row until one is set in the section editor. Representative and leader can be changed by dragging. Only people with the Manager role create or edit sections. Everyone else sets their own membership (several sections allowed) and role in each. Task assignments show, next to each name and each in its own colour, a ticket icon with the assigned count, a circled ! with the overdue count, a circled ? with the no-due-date count, and a document icon with the assignment-pending count, with the bar beside them. No-due-date counts both assigned and assignment-pending tickets.",
+      steps:['Click a name to see the board filtered to them.','Add section creates a section and its leader (managers only). Drag the ⠿ by a section name to nest it under another section or bring it back to the top level.','Set section & role changes your own sections and roles.','My section on the board filters to your section\'s work.','Show everyone clears the filter.']}},
  decisions:{
   ja:{body:'サーバー内のスレッドが議題として並びます。会話から拾うのではなく、スレッドそのものが基準です。個人の未完了タスクにはしません。',
       steps:['タイトルをクリックすると、説明と画像がポップアップで出ます。','「議題を作成」でDiscordにスレッドを作れます（ログインが必要）。','「解決」「ボツとしてマーク」で振り分け、「復活させる」で進行中に戻せます。']},
@@ -931,7 +946,9 @@ function orgChartCard(){
         !==String(leader.discord_id||('name:'+leader.name)));
     const subs=sections.filter(x=>x.parent_id===sec.id);
     return `<div class="org-branch${sec.parent_id?' org-subbranch':''}">
-      <div class="org-section${sec.parent_id?' org-subsection':''}"${orgDropAttrs(sec.id,'member')}><span>${esc(sec.name)}</span>`
+      <div class="org-section${sec.parent_id?' org-subsection':''}"${orgDropAttrs(sec.id,'member')}>`
+      +(isManager()?`<span class="org-drag" title="${esc(t.dragOrgHint)}" draggable="true" data-drag-section="${esc(sec.id)}" ondragstart="orgSectionDragStart(event,this)">⠿</span>`:'')
+      +`<span>${esc(sec.name)}</span>`
       +managerBtn(`<button type="button" class="org-edit" data-id="${esc(sec.id)}" onclick="openSectionEditor(this)">${t.editSection}</button>`)
       +managerBtn(`<button type="button" class="org-edit" data-parent="${esc(sec.id)}" onclick="openSectionEditor(null,null,{parentId:Number(this.dataset.parent)})">+ ${t.subsection}</button>`)
       +`</div>`
@@ -970,9 +987,9 @@ function orgChartCard(){
     +'</div>';
   return `<section class="card" id="members"><h2>${t.orgChart}</h2>
     <p class="sub">${t.dragOrgHint}</p>
-    <div class="org"><div class="org-tree"><div class="org-root">${esc((DATA.circle_name&&(LANG==='en'?(DATA.circle_name.name_en||DATA.circle_name.name):DATA.circle_name.name))||t.members)}</div>
+    <div class="org"><div class="org-tree"><div class="org-root"${orgDropAttrs(-1,'section-root')}>${esc((DATA.circle_name&&(LANG==='en'?(DATA.circle_name.name_en||DATA.circle_name.name):DATA.circle_name.name))||t.members)}</div>
     ${repBox}
-    <div class="org-branches">${sections.filter(x=>!x.parent_id).map(branch).join('')}${unassignedBranch}</div></div></div></section>`;
+    <div class="org-branches"${orgDropAttrs(-1,'section-root')}>${sections.filter(x=>!x.parent_id).map(branch).join('')}${unassignedBranch}</div></div></div></section>`;
 }
 
 // Org chart drag & drop: drag a member onto a section to move
@@ -996,8 +1013,28 @@ function orgDragAttrs(e,secId,leader,representative){
     +` data-drag-representative="${representative?'1':''}"`;
 }
 function orgDropAttrs(secId,kind){
-  return ` ondragover="orgDragOver(event)" ondragleave="dragLeave(event)"`
+  return ` ondragover="orgDragOver(event,${secId},'${kind}')" ondragleave="dragLeave(event)"`
     +` ondrop="orgDrop(event,${secId},'${kind}')"`;
+}
+// Sections themselves drag too (manager-only handle in the
+// section header): drop on another section to nest under it, on
+// the circle name / representative / empty top area to bring it
+// back to the top level. A section cannot go under itself or
+// under one of its own subsections (no cycles; the backend
+// rejects those too).
+function orgSectionDragStart(ev,el){
+  ORG_DRAG={section:Number(el.dataset.dragSection)};
+  ev.dataTransfer.effectAllowed='move';
+  try{ev.dataTransfer.setData('text/plain','section:'+ORG_DRAG.section);}catch(e){}
+}
+const orgSectionDropParent=(secId,kind)=>
+  (kind==='section-root'||kind==='representative'||secId===0)?null:secId;
+function orgSectionDropValid(secId,kind,dragId){
+  const id=dragId||(ORG_DRAG&&ORG_DRAG.section);
+  if(!id) return true;
+  const parent=orgSectionDropParent(secId,kind);
+  if(parent===null) return true;
+  return parent!==id&&!sectionDescendantIds(id).has(parent);
 }
 function orgDragStart(ev,el){
   ORG_DRAG={name:el.dataset.dragName,id:el.dataset.dragId,
@@ -1007,13 +1044,37 @@ function orgDragStart(ev,el){
   ev.dataTransfer.effectAllowed='move';
   try{ev.dataTransfer.setData('text/plain',ORG_DRAG.name);}catch(e){}
 }
-function orgDragOver(ev){ev.preventDefault();ev.dataTransfer.dropEffect='move';
+function orgDragOver(ev,secId,kind){
+  // Invalid section drops (own descendant etc.) get no highlight
+  // and no preventDefault, so the browser shows them as refused.
+  if(ORG_DRAG&&ORG_DRAG.section&&!orgSectionDropValid(secId,kind)) return;
+  if(kind==='section-root'&&!(ORG_DRAG&&ORG_DRAG.section)) return;
+  ev.preventDefault();ev.stopPropagation();ev.dataTransfer.dropEffect='move';
   ev.currentTarget.classList.add('drop-target');}
 async function orgDrop(ev,secId,kind){
-  ev.preventDefault();ev.currentTarget.classList.remove('drop-target');
+  ev.preventDefault();ev.stopPropagation();
+  ev.currentTarget.classList.remove('drop-target');
   const d=ORG_DRAG;ORG_DRAG=null;
   if(!d) return;
   const t=T[LANG];
+  if(d.section){
+    if(!isManager()){alert(t.managerOnly);return;}
+    if(!orgSectionDropValid(secId,kind,d.section)) return;
+    const sec=(DATA.sections||[]).find(s=>s.id===d.section);
+    if(!sec) return;
+    const parent=orgSectionDropParent(secId,kind);
+    if((sec.parent_id||null)===parent) return;
+    const leader=sec.leader||(sec.leaders&&sec.leaders[0])||null;
+    try{
+      await apiPost('/api/sections/'+sec.id,
+        {name:sec.name,parent_id:parent,
+         leader_discord_id:leader?(leader.discord_id||''):'',
+         leader_name:leader?(leader.name||''):''});
+      await reloadData();
+    }catch(e){alert(t.failed+': '+e.message);}
+    return;
+  }
+  if(kind==='section-root') return;
   if((kind==='leader'||kind==='representative')&&!isManager()){
     alert(t.managerOnly);return;}
   if(kind==='representative'){
@@ -1279,7 +1340,7 @@ function pagePeople(){
         :''}
     </section>
     <section class="card" id="load"><h2>${t.load}</h2>
-      <p class="sub load-legend"><span class="sw sw-assigned"></span>${t.assigned}　<span class="sw sw-late"></span>${t.overdue}　<span class="sw sw-nodate"></span>${t.colNoDate}${NO_WAITING?'':`　<span class="sw sw-pending"></span>${t.pendingPlus}`}</p>
+      <p class="sub load-legend"><span class="load-count load-count-assigned">${LOAD_ICONS.assigned}</span>${t.assigned}　<span class="load-count load-count-late">${LOAD_ICONS.late}</span>${t.overdue}　<span class="load-count load-count-nodate">${LOAD_ICONS.nodate}</span>${t.colNoDate}${NO_WAITING?'':`　<span class="load-count load-count-pending">${LOAD_ICONS.pending}</span>${t.pendingPlus}`}</p>
       ${workload()}</section>
     ${orgChartCard()}`;
 }
