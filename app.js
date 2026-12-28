@@ -970,9 +970,9 @@ function orgChartCard(){
     +'</div>';
   return `<section class="card" id="members"><h2>${t.orgChart}</h2>
     <p class="sub">${t.dragOrgHint}</p>
-    <div class="org"><div class="org-root">${esc((DATA.circle_name&&(LANG==='en'?(DATA.circle_name.name_en||DATA.circle_name.name):DATA.circle_name.name))||t.members)}</div>
+    <div class="org"><div class="org-tree"><div class="org-root">${esc((DATA.circle_name&&(LANG==='en'?(DATA.circle_name.name_en||DATA.circle_name.name):DATA.circle_name.name))||t.members)}</div>
     ${repBox}
-    <div class="org-branches">${sections.filter(x=>!x.parent_id).map(branch).join('')}${unassignedBranch}</div></div></section>`;
+    <div class="org-branches">${sections.filter(x=>!x.parent_id).map(branch).join('')}${unassignedBranch}</div></div></div></section>`;
 }
 
 // Org chart drag & drop: drag a member onto a section to move
