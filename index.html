@@ -148,6 +148,11 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
   align-items:center;margin:7px 0;font-size:13px}
 .load-row>div:last-child{font-family:var(--mono);font-size:12px;text-align:right}
 .load-track{height:6px;background:#ece5d8;position:relative}
+.load-legend .sw{display:inline-block;width:14px;height:6px;margin-right:5px;vertical-align:middle}
+.sw-assigned{background:var(--indigo)}
+.sw-late{background:var(--accent)}
+.sw-pending{background:repeating-linear-gradient(45deg,#c98a1b 0 3px,transparent 3px 7px)}
+.member-filter{margin:0 0 8px}
 .load-bar{position:absolute;left:0;top:0;bottom:0;background:var(--indigo)}
 .load-late{position:absolute;top:0;bottom:0;background:var(--accent)}
 .load-pending{position:absolute;top:0;bottom:0;
@@ -206,6 +211,10 @@ a.loginbtn:hover{background:var(--ink)}
   border:1px solid var(--ink);border-radius:0;padding:6px 14px;cursor:pointer}
 .syncbtn:hover{background:var(--ink);color:var(--paper)}
 .syncbtn:disabled{opacity:.5;cursor:wait}
+button:disabled{opacity:.45;cursor:not-allowed}
+.dis-wrap{display:inline-block}
+.disc-image{max-width:100%;height:auto;display:block;margin:10px 0}
+.disc-desc{white-space:pre-wrap;line-height:1.7}
 dialog#detail{border:2px solid var(--ink);border-radius:0;background:var(--paper);
   color:var(--ink);max-width:780px;width:calc(100% - 32px);max-height:calc(100dvh - 40px);
   overflow-y:auto;padding:26px 30px 34px;position:relative}

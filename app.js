@@ -58,15 +58,15 @@ const hashFor=()=>'#'+SCOPE+'/'+PAGE
 const setHash=()=>history.replaceState(null,'',hashFor());
 const T={
  ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',prev:'前へ',nextWin:'次へ',backToday:'今日へ',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン（破線がその日付）',legendMine:'赤線＝今日',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
-     topics:'次の作業',board:'ボード',load:'負荷',
+     topics:'次の作業',board:'ボード',load:'タスクの割り当て状況',loadLegend:'紺＝担当　朱＝遅れあり　斜線＝担当依頼中',loadLegendNoWaiting:'紺＝担当　朱＝遅れあり',filteredBy:'で絞り込み中',
      colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
-     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当（複数選択可）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discArchived:'アーカイブ済み'},
+     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当（複数選択可）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discArchived:'アーカイブ済み',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能を利用するにはDiscordでログインする必要があります'},
  en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could not load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone (dashed line = its date)',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
-     topics:"What's Next",board:'Board',load:'Load',
+     topics:"What's Next",board:'Board',load:'Task assignments',loadLegend:'Indigo = assigned, vermilion = overdue, hatched = assignment pending',loadLegendNoWaiting:'Indigo = assigned, vermilion = overdue',filteredBy:'Showing only ',
      colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
-     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees (multiple)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add subtask',help:'Help',helpTitle:'What you can do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discArchived:'archived'}};
+     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees (multiple)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add subtask',help:'Help',helpTitle:'What you can do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discArchived:'archived',createTopic:'Create topic',topicTitle:'Thread title',topicImage:'Image (optional)',createTopicBtn:'Create thread',openInDiscord:'Open in Discord',loginRequired:'You need to log in with Discord to use this feature'}};
 // Bnder task number in front of the title, Lychee Redmine style:
 // "#29 第1話の脚本製作". Unlinked tickets have no number yet.
 const num=t=>t&&t.bnder_task_id?'#'+t.bnder_task_id+' ':'';
@@ -246,7 +246,7 @@ function goScope(scope){
   if(scope==='mine'&&!MINE_PAGES.includes(PAGE)) PAGE='board';
   setHash(); render(); window.scrollTo(0,0);
 }
-function goMember(name,id){MEMBER=name;MEMBER_ID=id||'';SCOPE='team';PAGE='people';OPEN_TICKET=null;OPEN_COMMENT=null;closeModal();setHash();render();}
+function goMember(name,id){MEMBER=name;MEMBER_ID=id||'';SCOPE='team';PAGE='board';OPEN_TICKET=null;OPEN_COMMENT=null;closeModal();setHash();render();window.scrollTo(0,0);}
 function clearMember(){MEMBER='';MEMBER_ID='';render();}
 function goProject(pid){PAGE='work';OPEN_TICKET=null;OPEN_COMMENT=null;closeModal();setHash();
   if(SCOPE==='team'&&!visibleTickets().some(x=>x.project_id===pid)){FILTER='all';MEMBER='';MEMBER_ID='';}
@@ -293,8 +293,8 @@ function pageWaiting(){
     ${waiting.length?`<div class="waiting-list">`+waiting.map(w=>`<div class="kcard waiting"><div class="t">${esc(w.title)}</div>
         ${w.member?`<div class="meta">${esc(w.member)}</div>`:''}
         <div class="waiting-actions">
-          <button type="button" onclick="completeWaiting(${w.id})">${t.complete}</button>
-          <button type="button" onclick="openNew(${w.id},this.dataset.title)" data-title="${esc(w.title)}">${t.makeTicket}</button>
+          ${editBtn(`<button type="button" onclick="completeWaiting(${w.id})">${t.complete}</button>`)}
+          ${editBtn(`<button type="button" onclick="openNew(${w.id},this.dataset.title)" data-title="${esc(w.title)}">${t.makeTicket}</button>`)}
         </div></div>`).join('')+'</div>'
       :`<p class="muted">${t.none}</p>`}
   </section>`;
@@ -323,18 +323,20 @@ function workload(){
       else {e.assigned++; if(periodState(x)==='overdue') e.late++;}
     }
   }
+  const rosterName=id=>{const e=(DATA.member_roster||[]).find(x=>String(x.discord_id||'')===String(id));return e?e.name:'';};
   for(const w of NO_WAITING?[]:(DATA.waiting||[])){
-    if(w.discord_id) entry(String(w.discord_id),w.member||'',String(w.discord_id)).pending++;
+    if(w.discord_id) entry(String(w.discord_id),w.member||rosterName(w.discord_id),String(w.discord_id)).pending++;
     else if(w.member&&!w.member.includes(' / ')) entry('name:'+w.member,w.member,'').pending++;
   }
   const list=[...rows.values()].filter(e=>e.assigned||e.pending)
-    .sort((a,b)=>(b.assigned+b.pending)-(a.assigned+a.pending)||b.late-a.late);
+    .sort((a,b)=>((a.name===t.unassigned)-(b.name===t.unassigned))
+      ||(b.assigned+b.pending)-(a.assigned+a.pending)||b.late-a.late);
   if(!list.length) return `<p class="muted">${t.none}</p>`;
   const max=Math.max(...list.map(e=>e.assigned+e.pending),1);
   return list.map(e=>{
     const nameHtml=e.name===t.unassigned
-      ? `<button class="linklike muted" onclick="setFilter('unassigned');goPage('board')">${esc(e.name)}</button>`
-      : personLink(e.name,e.id);
+      ? `<button class="linklike muted" onclick="clearMember();setFilter('unassigned');goPage('board')">${esc(e.name)}</button>`
+      : personLink(e.name||e.id,e.id);
     const label=`${t.assigned} ${e.assigned}${t.items}`
       +(e.late?` <span class="overdue">(${t.overdue} ${e.late}${t.items})</span>`:'')
       +(e.pending?` +${t.pendingPlus} ${e.pending}${t.items}`:'');
@@ -410,6 +412,12 @@ function timeline(list,showMilestones){
 // Only what a person needs: title, status, period, assignees,
 // description, subtasks, comments. Nothing mechanical.
 const canEdit=()=>!!(AUTH&&AUTH.authenticated&&AUTH.is_member_of_circle);
+// Discord-backed actions stay visible when logged out, disabled, with
+// a hover tooltip saying login is required (2026-12-28 instruction).
+// The wrapper span carries the tooltip: a disabled button itself
+// receives no mouse events.
+const editBtn=html=>canEdit()?html
+  :`<span class="dis-wrap" data-tip="${esc(T[LANG].loginRequired)}">${html.replace('<button','<button disabled')}</span>`;
 const bnderTag=t=>t.bnder_task_id
   ? `<span class="muted">${T[LANG].bnderLinked}${esc(t.bnder_task_id)}</span>`
   : `<span class="muted">${T[LANG].bnderUnlinked}</span>`;
@@ -466,12 +474,9 @@ function ticketForm(t,waitingId,forceNew){
     <label><span>${x.subAssignees} ${tip(x.assigneeNote)}</span><select name="sub_assignees" multiple size="7">${assigneeOptions(subSel)}</select></label>
     <label><span>${x.parent} ${tip(x.parentNote)}</span><select name="parent_id">${parentOptions(t)}</select></label>
     <label>${x.description}<textarea name="description" rows="4" maxlength="2000">${esc(t.description||'')}</textarea></label>
-    ${canEdit()
-      ? `<div class="tform-actions"><button type="submit" class="primary">${isNew?x.create:x.save}</button>
-         ${isNew?'':`<button type="button" class="danger" onclick="deleteTicket(${t.id})">${x.del}</button>`}
-         <button type="button" onclick="closeDetail()">${x.close}</button></div>`
-      : `<p class="muted">${x.loginToEdit}</p>
-         <div class="tform-actions"><button type="button" onclick="closeDetail()">${x.close}</button></div>`}
+    <div class="tform-actions">${editBtn(`<button type="submit" class="primary">${isNew?x.create:x.save}</button>`)}
+         ${isNew?'':editBtn(`<button type="button" class="danger" onclick="deleteTicket(${t.id})">${x.del}</button>`)}
+         <button type="button" onclick="closeDetail()">${x.close}</button></div>
     <p id="formResult" class="muted"></p>
   </form>`;
 }
@@ -482,9 +487,7 @@ function ticketForm(t,waitingId,forceNew){
 function subtasksHtml(t){
   const kids=treeOrder(DATA.tickets.filter(k=>k.parent_id===t.id));
   return `<section class="subtasks"><div class="subtasks-head"><h3>${T[LANG].subtasks}</h3>`
-    +(canEdit()
-      ? `<button type="button" class="add-subtask" onclick="openNewChild(${t.id})">+ ${T[LANG].addSubtask}</button>`
-      : '')
+    +editBtn(`<button type="button" class="add-subtask" onclick="openNewChild(${t.id})">+ ${T[LANG].addSubtask}</button>`)
     +'</div>'
     +(kids.length
       ? '<ul>'+kids.map(k=>`<li><button class="linklike" onclick="openDetail(${k.id})">${esc(titleOf(k))}</button>`
@@ -519,12 +522,10 @@ function openDetail(id,commentNum){
     +ticketForm(t)+subtasksHtml(t)
     +`<section class="comments" id="comments"><h3>${T[LANG].comments}</h3>
        <div id="commentList"><p class="muted">${T[LANG].loadingComments}</p></div>
-       ${canEdit()
-         ? `<form id="commentForm" class="comment-form">
-              <textarea name="text" rows="3" maxlength="4000" required placeholder="${T[LANG].commentPlaceholder}"></textarea>
-              <div class="tform-actions"><button type="submit" class="primary">${T[LANG].postComment}</button></div>
-              <p id="commentResult" class="muted"></p></form>`
-         : `<p class="muted">${T[LANG].loginToEdit}</p>`}
+       <form id="commentForm" class="comment-form">
+              <textarea name="text" rows="3" maxlength="4000" required placeholder="${T[LANG].commentPlaceholder}"${canEdit()?'':' disabled'}></textarea>
+              <div class="tform-actions">${editBtn(`<button type="submit" class="primary">${T[LANG].postComment}</button>`)}</div>
+              <p id="commentResult" class="muted"></p></form>
      </section>`);
   const f=$('#ticketForm');
   f.onsubmit=async ev=>{ev.preventDefault();await saveTicket(id,f);};
@@ -582,15 +583,15 @@ const PAGE_HELP={
   en:{body:'Tasks are grouped by project, with children indented under their parent. Done items are folded away.',
       steps:['Click a title to view and edit the ticket in a popup.','Add a subtask from the parent ticket\'s popup.']}},
  people:{
-  ja:{body:'メンバーの名前をクリックすると、その人の次の作業が出ます。負荷は、実際に担当している件数と遅れ、担当依頼中を分けて出します。',
-      steps:['名前をクリックすると「次の作業」にその人の担当が並びます。','「全員に戻す」で元に戻ります。']},
+  ja:{body:'メンバーの名前をクリックすると、その人の次の作業が出ます。名前をクリックすると、その人で絞り込んだボードが出ます。タスクの割り当て状況は、実際に担当している件数と遅れ、担当依頼中を分けて出します。',
+      steps:['名前をクリックすると、その人で絞り込んだボードが出ます。','「全員に戻す」で絞り込みを解除できます。']},
   en:{body:"Click a person's name to see what's next for them. Load shows assigned count, overdue, and assignment-pending separately.",
-      steps:["Click a name and their tickets appear under What's Next.",'Show everyone brings the full view back.']}},
+      steps:['Click a name to see the board filtered to them.','Show everyone clears the filter.']}},
  decisions:{
   ja:{body:'サーバー内のスレッドが議題として並びます。会話から拾うのではなく、スレッドそのものが基準です。個人の未完了タスクにはしません。',
-      steps:['タイトルをクリックするとDiscordのスレッドが開きます。','「解決」「ボツとしてマーク」で振り分け、「復活させる」で進行中に戻せます。']},
+      steps:['タイトルをクリックすると、説明と画像がポップアップで出ます。','「議題を作成」でDiscordにスレッドを作れます（ログインが必要）。','「解決」「ボツとしてマーク」で振り分け、「復活させる」で進行中に戻せます。']},
   en:{body:'The server\'s Discord threads are the topics. They are not picked out of conversation, and they are not turned into personal tasks.',
-      steps:['Click a title to open the Discord thread.','Resolved / Mark as dropped sorts a topic; Revive brings it back to open.']}},
+      steps:['Click a title to see its description and image in a popup.','Create topic makes a real Discord thread (login required).','Resolved / Mark as dropped sorts a topic; Revive brings it back to open.']}},
 };
 function openHelp(page){
   const h=PAGE_HELP[page]; if(!h) return;
@@ -753,7 +754,9 @@ function membersCard(){
 function filterChips(){
   const t=T[LANG];
   const filters=[['all',t.fAll],['overdue',t.fOverdue],['soon',t.fSoon],['unassigned',t.fUnassigned],['nodate',t.fNoDate]];
-  return `<div class="chips">${filters.map(([f,label])=>`<button class="chip ${FILTER===f?'on':''}" onclick="setFilter('${f}')">${label}</button>`).join('')}</div>`;
+  const memberBar=(SCOPE==='team'&&(MEMBER||MEMBER_ID))
+    ? `<p class="sub member-filter">${esc(MEMBER)}${t.filteredBy} <button type="button" class="btn-small" onclick="clearMember()">× ${t.clear}</button></p>` : '';
+  return memberBar+`<div class="chips">${filters.map(([f,label])=>`<button class="chip ${FILTER===f?'on':''}" onclick="setFilter('${f}')">${label}</button>`).join('')}</div>`;
 }
 function pageBoard(list){
   const t=T[LANG];
@@ -805,14 +808,16 @@ function pagePeople(){
         +(mine.map(ticketRow).join('')||`<p class="muted">${t.none}</p>`)
         :''}
     </section>
-    <section class="card" id="load"><h2>${t.load}</h2>${workload()}</section>
+    <section class="card" id="load"><h2>${t.load}</h2>
+      <p class="sub load-legend"><span class="sw sw-assigned"></span>${t.assigned}　<span class="sw sw-late"></span>${t.overdue}${NO_WAITING?'':`　<span class="sw sw-pending"></span>${t.pendingPlus}`}</p>
+      ${workload()}</section>
     ${membersCard()}`;
 }
 function pageDecisions(){
   const t=T[LANG], items=DATA.discussions||[];
-  const btn=(d,state,label)=>canEdit()
-    ? ` <button type="button" class="btn-small" onclick="discussionState('${d.id}','${state}')">${label}</button>` : '';
-  const line=d=>`<div class="row"><div><div class="t">・<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a>`
+  const btn=(d,state,label)=>' '+editBtn(
+    `<button type="button" class="btn-small" onclick="discussionState('${d.id}','${state}')">${label}</button>`);
+  const line=d=>`<div class="row"><div><div class="t">・<button type="button" class="linklike" onclick="openDiscussion('${d.id}')">${esc(d.title)}</button>`
     +(d.parent_name?` <span class="muted">${esc(d.parent_name)}</span>`:'')
     +(d.archived?` <span class="muted">(${t.discArchived})</span>`:'')
     +(d.state==='open' ? btn(d,'resolved',t.discResolve)+btn(d,'rejected',t.discReject)
@@ -823,14 +828,61 @@ function pageDecisions(){
     return `<h3>${label}</h3>`+(list.map(line).join('')||`<p class="muted">${t.none}</p>`);
   };
   return `<section class="card" id="decisions"><h2>${t.decisions} ${helpBtn('decisions')}</h2>
+      <div class="tform-actions">${editBtn(`<button type="button" class="primary" onclick="openCreateTopic()">+ ${t.createTopic}</button>`)}</div>
       ${group('open',t.discOpen)}
       ${group('resolved',t.discResolved)}
       ${group('rejected',t.discRejected)}
     </section>`;
 }
+// Thread title opens a popup: title, description, image, and the
+// link into Discord itself.
+function openDiscussion(id){
+  const t=T[LANG], d=(DATA.discussions||[]).find(x=>x.id===id);
+  if(!d) return;
+  const btn=(state,label)=>' '+editBtn(
+    `<button type="button" class="btn-small" onclick="discussionState('${d.id}','${state}')">${label}</button>`);
+  openModal(`<div class="detail-head"><h2>${esc(d.title)}</h2>
+    <p class="meta">${d.parent_name?esc(d.parent_name)+' ・ ':''}${d.archived?'('+t.discArchived+') ・ ':''}<a href="${esc(d.url)}" target="_blank" rel="noopener">${t.openInDiscord}</a></p></div>
+    ${d.image_url?`<img class="disc-image" src="${esc(d.image_url)}" alt="">`:''}
+    ${d.description?`<p class="disc-desc">${esc(d.description)}</p>`:''}
+    <div class="tform-actions">${d.state==='open'
+      ? btn('resolved',t.discResolve)+btn('rejected',t.discReject)
+      : btn('open',t.discRevive)}
+      <button type="button" onclick="closeDetail()">${t.close}</button></div>`);
+}
+function openCreateTopic(){
+  const t=T[LANG];
+  openModal(`<div class="detail-head"><h2>${t.createTopic}</h2></div>
+  <form id="topicForm" class="tform">
+    <label>${t.topicTitle}<input name="title" required maxlength="100"></label>
+    <label>${t.description}<textarea name="description" rows="5" maxlength="2000"></textarea></label>
+    <label>${t.topicImage}<input type="file" name="image" accept="image/*"></label>
+    <div class="tform-actions"><button type="submit" class="primary">${t.createTopicBtn}</button>
+      <button type="button" onclick="closeDetail()">${t.close}</button></div>
+    <p id="topicResult" class="muted"></p>
+  </form>`);
+  $('#topicForm').onsubmit=async ev=>{
+    ev.preventDefault();
+    const f=ev.target, out=$('#topicResult');
+    const payload={title:f.title.value.trim(),description:f.description.value.trim()};
+    const file=f.image.files&&f.image.files[0];
+    if(file){
+      if(file.size>8*1024*1024){out.textContent=t.failed+': image > 8MB';return;}
+      payload.image={name:file.name,content_type:file.type,
+        data_base64:await new Promise((res,rej)=>{
+          const r=new FileReader();
+          r.onload=()=>res(String(r.result).split(',')[1]||'');
+          r.onerror=rej; r.readAsDataURL(file);})};
+    }
+    try{
+      await apiPost('/api/discussions/create',payload);
+      closeDetail(); await reloadData();
+    }catch(e){out.textContent=t.failed+': '+e.message;}
+  };
+}
 async function discussionState(id,state){
   if(!canEdit()){alert(T[LANG].loginToEdit);return;}
-  try{await apiPost('/api/discussions/'+id+'/state',{state});await reloadData();}
+  try{await apiPost('/api/discussions/'+id+'/state',{state});closeDetail();await reloadData();}
   catch(e){alert(T[LANG].failed+': '+e.message);}
 }
 
@@ -871,7 +923,7 @@ function render(){
   <nav class="scopenav" aria-label="${esc(t.teamScope)} / ${esc(t.mineScope)}">
     <button class="${SCOPE==='team'?'on':''}" onclick="goScope('team')">${t.teamScope}</button>
     <button class="${SCOPE==='mine'?'on':''}" onclick="goScope('mine')">${t.mineScope}</button>
-  ${canEdit()?`<button class="newticket" onclick="openNew()">+ ${t.newTicket}</button>`:''}</nav>
+  ${editBtn(`<button class="newticket" onclick="openNew()">+ ${t.newTicket}</button>`)}</nav>
   <nav class="pagenav">${pages.map(([id,label])=>`<button class="${PAGE===id?'on':''}" onclick="goPage('${id}')">${label}</button>`).join('')}</nav>
   ${body}`;
 }
