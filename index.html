@@ -198,6 +198,15 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
 .drawer-close{position:absolute;top:10px;right:14px;font-size:24px;line-height:1;
   background:none;border:none;cursor:pointer;color:var(--muted);padding:4px}
 .drawer-close:hover{color:var(--ink)}
+
+.personal-add{display:flex;gap:8px;margin:8px 0}
+.personal-add input{flex:1;font:inherit;font-size:13.5px;background:transparent;
+  border:1px solid var(--rule);border-radius:0;padding:6px 8px;color:var(--ink)}
+.personal-add button{font:inherit;font-size:13.5px;background:transparent;color:var(--ink);
+  border:1px solid var(--ink);border-radius:0;padding:6px 12px;cursor:pointer}
+.personal-add button:hover{background:var(--ink);color:var(--paper)}
+.priority li.done-task label{color:var(--muted);text-decoration:line-through}
+.pagenav button:last-child{margin-left:auto}
 </style></head><body>
 <header><h1>project-tracker</h1><span class="circle" id="circleName"></span>
 <button id="langBtn" type="button" title="Language / 言語" aria-label="Language / 言語"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg><span id="langLabel">English</span></button>

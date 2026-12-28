@@ -20,14 +20,14 @@ const params = new URLSearchParams(location.search);
 const $=s=>document.querySelector(s);
 let DATA=null, LANG=params.get('lang')==='en'?'en':'ja', FILTER='all', AUTH=null, VIEW='all', MEMBER='';
 let PAGE=(location.hash||'#board').slice(1);
-if(!['board','timeline','work','people','waiting'].includes(PAGE)) PAGE='board';
+if(!['board','timeline','work','people','waiting','mine'].includes(PAGE)) PAGE='board';
 const T={
- ja:{tickets:'期間作業',overdue:'期限超過',waiting:'返事待ち',decisions:'共同決定',reminders:'リマインド',next:'次の一歩',timeline:'タイムライン',work:'作業',people:'人',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の一歩が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
+ ja:{tickets:'期間作業',overdue:'期限超過',waiting:'返事待ち',decisions:'共同決定',reminders:'リマインド',next:'次の一歩',timeline:'タイムライン',work:'作業',people:'人',minePage:'個人',myBoard:'あなたのボード',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の一歩が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
      topics:'優先',board:'ボード',load:'負荷',
      colOverdue:'期限超過',colNow:'期間中',colLater:'これから',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'期限超過',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
      dueSoon:'期限間近',related:'関連候補',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインするとあなた専用のダッシュボードが表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',myWaiting:'あなたへの返事待ち',sync:'Bnderと同期',syncing:'同期中…',synced:'Bnder同期済み',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者（複数選択可）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',signalSent:'送信しました'},
- en:{tickets:'Period work',overdue:'Past target date',waiting:'Waiting',decisions:'Joint decisions',reminders:'Reminders',next:'My next steps',timeline:'Timeline',work:'Work',people:'People',unassigned:'Unassigned',unknown:'No date yet',today:'Today',pick:'Click a name to see their next steps here.',clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:'items',
+ en:{tickets:'Period work',overdue:'Past target date',waiting:'Waiting',decisions:'Joint decisions',reminders:'Reminders',next:'My next steps',timeline:'Timeline',work:'Work',people:'People',minePage:'Mine',myBoard:'Your board',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No date yet',today:'Today',pick:'Click a name to see their next steps here.',clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:'items',
      topics:'Priority',board:'Board',load:'Load',
      colOverdue:'Past date',colNow:'In period',colLater:'Upcoming',colNoDate:'No date yet',
      fAll:'All',fOverdue:'Past date',fUnassigned:'Unassigned',fNoDate:'No date',fSoon:'Within 7 days',
@@ -113,7 +113,7 @@ function topics(){
   const me=(AUTH&&AUTH.member_name)||MEMBER||'';
   const pool=me?DATA.tickets.filter(t=>t.assignees.some(a=>a.member===me)):DATA.tickets;
   const ranked=pool.map(t=>({t,...risks(t)})).filter(x=>x.score>0)
-    .sort((a,b)=>b.score-a.score).slice(0,5);
+    .sort((a,b)=>b.score-a.score).slice(0,3);
   if(!ranked.length) return `<aside class="priority"><h2>${T[LANG].topics}</h2><p class="muted">${T[LANG].none}</p></aside>`;
   return `<aside class="priority"><h2>${T[LANG].topics}${me?'（'+esc(me)+'）':''}</h2><ul>`+
     ranked.map(({t,tags})=>{
@@ -129,7 +129,7 @@ function board(list){
     return `<div class="col"><h4>${label} <span class="n">${cards.length}</span></h4>`+
       cards.map(t=>`<div class="kcard" onclick="openDetail(${t.id})" title="${esc(t.title)}"><div class="t">${esc(t.title)}</div>
         <div class="meta">${people(t)}</div>
-        <div class="meta">${dateLabel(t)} <span class="muted">${esc(statusLabel(t.status))}</span></div></div>`).join('')+'</div>';
+        <div class="meta">${dateLabel(t)}</div></div>`).join('')+'</div>';
   }).join('')+'</div>';
 }
 function workload(){
@@ -313,7 +313,7 @@ function renderAuth(){
   const name=AUTH.member_name||u.global_name||u.username||'';
   box.innerHTML=`${u.avatar_url?`<img src="${esc(u.avatar_url)}" alt="">`:''}<span>${esc(name)}</span>`
     +`<button class="logout" onclick="logout()">${t.logout}</button>`;
-  vt.style.display=AUTH.member_name?'':'none';
+  vt.style.display='none';
 }
 async function logout(){
   try{await fetch(API_BASE+'/auth/logout',{method:'POST',credentials:'include'});}catch(e){}
@@ -372,12 +372,6 @@ function pageBoard(list){
   const overdue=DATA.tickets.filter(x=>periodState(x)==='overdue');
   const waiting=waitingList();
   return `${loginBanner()}
-  <section class="stats">
-    <button class="stat" onclick="setFilter('all')"><b>${DATA.tickets.length}</b><span>${t.tickets}</span></button>
-    <button class="stat ${overdue.length?'alert':''}" onclick="setFilter('overdue')"><b>${overdue.length}</b><span>${t.overdue}</span></button>
-    <button class="stat" onclick="goPage('waiting')"><b>${waiting.length}</b><span>${t.waiting}</span></button>
-    <button class="stat" onclick="goPage('waiting')"><b>${DATA.decisions.length}</b><span>${t.decisions}</span></button>
-  </section>
   ${filterChips()}
   <div class="board-layout">
     <section class="card" id="board"><h2>${t.board}</h2>${board(list)}</section>
@@ -401,7 +395,7 @@ function pagePeople(){
   const t=T[LANG], m=member();
   const mine=m?DATA.tickets.filter(x=>x.assignees.some(a=>a.member===m))
     .sort((a,b)=>(a.end_date||'9999')<(b.end_date||'9999')?-1:1).slice(0,3):[];
-  return `${personalCard()}
+  return `
     <section class="card next" id="next"><h2>${t.next}</h2>
       ${m?`<p class="sub">${esc(m)} <button class="linklike" onclick="clearMember()">× ${t.clear}</button></p>`+mine.map(ticketRow).join('')+
         `<div class="signal">
@@ -428,13 +422,55 @@ function pageWaiting(){
       </details>
     </section>`;
 }
+
+// Personal page: organise your own work. Your board (tickets assigned
+// to you, editable in the sidebar, synced with Bnder) plus personal
+// tasks kept on this device only. Separate from the circle pages.
+const personalKey=()=>'pt-personal-'+(params.get('circle')||'')+'-'+((AUTH&&AUTH.member_name)||'anon');
+const personalTasks=()=>{try{return JSON.parse(localStorage.getItem(personalKey())||'[]')}catch(e){return[]}};
+function savePersonal(list){localStorage.setItem(personalKey(),JSON.stringify(list));render();}
+function addPersonal(ev){ev.preventDefault();const v=ev.target.task.value.trim();if(!v)return;
+  savePersonal([...personalTasks(),{id:Date.now(),title:v,done:false}]);}
+function togglePersonal(id){savePersonal(personalTasks().map(x=>x.id===id?{...x,done:!x.done}:x));}
+function deletePersonal(id){savePersonal(personalTasks().filter(x=>x.id!==id));}
+function pageMine(){
+  const t=T[LANG];
+  if(!AUTH||!AUTH.authenticated) return loginBanner();
+  if(!AUTH.member_name) return `<section class="card"><h2>${t.minePage}</h2><p class="muted">${t.loginHint}</p></section>`;
+  const me=AUTH.member_name;
+  const own=DATA.tickets.filter(x=>x.assignees.some(a=>a.member===me));
+  const next=own.filter(x=>x.status!=='done')
+    .sort((a,b)=>(a.end_date||'9999')<(b.end_date||'9999')?-1:1).slice(0,3);
+  const waitingMe=waitingList().filter(r=>((r.note||'')+(r.title||'')).includes(me));
+  const mine=personalTasks();
+  return `<section class="card personal"><h2>${t.myDash}（${esc(me)}）</h2>
+    <h3>${t.next}</h3>${next.map(ticketRow).join('')||`<p class="muted">${t.none}</p>`}
+    <div class="signal">
+      <button onclick="signal('Going fine')">Going fine</button>
+      <button onclick="signal('Might be late')">Might be late</button>
+      <button onclick="signal('Stuck, need help')">Stuck, need help</button>
+    </div><p id="signalResult" class="muted"></p></section>
+  <div class="board-layout">
+    <section class="card" id="myboard"><h2>${t.myBoard}</h2>${board(own)}</section>
+    <aside class="priority"><h2>${t.personalTasks}</h2>
+      <p class="sub">${t.personalNote}</p>
+      <form class="personal-add" onsubmit="addPersonal(event)">
+        <input name="task" placeholder="${t.taskPlaceholder}" maxlength="200">
+        <button type="submit">${t.addTask}</button></form>
+      <ul>${mine.map(x=>`<li class="${x.done?'done-task':''}">
+        <label><input type="checkbox" ${x.done?'checked':''} onchange="togglePersonal(${x.id})"> ${esc(x.title)}</label>
+        <button class="linklike muted" onclick="deletePersonal(${x.id})">×</button></li>`).join('')||`<li class="muted">${t.none}</li>`}</ul>
+    </aside>
+  </div>
+`;
+}
 function render(){
   const t=T[LANG], list=visibleTickets();
   $('#langLabel').textContent=LANG==='ja'?'English':'日本語';
   $('#circleName').textContent=LANG==='en'?(DATA.circle_name.name_en||DATA.circle_name.name):DATA.circle_name.name;
   renderAuth();
-  const pages=[['board',t.board],['timeline',t.timeline],['work',t.work],['people',t.people],['waiting',t.waiting]];
-  const body={board:pageBoard,timeline:pageTimeline,work:pageWork,people:pagePeople,waiting:pageWaiting}[PAGE](list);
+  const pages=[['board',t.board],['timeline',t.timeline],['work',t.work],['people',t.people],['waiting',t.waiting],['mine',t.minePage]];
+  const body={board:pageBoard,timeline:pageTimeline,work:pageWork,people:pagePeople,waiting:pageWaiting,mine:pageMine}[PAGE](list);
   $('#app').innerHTML=`
   <div class="syncbar"><button class="syncbtn" onclick="syncBnder(this)">${t.sync}</button>
   ${DATA.bnder_sync&&DATA.bnder_sync.status==='ok'?`<span class="muted">${t.synced}（Bnder ${DATA.bnder_sync.bnder_tasks}${t.items}）</span>`:''}
@@ -449,7 +485,7 @@ async function signal(s){
 }
 window.addEventListener('hashchange',()=>{
   const p=(location.hash||'#board').slice(1);
-  if(['board','timeline','work','people','waiting'].includes(p)&&p!==PAGE){PAGE=p;if(DATA)render();}
+  if(['board','timeline','work','people','waiting','mine'].includes(p)&&p!==PAGE){PAGE=p;if(DATA)render();}
 });
 (async()=>{
   const circle=params.get('circle');
@@ -464,9 +500,7 @@ window.addEventListener('hashchange',()=>{
   AUTH=DATA.auth||null;
   $('#viewMine').onclick=()=>setView('mine');
   $('#viewAll').onclick=()=>setView('all');
-  if(AUTH&&AUTH.authenticated&&AUTH.member_name&&AUTH.is_member_of_circle){
-    VIEW='mine'; MEMBER=AUTH.member_name;
-  }
+  // Board (whole circle) is what you see first; personal page is separate.
   $('#langBtn').onclick=()=>{LANG=LANG==='ja'?'en':'ja';
     const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u);render();};
   render();
