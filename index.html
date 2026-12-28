@@ -551,6 +551,23 @@ dialog#confirmDlg::backdrop{background:rgba(27,24,21,.45)}
 dialog#confirmDlg .tform-actions{justify-content:flex-end}
 dialog#confirmDlg .confirm-form label{display:grid;gap:6px;margin-bottom:18px;font-size:13px;color:var(--muted)}
 dialog#confirmDlg .confirm-field{width:100%;box-sizing:border-box}
+dialog#previewDlg{border:2px solid var(--ink);border-radius:0;background:var(--paper);
+  color:var(--ink);max-width:960px;width:calc(100% - 32px);max-height:calc(100dvh - 40px);
+  overflow-y:auto;padding:20px 24px 26px;position:fixed;inset:0;margin:auto;height:fit-content;z-index:10000}
+dialog#previewDlg::backdrop{background:rgba(27,24,21,.45)}
+dialog#previewDlg{overscroll-behavior:contain}
+.preview-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.preview-head .t{font-weight:700;word-break:break-all}
+.preview-head .meta{color:var(--muted);font-size:12.5px;margin-top:4px}
+.preview-head .right{display:flex;gap:6px;flex-wrap:wrap}
+.preview-note{font-size:12.5px;margin:10px 0}
+.preview-body{margin-top:8px}
+.preview-img{max-width:100%;height:auto;display:block;margin:0 auto}
+.preview-pdf{width:100%;height:min(70dvh,800px);border:1px solid var(--rule)}
+.preview-media{width:100%;max-height:70dvh}
+.preview-text{white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.6;
+  border:1px solid var(--rule);padding:12px;max-height:70dvh;overflow:auto;background:#fffdf8}
+
 .comment-label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
 /* First-paint skeleton while app.js + the fast dashboard load. */
 .skel{border:1px solid var(--rule);padding:16px;margin:16px 0}
@@ -572,13 +589,14 @@ dialog#confirmDlg .confirm-field{width:100%;box-sizing:border-box}
 </footer>
 <dialog id="detail" aria-label="チケット"></dialog>
 <dialog id="confirmDlg" aria-label="確認"></dialog>
+<dialog id="previewDlg" aria-label="プレビュー"></dialog>
 <script>
 (function(){
   // GitHub Pages sends Cache-Control: max-age=600 and a Discord
   // Activity cannot be reloaded, so an unversioned app.js kept
   // serving the previous build. Ask version.json without cache
   // and load exactly that app.js; bump version.json on deploy.
-  var BUILD='202612290230';
+  var BUILD='202612290850';
   window.PROJECT_TRACKER_BUILD=BUILD;
   var done=false;
   function load(v){
