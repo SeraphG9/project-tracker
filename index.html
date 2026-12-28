@@ -401,6 +401,11 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .tform label.org-assign{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)}
 .tform label.org-assign input[type=checkbox]{width:auto}
 .tform label.org-assign input:not([type=checkbox]){flex:1}
+.role-import-list{display:grid;gap:2px;max-height:46dvh;overflow-y:auto;
+  border:1px solid var(--rule);padding:8px 10px}
+.role-import-row{padding:5px 2px;cursor:pointer;flex-wrap:wrap}
+.role-import-row:hover{background:#f3eee3}
+.role-import-name{font-weight:600}
 .org-members{width:190px;margin:14px auto 0;display:grid;gap:0;position:relative}
 .org-members::before{content:"";position:absolute;top:-14px;left:50%;
   width:1.5px;height:14px;background:var(--rule)}
