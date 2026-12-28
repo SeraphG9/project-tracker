@@ -202,5 +202,51 @@ footer{border-top:1px solid var(--rule);padding:18px 20px;color:var(--muted);fon
   document.querySelectorAll('#backLink,.brand').forEach(function(a){a.href=back;});
 })();
 </script>
+<script>
+// Inside the Discord Activity external links do nothing as plain
+// anchors; route them through the SDK's openExternalLink, which
+// opens them in the device browser. Internal links stay in-frame.
+(function(){
+  var inDiscord=/[?&]frame_id=/.test(location.search)
+    ||/\.discordsays\.com$/.test(location.hostname);
+  if(!inDiscord) return;
+  var ready=null;
+  function ensureSdk(){
+    if(ready) return ready;
+    ready=new Promise(function(resolve,reject){
+      var s=document.createElement('script');
+      s.src='discord-sdk.bundle.js';
+      s.onload=resolve; s.onerror=reject;
+      document.head.appendChild(s);
+    }).then(function(){
+      var sdk=new window.DiscordSDK('1586936874230874275');
+      return sdk.ready().then(function(){return sdk;});
+    });
+    return ready;
+  }
+  document.addEventListener('click',function(event){
+    if(event.defaultPrevented) return;
+    var a=event.target&&event.target.closest
+      ?event.target.closest('a[href]'):null;
+    if(!a) return;
+    var href=a.getAttribute('href')||'';
+    if(!href||href.charAt(0)==='#') return;
+    var url;
+    try{url=new URL(a.href);}catch(e){return;}
+    if(url.origin===location.origin){
+      if(/\.html$/.test(url.pathname)&&!url.search&&location.search){
+        event.preventDefault();
+        location.href=url.pathname+location.search;
+      }
+      return;
+    }
+    if(url.protocol!=='http:'&&url.protocol!=='https:') return;
+    event.preventDefault();
+    ensureSdk().then(function(sdk){
+      return sdk.commands.openExternalLink({url:url.href});
+    }).catch(function(){window.open(url.href,'_blank','noopener');});
+  });
+})();
+</script>
 </body>
 </html>

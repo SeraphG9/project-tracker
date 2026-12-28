@@ -1691,6 +1691,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail();});
 
 // Discord login: API identifies the visitor from the session cookie.
 let DISCORD_SDK=null; // set once the Activity SDK is ready
+let DISCORD_SDK_READY=null;
 let ACTIVITY_AUTH_STATE=''; // '' | 'pending' | 'failed' (Discord only)
 let ACTIVITY_AUTH_DETAIL=''; // stage + safe error, shown in the banner
 function renderAuth(){
@@ -1713,23 +1714,7 @@ async function activityAuth(){
   ACTIVITY_AUTH_STATE='pending'; ACTIVITY_AUTH_DETAIL='';
   let stage='sdk-ready';
   try{
-    // Single-file bundle: the SDK's own module tree contains a
-    // _virtual/ directory, which GitHub Pages (Jekyll) does not
-    // serve, so importing discord-sdk/index.mjs fails in Discord.
-    if(!window.DiscordSDK){
-      await new Promise((resolve,reject)=>{
-        const s=document.createElement('script');
-        s.src='discord-sdk.bundle.js?v='
-          +encodeURIComponent(window.PROJECT_TRACKER_BUILD||'');
-        s.onload=resolve;
-        s.onerror=()=>reject(new Error('discord-sdk.bundle.js load failed'));
-        document.head.appendChild(s);
-      });
-    }
-    const sdk=new window.DiscordSDK(AUTH.client_id);
-    DISCORD_SDK=sdk;
-    await Promise.race([sdk.ready(),
-      new Promise((_,rej)=>setTimeout(()=>rej(new Error('sdk ready timeout')),15000))]);
+    const sdk=await ensureDiscordSdk();
     stage='authorize';
     const {code}=await sdk.commands.authorize({
       client_id:AUTH.client_id,
@@ -1785,14 +1770,76 @@ async function retryActivityAuth(){
 // nothing: external URLs must go through the SDK, which opens
 // them in the device's browser (2026-12-28: the knowledge-base
 // button appeared dead). In a browser this is never called.
+// The SDK is loaded lazily and shared: auto-auth only runs when
+// there is no session yet, but external links need the SDK even
+// when a retained session skipped authentication entirely.
+function ensureDiscordSdk(){
+  if(!IN_DISCORD) return Promise.resolve(null);
+  if(DISCORD_SDK_READY) return DISCORD_SDK_READY;
+  DISCORD_SDK_READY=(async()=>{
+    // Single-file bundle: the SDK's own module tree contains a
+    // _virtual/ directory, which GitHub Pages (Jekyll) does not
+    // serve, so importing discord-sdk/index.mjs fails in Discord.
+    if(!window.DiscordSDK){
+      await new Promise((resolve,reject)=>{
+        const s=document.createElement('script');
+        s.src='discord-sdk.bundle.js?v='
+          +encodeURIComponent(window.PROJECT_TRACKER_BUILD||'');
+        s.onload=resolve;
+        s.onerror=()=>reject(new Error('discord-sdk.bundle.js load failed'));
+        document.head.appendChild(s);
+      });
+    }
+    const sdk=new window.DiscordSDK(
+      (AUTH&&AUTH.client_id)||'1586936874230874275');
+    DISCORD_SDK=sdk;
+    await Promise.race([sdk.ready(),
+      new Promise((_,rej)=>setTimeout(
+        ()=>rej(new Error('sdk ready timeout')),15000))]);
+    return sdk;
+  })().catch(e=>{DISCORD_SDK_READY=null;DISCORD_SDK=null;throw e;});
+  return DISCORD_SDK_READY;
+}
 async function openExternal(url){
-  if(IN_DISCORD&&DISCORD_SDK&&DISCORD_SDK.commands
-      &&DISCORD_SDK.commands.openExternalLink){
-    await DISCORD_SDK.commands.openExternalLink({url});
-    return;
+  if(IN_DISCORD){
+    const sdk=await ensureDiscordSdk();
+    if(sdk&&sdk.commands&&sdk.commands.openExternalLink){
+      await sdk.commands.openExternalLink({url});
+      return;
+    }
   }
   window.open(url,'_blank','noopener');
 }
+// Every external link inside the Activity goes through the SDK:
+// a plain target=_blank (Markdown links, "Discordで開く", the
+// knowledge-base button) and a plain external navigation both
+// do nothing in the Discord frame. Same-origin links (privacy /
+// terms) navigate in-frame as before, keeping the Activity
+// parameters so those pages can use the SDK too. Links with
+// their own handler (file open, knowledge base) preventDefault
+// first and are left alone here.
+document.addEventListener('click',event=>{
+  if(!IN_DISCORD||event.defaultPrevented
+      ||event.metaKey||event.ctrlKey||event.shiftKey) return;
+  const a=event.target&&event.target.closest
+    ?event.target.closest('a[href]'):null;
+  if(!a) return;
+  const href=a.getAttribute('href')||'';
+  if(!href||href.startsWith('#')) return;
+  let url;
+  try{url=new URL(a.href);}catch(e){return;}
+  if(url.origin===location.origin){
+    if(/\.html$/.test(url.pathname)&&!url.search&&location.search){
+      event.preventDefault();
+      location.href=url.pathname+location.search;
+    }
+    return;
+  }
+  if(url.protocol!=='http:'&&url.protocol!=='https:') return;
+  event.preventDefault();
+  openExternal(url.href).catch(e=>alert(T[LANG].failed+': '
+    +(e.message||e)));
+});
 function openKnowledgeBase(event,link){
   if(!IN_DISCORD) return true;
   event.preventDefault();
