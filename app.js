@@ -30,14 +30,14 @@ const T={
      load:'担当者別の負荷',loadSub:'件数のみ（工数データが無いため時間換算はしません）。赤い部分は期限超過。',
      colOverdue:'期限超過',colNow:'期間中',colLater:'これから',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'期限超過',fUnassigned:'担当未定',fNoDate:'期限不明',fNoAgree:'合意未取得',fSoon:'7日以内',
-     dueSoon:'期限間近',noAgree:'合意未取得',related:'関連候補',elapsed:'バーの濃い部分＝期間の経過分（進捗ではない）',items:'件',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインするとあなた専用のダッシュボードが表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',myWaiting:'あなたへの返事・意見待ち',notMember:'このサーバーの参加者として確認できませんでした（全体表示）',unmapped:'メンバー名との対応付けが未設定です（全体表示）'},
+     dueSoon:'期限間近',noAgree:'合意未取得',related:'関連候補',elapsed:'バーの濃い部分＝期間の経過分（進捗ではない）',items:'件',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインするとあなた専用のダッシュボードが表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',myWaiting:'あなたへの返事・意見待ち',notMember:'このサーバーの参加者として確認できませんでした（全体表示）',unmapped:'メンバー名との対応付けが未設定です（全体表示）',sync:'Bnderと同期',syncing:'同期中…',synced:'Bnder同期済み',newTicket:'チケットを作成',edit:'開く・編集',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者（複数選択可）',agreement:'合意状態（ダッシュボード側のみ）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',saved:'保存しました',failed:'失敗しました'},
  en:{tickets:'Period work',overdue:'Past target date',waiting:'Waiting for replies',decisions:'Joint decisions',reminders:'Reminders',next:'My next steps',timeline:'Outlook',work:'Work by project',unassigned:'Unassigned',unknown:'No date yet',today:'Today',pick:'Pick a person above to see their next steps here.',none:'None',milestone:'Milestones',all:'Everyone',member:'Person',signalSent:'Sent',
      topics:"Today's topics",topicsSub:'Past-date items first, then items where lateness, unassigned and missing agreement overlap. Red = already late, yellow = not late yet but not ready.',
      board:'Board',boardSub:'No progress data exists, so cards are grouped by where the period sits relative to today, not by status.',
      load:'Load by person',loadSub:'Counts only (no effort data, so no hour conversion). Red part = past target date.',
      colOverdue:'Past date',colNow:'In period',colLater:'Upcoming',colNoDate:'No date yet',
      fAll:'All',fOverdue:'Past date',fUnassigned:'Unassigned',fNoDate:'No date',fNoAgree:'No agreement yet',fSoon:'Within 7 days',
-     dueSoon:'Due soon',noAgree:'No agreement yet',related:'Possibly related',elapsed:'Dark part of bar = elapsed calendar time (not progress)',items:'items',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see your personal dashboard',loginPending:'(login setup pending)',members:'Members',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',myWaiting:'Waiting on you',notMember:'Could not confirm you are in this server (showing everyone)',unmapped:'Your member name is not mapped yet (showing everyone)'}};
+     dueSoon:'Due soon',noAgree:'No agreement yet',related:'Possibly related',elapsed:'Dark part of bar = elapsed calendar time (not progress)',items:'items',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see your personal dashboard',loginPending:'(login setup pending)',members:'Members',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',myWaiting:'Waiting on you',notMember:'Could not confirm you are in this server (showing everyone)',unmapped:'Your member name is not mapped yet (showing everyone)',sync:'Sync with Bnder',syncing:'Syncing…',synced:'Synced with Bnder',newTicket:'New ticket',edit:'Open / edit',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees (multiple)',agreement:'Agreement (dashboard only)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',saved:'Saved',failed:'Failed'}};
 const AGREE={agreed:['合意済み','ok'],request_unanswered:['依頼未回答','wait'],opinion_not_obtained:['意見未取得','wait'],not_consulted:['未相談','']};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>new Date().toLocaleDateString('sv-SE');
@@ -58,6 +58,7 @@ const member=()=>$('#memberFilter').value;
 // Lychee dashboard 今日のトピック: rank by severity, red/yellow tags.
 function risks(t){
   const out=[]; let score=0;
+  if(t.status==='done') return {score:0,tags:out};
   if(t.end_date&&t.end_date<today()){score+=100+Math.min(daysBetween(t.end_date,today()),60);out.push(['red',`${T[LANG].overdue} ${daysBetween(t.end_date,today())}日`]);}
   else if(t.end_date&&daysBetween(today(),t.end_date)<=7){score+=70-daysBetween(today(),t.end_date);out.push(['',`${T[LANG].dueSoon} ${esc(t.end_date)}`]);}
   if(!t.assignees.length){score+=30;out.push(['',T[LANG].unassigned]);}
@@ -67,6 +68,7 @@ function risks(t){
   return {score,tags:out};
 }
 const periodState=t=>{
+  if(t.status==='done') return 'done';
   if(!t.end_date) return 'nodate';
   if(t.end_date<today()) return 'overdue';
   if(t.start_date&&t.start_date>today()) return 'later';
@@ -124,7 +126,7 @@ function ticketRow(t,anchor=true){
   const proj=DATA.projects.find(p=>p.id===t.project_id);
   return `<div class="row"${anchor?` id="ticket-${t.id}"`:``}><div><div class="t"><button class="linklike" onclick="goTicket(${t.id})">${esc(t.title)}</button></div>
     <div class="meta">${proj?`<button class="linklike" onclick="goProject('${esc(proj.id)}')">${esc(proj.name)}</button> ・ `:''}${esc(t.area||'')}${t.deliverable?' / '+esc(t.deliverable):''} ・ ${people(t)}</div></div>
-    <div class="right">${dateLabel(t)}<br>${badge(t.agreement)}</div></div>`;
+    <div class="right">${dateLabel(t)}<br>${badge(t.agreement)}<br><span class="badge">${esc(statusLabel(t.status))}</span> ${bnderTag(t)}<br><button class="linklike" onclick="openDetail(${t.id})">${T[LANG].edit}</button></div></div>`;
 }
 function topics(){
   const ranked=DATA.tickets.map(t=>({t,...risks(t)})).filter(x=>x.score>0)
@@ -149,7 +151,7 @@ function board(list){
 }
 function workload(){
   const counts=new Map();
-  for(const t of DATA.tickets){
+  for(const t of DATA.tickets.filter(x=>x.status!=='done')){
     const names=t.assignees.length?t.assignees.map(a=>a.member):[T[LANG].unassigned];
     for(const n of names){
       const c=counts.get(n)||{n:0,late:0}; c.n++;
@@ -165,7 +167,7 @@ function workload(){
     <div>${c.n}${T[LANG].items}${c.late?` <span class="overdue">/${c.late}</span>`:''}</div></div>`).join('');
 }
 function timeline(list){
-  const dated=list.filter(t=>t.end_date);
+  const dated=list.filter(t=>t.end_date&&t.status!=='done');
   const dates=[...dated.flatMap(t=>[t.start_date,t.end_date]),...DATA.milestones.map(m=>m.date),today()].filter(Boolean).sort();
   if(!dated.length&&!DATA.milestones.length) return `<p class="muted">${T[LANG].none}</p>`;
   const min=dates[0],max=dates[dates.length-1];
@@ -185,6 +187,119 @@ function timeline(list){
    }).join('')+
    DATA.milestones.map(m=>`<div class="g-row"><div><button class="linklike" onclick="goProject('${esc(m.project_id)}')">◆ ${esc(m.name)} ${esc(m.date)}</button></div>
      <div class="g-track">${todayLine}<div class="g-ms clickable" title="${esc(m.name)}" onclick="goProject('${esc(m.project_id)}')" style="left:${pos(m.date)}%"></div></div></div>`).join('')+'</div>';
+}
+
+
+// ---- Bnder two-way sync: ticket detail / edit / create / delete ----
+// Viewing is open; editing requires Discord login as a member of this
+// circle's server (enforced by the API, mirrored here for the UI).
+const canEdit=()=>!!(AUTH&&AUTH.authenticated&&AUTH.is_member_of_circle);
+const statusLabel=s=>({todo:T[LANG].stTodo,open:T[LANG].stTodo,
+  in_progress:T[LANG].stDoing,done:T[LANG].stDone}[s]||s||'');
+const bnderTag=t=>t.bnder_task_id
+  ? `<span class="badge ok">${T[LANG].bnderLinked}${esc(t.bnder_task_id)}</span>`
+  : `<span class="badge">${T[LANG].bnderUnlinked}</span>`;
+async function apiPost(path,payload){
+  const circle=params.get('circle');
+  const res=await fetch(API_BASE+path+'?circle='+encodeURIComponent(circle),
+    {method:'POST',credentials:'include',
+     headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.detail||data.error||res.status);
+  return data;
+}
+async function reloadData(){
+  const circle=params.get('circle');
+  const res=await fetch(API_BASE+'/api/dashboard?circle='+encodeURIComponent(circle),
+    {credentials:'include'});
+  if(res.ok){DATA=await res.json();AUTH=DATA.auth||AUTH;
+    const mf=$('#memberFilter');const cur=mf.value;
+    mf.innerHTML=`<option value="">${T[LANG].all}</option>`+DATA.members.map(x=>`<option>${esc(x)}</option>`).join('');
+    mf.value=[...mf.options].some(o=>o.value===cur)?cur:'';}
+  render();
+}
+async function syncBnder(btn){
+  if(btn){btn.disabled=true;btn.textContent=T[LANG].syncing;}
+  try{
+    const circle=params.get('circle');
+    const res=await fetch(API_BASE+'/api/bnder/sync?circle='+encodeURIComponent(circle),
+      {credentials:'include'});
+    const data=await res.json().catch(()=>({}));
+    if(data.status!=='ok') throw new Error(data.detail||data.status);
+    await reloadData();
+  }catch(e){alert(T[LANG].failed+': '+e.message);render();}
+}
+function assigneeOptions(selectedIds){
+  const roster=(DATA.member_roster||[]).filter(e=>e.discord_id);
+  return roster.map(e=>`<option value="${esc(e.discord_id)}"${selectedIds.includes(String(e.discord_id))?' selected':''}>${esc(e.name)}</option>`).join('');
+}
+function ticketForm(t){
+  const x=T[LANG], isNew=!t;
+  t=t||{title:'',start_date:today(),end_date:'',status:'todo',
+        agreement:'opinion_not_obtained',description:'',assignees:[]};
+  const sel=(t.assignees||[]).map(a=>String(a.discord_id||'')).filter(Boolean);
+  return `<form id="ticketForm" class="tform">
+    <label>${x.title}<input name="title" required maxlength="1250" value="${esc(t.title)}"></label>
+    <div class="tform-grid">
+      <label>${x.status}<select name="status">
+        ${[['todo',x.stTodo],['in_progress',x.stDoing],['done',x.stDone]]
+          .map(([v,l])=>`<option value="${v}"${(t.status===v||(v==='todo'&&t.status==='open'))?' selected':''}>${l}</option>`).join('')}
+      </select></label>
+      <label>${x.start}<input type="date" name="start_date" value="${esc(t.start_date||'')}"></label>
+      <label>${x.end}<input type="date" name="end_date" value="${esc(t.end_date||'')}"></label>
+      <label>${x.agreement}<select name="agreement">
+        ${Object.entries(AGREE).map(([v,[l]])=>`<option value="${v}"${t.agreement===v?' selected':''}>${esc(l)}</option>`).join('')}
+      </select></label>
+    </div>
+    <label>${x.assignees}<select name="assignees" multiple size="7">${assigneeOptions(sel)}</select></label>
+    <label>${x.description}<textarea name="description" rows="3" maxlength="2000">${esc(t.description||'')}</textarea></label>
+    ${canEdit()
+      ? `<div class="tform-actions"><button type="submit" class="primary">${isNew?x.create:x.save}</button>
+         ${isNew?'':`<button type="button" class="danger" onclick="deleteTicket(${t.id})">${x.del}</button>`}
+         <button type="button" onclick="closeDetail()">${x.close}</button></div>`
+      : `<p class="muted">${x.loginToEdit}</p>
+         <div class="tform-actions"><button type="button" onclick="closeDetail()">${x.close}</button></div>`}
+    <p id="formResult" class="muted"></p>
+  </form>`;
+}
+function openDetail(id){
+  const t=DATA.tickets.find(x=>x.id===id);
+  if(!t) return;
+  const d=$('#detail');
+  d.innerHTML=`<div class="detail-head"><h2>${esc(t.title)}</h2>
+    <p class="meta">${bnderTag(t)} <span class="badge">${esc(statusLabel(t.status))}</span> ${badge(t.agreement)}</p></div>`
+    +ticketForm(t);
+  d.showModal();
+  const f=$('#ticketForm');
+  f.onsubmit=async ev=>{ev.preventDefault();await saveTicket(id,f);};
+}
+function openNew(){
+  const d=$('#detail');
+  d.innerHTML=`<div class="detail-head"><h2>${T[LANG].newTicket}</h2></div>`+ticketForm(null);
+  d.showModal();
+  const f=$('#ticketForm');
+  f.onsubmit=async ev=>{ev.preventDefault();await saveTicket(null,f);};
+}
+function closeDetail(){const d=$('#detail');if(d.open)d.close();}
+async function saveTicket(id,f){
+  const fd=new FormData(f);
+  const payload={title:fd.get('title'),status:fd.get('status'),
+    start_date:fd.get('start_date')||null,end_date:fd.get('end_date')||null,
+    agreement:fd.get('agreement'),description:fd.get('description')||'',
+    assignee_ids:fd.getAll('assignees')};
+  const out=$('#formResult');
+  try{
+    if(id==null) await apiPost('/api/tickets',payload);
+    else await apiPost('/api/tickets/'+id+'/update',payload);
+    closeDetail();await reloadData();
+  }catch(e){if(out)out.textContent=T[LANG].failed+': '+e.message;}
+}
+async function deleteTicket(id){
+  if(!confirm(T[LANG].confirmDelete)) return;
+  try{
+    await apiPost('/api/tickets/'+id+'/delete',{confirm:true});
+    closeDetail();await reloadData();
+  }catch(e){alert(T[LANG].failed+': '+e.message);}
 }
 
 // Discord login: API identifies the visitor from the session cookie.
@@ -270,6 +385,9 @@ function render(){
   $('#circleName').textContent=LANG==='en'?(DATA.circle_name.name_en||DATA.circle_name.name):DATA.circle_name.name;
   renderAuth();
   $('#app').innerHTML=`${loginBanner()}${personalCard()}
+  <div class="syncbar"><button class="syncbtn" onclick="syncBnder(this)">${t.sync}</button>
+  ${DATA.bnder_sync&&DATA.bnder_sync.status==='ok'?`<span class="muted">${t.synced}（Bnder ${DATA.bnder_sync.bnder_tasks}${t.items}）</span>`:''}
+  ${canEdit()?`<button class="syncbtn" onclick="openNew()">${t.newTicket}</button>`:''}</div>
   <nav class="nav">${[['topics',t.topics],['timeline',t.timeline],['board',t.board],['work',t.work],['next',t.next],['load',t.load],['waiting',t.waiting],['decisions',t.decisions]].map(([id,label])=>`<button onclick="goSection('${id}')">${label}</button>`).join('')}</nav>
   <section class="stats">
     <button class="stat" onclick="setFilter('all');goSection('board')"><b>${DATA.tickets.length}</b><span>${t.tickets}</span></button>
