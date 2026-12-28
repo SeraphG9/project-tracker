@@ -940,10 +940,11 @@ function orgChartCard(){
       +`</div>`;
   };
   const unassigned=roster.filter(e=>!(e.section_ids||[]).length);
-  const unassignedBranch=`<div class="org-branch">
+  // No セクション未所属 branch at all when nobody is unassigned.
+  const unassignedBranch=(unassigned.length?`<div class="org-branch">
       <div class="org-section org-section-none"${orgDropAttrs(0,'member')}><span>${t.unassignedSection}</span></div>
       <div class="org-members org-members-plain"${orgDropAttrs(0,'member')}>${unassigned.map(e=>memberBox(e,null)).join('')}</div>
-    </div>`
+    </div>`:'')
     +(isManager()?`<div class="org-branch"><div class="org-section org-new-section"${orgDropAttrs(-1,'new')}>＋ ${t.newSectionDrop}</div></div>`:'');
   const rep0=DATA.representative
     ? (byKey.get(String(DATA.representative.discord_id
