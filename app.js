@@ -275,15 +275,58 @@ const visibleTickets=()=>DATA.tickets.filter(t=>{
 function setFilter(f){FILTER=f;render();}
 function setSectionFilter(f){SECTION_FILTER=f;render();}
 function flash(el){if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}
-function goPage(p){PAGE=p;OPEN_TICKET=null;OPEN_COMMENT=null;closeModal();setHash();render();window.scrollTo(0,0);}
+let NAV_STACK=[], NAV_APPLYING=false;
+function pushNav(){
+  if(NAV_APPLYING) return;
+  const cur={scope:SCOPE,page:PAGE,ticket:OPEN_TICKET,comment:OPEN_COMMENT};
+  const last=NAV_STACK[NAV_STACK.length-1];
+  if(last&&JSON.stringify(last)===JSON.stringify(cur)) return;
+  NAV_STACK.push(cur); if(NAV_STACK.length>50) NAV_STACK.shift();
+  updateNavBtns();
+}
+function updateNavBtns(){
+  const b=document.querySelector('#backBtn');
+  if(b){b.disabled=!NAV_STACK.length;
+    b.textContent=LANG==='ja'?'← 戻る':'← Back';}
+  const r=document.querySelector('#reloadBtn');
+  if(r) r.textContent=LANG==='ja'?'↻ 再読み込み':'↻ Reload';
+}
+function goBack(){
+  const prev=NAV_STACK.pop(); updateNavBtns();
+  if(!prev) return;
+  NAV_APPLYING=true;
+  SCOPE=prev.scope; PAGE=prev.page; OPEN_TICKET=null; OPEN_COMMENT=null;
+  closeModal(); setHash(); render(); window.scrollTo(0,0);
+  if(prev.ticket) openDetail(prev.ticket,prev.comment);
+  NAV_APPLYING=false; updateNavBtns();
+}
+async function reloadApp(){
+  // New build available? Full reload picks it up through the
+  // version.json loader. Otherwise refresh data (and re-auth in
+  // Discord if the session is missing) without leaving the page.
+  try{
+    const r=await fetch('version.json',{cache:'no-store'});
+    const d=r.ok?await r.json():null;
+    if(d&&d.version&&window.PROJECT_TRACKER_BUILD
+       &&String(d.version)!==String(window.PROJECT_TRACKER_BUILD)){
+      location.reload(); return;
+    }
+  }catch(e){}
+  await fetch(API_BASE+'/api/bnder/sync?circle='+encodeURIComponent(CIRCLE),
+    {credentials:'include'}).catch(()=>null);
+  await reloadData();
+  if(IN_DISCORD&&!(AUTH&&AUTH.authenticated)) await retryActivityAuth();
+}
+function goPage(p){pushNav();PAGE=p;OPEN_TICKET=null;OPEN_COMMENT=null;closeModal();setHash();render();window.scrollTo(0,0);}
 function goScope(scope){
+  pushNav();
   SCOPE=scope; MEMBER=''; MEMBER_ID=''; OPEN_TICKET=null; OPEN_COMMENT=null; closeModal();
   if(scope==='mine'&&!MINE_PAGES.includes(PAGE)) PAGE='board';
   setHash(); render(); window.scrollTo(0,0);
 }
-function goMember(name,id){MEMBER=name;MEMBER_ID=id||'';SCOPE='team';PAGE='board';OPEN_TICKET=null;OPEN_COMMENT=null;closeModal();setHash();render();window.scrollTo(0,0);}
+function goMember(name,id){pushNav();MEMBER=name;MEMBER_ID=id||'';SCOPE='team';PAGE='board';OPEN_TICKET=null;OPEN_COMMENT=null;closeModal();setHash();render();window.scrollTo(0,0);}
 function clearMember(){MEMBER='';MEMBER_ID='';render();}
-function goProject(pid){PAGE='work';OPEN_TICKET=null;OPEN_COMMENT=null;closeModal();setHash();
+function goProject(pid){pushNav();PAGE='work';OPEN_TICKET=null;OPEN_COMMENT=null;closeModal();setHash();
   if(SCOPE==='team'&&!visibleTickets().some(x=>x.project_id===pid)){FILTER='all';MEMBER='';MEMBER_ID='';}
   render();flash(document.getElementById('project-'+pid));}
 function ticketRow(t){
@@ -730,6 +773,7 @@ function closeModal(){const d=$('#detail');if(d&&d.open)d.close();}
 function openDetail(id,commentNum){
   const t=DATA.tickets.find(x=>x.id===id);
   if(!t) return;
+  if(OPEN_TICKET!==id) pushNav();
   OPEN_TICKET=id; OPEN_COMMENT=commentNum||null; setHash();
   const proj=DATA.projects.find(p=>p.id===t.project_id);
   const where=[proj?proj.name:'',t.area||'',t.deliverable||''].filter(Boolean).join(' / ');
@@ -1618,6 +1662,7 @@ function personalSection(){
 function render(){
   const t=T[LANG], list=visibleTickets();
   $('#langLabel').textContent=LANG==='ja'?'English':'日本語';
+  updateNavBtns();
   $('#circleName').textContent=LANG==='en'?(DATA.circle_name.name_en||DATA.circle_name.name):DATA.circle_name.name;
   renderAuth();
   if(NO_WAITING&&PAGE==='waiting') PAGE='board';
