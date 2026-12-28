@@ -59,17 +59,31 @@ const T={
      topics:'次の作業',board:'ボード',load:'負荷',
      colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
-     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当（複数選択可）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…'},
+     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当（複数選択可）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…'},
  en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could not load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Load',
      colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
-     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees (multiple)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add subtask',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…'}};
+     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees (multiple)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add subtask',help:'Help',helpTitle:'What you can do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…'}};
 // Bnder task number in front of the title, Lychee Redmine style:
 // "#29 第1話の脚本製作". Unlinked tickets have no number yet.
 const num=t=>t&&t.bnder_task_id?'#'+t.bnder_task_id+' ':'';
 const titleOf=t=>num(t)+t.title;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Explanations live in tooltips, not as always-visible text:
+// hover/focus on desktop, tap to toggle on touch screens.
+const tip=text=>`<button type="button" class="tip" data-tip="${esc(text)}" aria-label="${esc(text)}" onclick="toggleTip(event,this)">?</button>`;
+function toggleTip(ev,el){
+  ev.preventDefault();ev.stopPropagation();
+  const on=el.classList.contains('on');
+  document.querySelectorAll('.tip.on').forEach(x=>x.classList.remove('on'));
+  el.classList.remove('on');
+  if(!on)el.classList.add('on');
+}
+document.addEventListener('click',ev=>{
+  if(!ev.target.closest||!ev.target.closest('.tip'))
+    document.querySelectorAll('.tip.on').forEach(x=>x.classList.remove('on'));
+});
 const today=()=>new Date().toLocaleDateString('sv-SE');
 const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
 const personLink=(name,id)=>`<button class="linklike" title="${esc(name)}" onclick="event.stopPropagation();goMember(this.dataset.name,this.dataset.id)" data-name="${esc(name)}" data-id="${esc(id||'')}">${esc(name)}</button>`;
@@ -314,7 +328,7 @@ function timeline(list,showMilestones){
      <div class="g-dates ${late?'overdue':''}">${label}</div></div>`;
   };
   const nodate=treeOrder(list.filter(t=>!t.end_date&&t.status!=='done'));
-  return `<div class="gantt"><p class="sub">${esc(min)} 〜 ${esc(max)}${LANG==='ja'?'（':' ('}${showMilestones?T[LANG].legendTeam:T[LANG].legendMine}${LANG==='ja'?'）':')'}
+  return `<div class="gantt"><p class="sub">${esc(min)} 〜 ${esc(max)} ${tip(showMilestones?T[LANG].legendTeam:T[LANG].legendMine)}
    <button class="linklike" onclick="TL_OFFSET-=30;render()">← ${T[LANG].prev}</button>
    <button class="linklike" onclick="TL_OFFSET=0;render()">${T[LANG].backToday}</button>
    <button class="linklike" onclick="TL_OFFSET+=30;render()">${T[LANG].nextWin} →</button></p>
@@ -385,11 +399,9 @@ function ticketForm(t,waitingId,forceNew){
     </div>
     <div class="tform-grid">
       <label>${x.mainAssignee}<select name="main_assignee"><option value="">${x.noMain}</option>${assigneeOptions(mainSel?[mainSel]:[])}</select></label>
-      <label>${x.subAssignees}<select name="sub_assignees" multiple size="7">${assigneeOptions(subSel)}</select>
-        <span class="muted">${x.assigneeNote}</span></label>
+      <label><span>${x.subAssignees} ${tip(x.assigneeNote)}</span><select name="sub_assignees" multiple size="7">${assigneeOptions(subSel)}</select></label>
     </div>
-    <label>${x.parent}<select name="parent_id">${parentOptions(t)}</select>
-      <span class="muted">${x.parentNote}</span></label>
+    <label><span>${x.parent} ${tip(x.parentNote)}</span><select name="parent_id">${parentOptions(t)}</select></label>
     <label>${x.description}<textarea name="description" rows="4" maxlength="2000">${esc(t.description||'')}</textarea></label>
     ${canEdit()
       ? `<div class="tform-actions"><button type="submit" class="primary">${isNew?x.create:x.save}</button>
@@ -478,6 +490,42 @@ function openNewChild(parentId){
   f.onsubmit=async ev=>{ev.preventDefault();await saveTicket(null,f);};
   const titleInput=f.querySelector('input[name="title"]');
   if(titleInput) titleInput.focus();
+}
+// Help popup: everything this page can do, in one place. The
+// explanations that used to sit on the page live here (and in
+// the small ? tooltips next to headings and fields).
+const HELP={
+ ja:[
+  ['ボード','遅れあり／TODO／今後のタスク／期限不明の列で、いまの立ち位置が見えます。担当依頼中はボードの下に並びます。「完了」で消すか、「チケット作成」でチケットにできます。'],
+  ['親子関係','タスクを別のタスクに重ねると子タスクになります。親子関係はこのアプリ上だけの設定で、Bnderには送られません。'],
+  ['チケット','カードをクリックするとポップアップで見て編集できます。子チケットの追加もそこからできます。主担当・副担当もこのアプリ上だけの設定です。'],
+  ['タイムライン','ガントチャートで期間が見えます。赤線＝今日、◆＝マイルストーン。'],
+  ['作業一覧','親の下に子が並びます。完了済みは畳んであります。'],
+  ['メンバー','名前をクリックすると、その人の次の作業が出ます。負荷は、実際に担当している件数と遅れ、担当依頼中を分けて出します。'],
+  ['チームで相談','チームで決めることが並びます。個人のタスクにはしません。'],
+  ['自分の作業','自分の担当だけのボード／タイムライン／作業一覧です。個人タスクはこの端末だけに保存されます。'],
+  ['コメントとリンク','コメントはBnderと連携します。コメント番号をクリックすると、そのコメントへのリンクがアドレスバーに入り、コピーもされます。各タスクは独立したURLで共有できます。'],
+  ['Bnderとの同期','ページを開いたときにBnderの最新状態を取得します。保存するとBnderへ反映されます。'],
+  ['ログインと言語','Discordログインすると「自分の作業」が表示され、編集もできます。言語は右上のボタンで切り替えます。'],
+ ],
+ en:[
+  ['Board','Overdue / TODO / Upcoming Tasks / No Due Date columns show where things stand. Assignment Pending is listed below the board; use Done to clear an item, or Make ticket to turn it into a ticket.'],
+  ['Parent / child','Drop a task onto another task to make it a child. Parent/child lives only in this app and is not sent to Bnder.'],
+  ['Tickets','Click a card to view and edit it in a popup. Subtasks can be added there. Main/sub assignees also live only in this app.'],
+  ['Timeline','A Gantt chart of each period. Red line = today, ◆ = milestone.'],
+  ['All Tasks','Children are listed under their parent. Done items are folded away.'],
+  ['People',"Click a name to see what's next for them. Load shows assigned count, overdue, and assignment-pending separately."],
+  ['Team Discussion','Things the team decides together. They are not turned into personal tasks.'],
+  ['My Work','Your own board / timeline / task list. Personal tasks are saved on this device only.'],
+  ['Comments and links','Comments sync with Bnder. Clicking a comment number puts a link to that comment in the address bar and copies it. Each task has its own shareable URL.'],
+  ['Sync with Bnder','The latest Bnder state is fetched when the page opens. Saving reflects back to Bnder.'],
+  ['Login and language','Log in with Discord to see My Work and to edit. Switch language with the button at the top right.'],
+ ]};
+function openHelp(){
+  openModal(`<div class="detail-head"><h2>${T[LANG].helpTitle}</h2></div>
+    <dl class="help-list">${HELP[LANG].map(([h,b])=>
+      `<dt>${esc(h)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+    <div class="tform-actions"><button type="button" onclick="closeDetail()">${T[LANG].close}</button></div>`);
 }
 function closeDetail(){
   closeModal();
@@ -629,8 +677,7 @@ function pageBoard(list){
   if(SCOPE==='mine'&&!meId()) return loginBanner();
   return `${SCOPE==='team'?loginBanner():''}
   ${filterChips()}
-  <section class="card" id="board"><h2>${t.board}</h2>
-    ${canEdit()?`<p class="sub">${t.dropHint}</p>`:''}
+  <section class="card" id="board"><h2>${t.board}${canEdit()?' '+tip(t.dropHint):''}</h2>
     ${board(list,SCOPE)}
   </section>`;
 }
@@ -670,10 +717,10 @@ function pagePeople(){
   const t=T[LANG], m=member();
   const mine=(m||MEMBER_ID)?nextTasks(MEMBER_ID,m):[];
   return `
-    <section class="card next" id="next"><h2>${t.next}</h2>
+    <section class="card next" id="next"><h2>${t.next} ${tip(t.pick)}</h2>
       ${m||MEMBER_ID?`<p class="sub">${esc(m)} <button class="linklike" onclick="clearMember()">× ${t.clear}</button></p>`
         +(mine.map(ticketRow).join('')||`<p class="muted">${t.none}</p>`)
-        :`<p class="muted">${t.pick}</p>`}
+        :''}
     </section>
     <section class="card" id="load"><h2>${t.load}</h2>${workload()}</section>
     ${membersCard()}`;
@@ -697,8 +744,7 @@ function togglePersonal(id){savePersonal(personalTasks().map(x=>x.id===id?{...x,
 function deletePersonal(id){savePersonal(personalTasks().filter(x=>x.id!==id));}
 function personalSection(){
   const t=T[LANG], mine=personalTasks();
-  return `<section class="card" id="personal"><h2>${t.personalTasks}</h2>
-      <p class="sub">${t.personalNote}</p>
+  return `<section class="card" id="personal"><h2>${t.personalTasks} ${tip(t.personalNote)}</h2>
       <form class="personal-add" onsubmit="addPersonal(event)">
         <input name="task" placeholder="${t.taskPlaceholder}" maxlength="200">
         <button type="submit">${t.addTask}</button></form>
@@ -710,6 +756,7 @@ function personalSection(){
 function render(){
   const t=T[LANG], list=visibleTickets();
   $('#langLabel').textContent=LANG==='ja'?'English':'日本語';
+  const hb=$('#helpLabel');if(hb)hb.textContent=T[LANG].help;
   $('#circleName').textContent=LANG==='en'?(DATA.circle_name.name_en||DATA.circle_name.name):DATA.circle_name.name;
   renderAuth();
   const pages=SCOPE==='team'
@@ -739,6 +786,7 @@ window.addEventListener('hashchange',()=>{
 });
 $('#app').textContent=T[LANG].loading;
 $('#langLabel').textContent=LANG==='ja'?'English':'日本語';
+  const hb=$('#helpLabel');if(hb)hb.textContent=T[LANG].help;
 (async()=>{
   const circle=params.get('circle');
   if(!circle){$('#app').innerHTML=`<div class="card"><h2>${T[LANG].needCircle}</h2><p class="muted">${esc(T[LANG].needCircleHint)}</p></div>`;return;}
