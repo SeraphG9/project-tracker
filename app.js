@@ -42,12 +42,12 @@ function routeFromHash(){
 let [SCOPE,PAGE]=routeFromHash();
 const hashFor=()=>'#'+SCOPE+'/'+PAGE;
 const T={
- ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',filtering:'絞り込み中',clearFilter:'解除',prev:'前へ',nextWin:'次へ',backToday:'今日へ',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン',legendMine:'赤線＝今日',sigFine:'順調',sigLate:'少し遅れそう',sigStuck:'止まってる、助けがほしい',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
+ ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',filtering:'絞り込み中',clearFilter:'解除',prev:'前へ',nextWin:'次へ',backToday:'今日へ',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン',legendMine:'赤線＝今日',sigFine:'順調',sigLate:'少し遅れそう',sigStuck:'止まってる、助けがほしい',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
      topics:'次の作業',board:'ボード',load:'負荷',
      colOverdue:'遅れあり',colNow:'期間中',colLater:'これから',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
      dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者（複数選択可）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',signalSent:'送信しました'},
- en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',filtering:'Filtered',clearFilter:'Clear',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could not load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone',legendMine:'red line = today',sigFine:'Going fine',sigLate:'Might be late',sigStuck:'Stuck, need help',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
+ en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',filtering:'Filtered',clearFilter:'Clear',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could not load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone',legendMine:'red line = today',sigFine:'Going fine',sigLate:'Might be late',sigStuck:'Stuck, need help',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Load',
      colOverdue:'Overdue',colNow:'In period',colLater:'Upcoming',colNoDate:'No Due Date',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
@@ -76,6 +76,51 @@ const meId=()=>(AUTH&&AUTH.authenticated&&AUTH.discord_id)?String(AUTH.discord_i
 const meName=()=>(AUTH&&(AUTH.member_name||(AUTH.user&&(AUTH.user.global_name||AUTH.user.username))))||'';
 const statusLabel=s=>({todo:T[LANG].stTodo,open:T[LANG].stTodo,
   in_progress:T[LANG].stDoing,done:T[LANG].stDone}[s]||s||'');
+
+// Parent/child is app-only (Bnder gates it behind premium).
+const ticketById=id=>DATA.tickets.find(t=>t.id===id);
+const childrenOf=id=>DATA.tickets.filter(t=>t.parent_id===id&&t.status!=='done');
+function depthOf(t){let d=0,cur=t,seen=new Set();
+  while(cur&&cur.parent_id&&!seen.has(cur.id)){seen.add(cur.id);cur=ticketById(cur.parent_id);if(cur)d++;}
+  return d;}
+function isDescendant(id,ancestorId){let cur=ticketById(id),seen=new Set();
+  while(cur&&cur.parent_id&&!seen.has(cur.id)){seen.add(cur.id);
+    if(cur.parent_id===ancestorId)return true;cur=ticketById(cur.parent_id);}
+  return false;}
+// Tree order within a list: children follow their parent when both
+// are present; the rest keep their original order.
+function treeOrder(list){
+  const ids=new Set(list.map(t=>t.id)), out=[], placed=new Set();
+  const place=t=>{if(placed.has(t.id))return;placed.add(t.id);out.push(t);
+    list.filter(c=>c.parent_id===t.id).forEach(place);};
+  list.filter(t=>!t.parent_id||!ids.has(t.parent_id)).forEach(place);
+  list.forEach(place);
+  return out;
+}
+const parentLabel=t=>{const par=t.parent_id?ticketById(t.parent_id):null;
+  return par?`<span class="muted">↳ ${T[LANG].childOf}: <button class="linklike" onclick="event.stopPropagation();openDetail(${par.id})">${esc(par.title)}</button></span>`:'';};
+const childrenLabel=t=>{const n=childrenOf(t.id).length;
+  return n?`<span class="muted">${T[LANG].children} ${n}${T[LANG].items}</span>`:'';};
+// Drag a task onto another task to make it that task's child.
+let DRAG_ID=null;
+function dragStart(ev,id){DRAG_ID=id;ev.dataTransfer.effectAllowed='move';
+  try{ev.dataTransfer.setData('text/plain',String(id));}catch(e){}}
+function dragOver(ev){ev.preventDefault();ev.dataTransfer.dropEffect='move';
+  ev.currentTarget.classList.add('drop-target');}
+function dragLeave(ev){ev.currentTarget.classList.remove('drop-target');}
+async function dropOn(ev,targetId){
+  ev.preventDefault();ev.currentTarget.classList.remove('drop-target');
+  const id=DRAG_ID||Number(ev.dataTransfer.getData('text/plain'));DRAG_ID=null;
+  if(!id||id===targetId)return;
+  if(!canEdit()){alert(T[LANG].loginToEdit);return;}
+  if(isDescendant(targetId,id)){alert(T[LANG].cycle);return;}
+  try{await apiPost('/api/tickets/'+id+'/update',{parent_id:targetId});
+    await reloadData();}
+  catch(e){alert(T[LANG].failed+': '+e.message);}
+}
+const dragAttrs=id=>canEdit()
+  ? ` draggable="true" ondragstart="dragStart(event,${id})" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropOn(event,${id})"`
+  : '';
 
 // Next tasks: agreed assignments only, overdue first, then by due
 // date, no-date last. A rule anyone can explain; no hidden score.
@@ -126,26 +171,10 @@ function goProject(pid){PAGE='work';history.replaceState(null,'',hashFor());
   render();flash(document.getElementById('project-'+pid));}
 function ticketRow(t){
   const proj=DATA.projects.find(p=>p.id===t.project_id);
-  return `<div class="row" id="ticket-${t.id}"><div><div class="t"><button class="linklike" onclick="openDetail(${t.id})">${esc(t.title)}</button></div>
-    <div class="meta">${proj?`<button class="linklike" onclick="goProject('${esc(proj.id)}')">${esc(proj.name)}</button> ・ `:''}${esc(t.area||'')}${t.deliverable?' / '+esc(t.deliverable):''} ・ ${people(t)}</div></div>
+  const depth=depthOf(t);
+  return `<div class="row" id="ticket-${t.id}" style="margin-left:${depth*22}px"${dragAttrs(t.id)}><div><div class="t">${depth?'↳ ':''}<button class="linklike" onclick="openDetail(${t.id})">${esc(t.title)}</button> ${childrenLabel(t)}</div>
+    <div class="meta">${proj?`<button class="linklike" onclick="goProject('${esc(proj.id)}')">${esc(proj.name)}</button> ・ `:''}${esc(t.area||'')}${t.deliverable?' / '+esc(t.deliverable):''} ・ ${people(t)}${parentLabel(t)?' ・ '+parentLabel(t):''}</div></div>
     <div class="right">${dateLabel(t)}<br><span class="muted">${esc(statusLabel(t.status))}</span></div></div>`;
-}
-// Priority sidebar: your own next tasks only. When we do not know who
-// is looking, no overall ranking is shown -- just the login hint.
-function topics(){
-  const t=T[LANG], id=meId();
-  if(!id) return `<aside class="priority"><h2>${t.topics}</h2>${loginBanner()}</aside>`;
-  const ranked=nextTasks(id,meName());
-  const pending=DATA.tickets.filter(x=>x.status!=='done'&&pendingFor(x,id,meName())).length
-    +(DATA.waiting||[]).filter(w=>String(w.discord_id||'')===id).length;
-  return `<aside class="priority"><h2>${t.topics}${LANG==='ja'?'（':' ('}${esc(meName())}${LANG==='ja'?'）':')'}</h2>`+
-    (ranked.length?'<ul>'+ranked.map(x=>{
-      const tags=nextTags(x), red=tags.some(([c])=>c==='red');
-      return `<li class="${red?'red':''}"><button class="linklike" onclick="openDetail(${x.id})">${esc(x.title)}</button>
-        <span class="meta">${dateLabel(x)}${tags.length?' ・ '+tags.map(([c,l])=>`<span class="tag ${c}">${esc(l)}</span>`).join(''):''}</span></li>`;
-    }).join('')+'</ul>':`<p class="muted">${t.none}</p>`)+
-    (pending?`<p class="sub">+${t.waiting} ${pending}${t.items}</p>`:'')
-    +(SCOPE==='mine'?signalSection():'')+'</aside>';
 }
 function board(list,waitingMode){
   const cols=[['overdue',T[LANG].colOverdue],['now',T[LANG].colNow],['later',T[LANG].colLater],['nodate',T[LANG].colNoDate]];
@@ -170,13 +199,15 @@ function board(list,waitingMode){
           <button type="button" onclick="openNew(${w.id},this.dataset.title)" data-title="${esc(w.title)}">${T[LANG].makeTicket}</button>
         </div></div>`).join('')+'</div>'
     : '';
-  return `<div class="board${waiting.length?' with-waiting':''}">`+waitingCol+cols.map(([key,label])=>{
-    const cards=list.filter(t=>periodState(t)===key);
+  return `<div class="board-scroll"><div class="board${waiting.length?' with-waiting':''}">`+waitingCol+cols.map(([key,label])=>{
+    const cards=treeOrder(list.filter(t=>periodState(t)===key));
     return `<div class="col"><h4>${label} <span class="n">${cards.length}</span></h4>`+
-      cards.map(t=>`<button type="button" class="kcard" onclick="openDetail(${t.id})" title="${esc(t.title)}"><span class="t">${esc(t.title)}</span>
-        <span class="meta">${people(t)}</span>
-        <span class="meta">${dateLabel(t)}</span></button>`).join('')+'</div>';
-  }).join('')+'</div>';
+      cards.map(t=>{const depth=depthOf(t);
+        return `<div class="kcard" role="button" tabindex="0" onclick="openDetail(${t.id})" onkeydown="if(event.key==='Enter')openDetail(${t.id})" title="${esc(t.title)}" style="margin-left:${depth*14}px"${dragAttrs(t.id)}><span class="t">${depth?'↳ ':''}${esc(t.title)}</span>
+        <span class="meta">${people(t)}${childrenLabel(t)?' ・ '+childrenLabel(t):''}</span>
+        ${parentLabel(t)?`<span class="meta">${parentLabel(t)}</span>`:''}
+        <span class="meta">${dateLabel(t)}</span></div>`;}).join('')+'</div>';
+  }).join('')+'</div></div>';
 }
 async function completeWaiting(id){
   if(!canEdit()){alert(T[LANG].loginToEdit);return;}
@@ -223,8 +254,8 @@ function workload(){
   }).join('');
 }
 function timeline(list,showMilestones){
-  const dated=list.filter(t=>t.end_date&&t.status!=='done')
-    .sort((a,b)=>a.end_date<b.end_date?-1:1);
+  const dated=treeOrder(list.filter(t=>t.end_date&&t.status!=='done')
+    .sort((a,b)=>a.end_date<b.end_date?-1:1));
   if(!dated.length&&!(showMilestones&&DATA.milestones.length)) return `<p class="muted">${T[LANG].none}</p>`;
   const shift=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toLocaleDateString('sv-SE');};
   const min=shift(today(),-7+TL_OFFSET), max=shift(today(),45+TL_OFFSET);
@@ -249,11 +280,12 @@ function timeline(list,showMilestones){
       style=`left:0;width:max(${pos(end)}%,14px)`;
       if(end<min) style=`left:0;width:14px`;
     }
-    return `<div class="g-row"><div><button class="linklike" onclick="openDetail(${t.id})">${esc(t.title)}</button></div>
+    const depth=depthOf(t);
+    return `<div class="g-row"${dragAttrs(t.id)}><div style="padding-left:${depth*16}px">${depth?'↳ ':''}<button class="linklike" onclick="openDetail(${t.id})">${esc(t.title)}</button>${childrenLabel(t)?' '+childrenLabel(t):''}</div>
      <div class="g-track">${todayLine}<button type="button" class="${cls}" title="${esc(t.title)} ${label}" onclick="openDetail(${t.id})" style="${style}"></button></div>
      <div class="g-dates ${late?'overdue':''}">${label}</div></div>`;
   };
-  const nodate=list.filter(t=>!t.end_date&&t.status!=='done');
+  const nodate=treeOrder(list.filter(t=>!t.end_date&&t.status!=='done'));
   return `<div class="gantt"><p class="sub">${esc(min)} 〜 ${esc(max)}${LANG==='ja'?'（':' ('}${showMilestones?T[LANG].legendTeam:T[LANG].legendMine}${LANG==='ja'?'）':')'}
    <button class="linklike" onclick="TL_OFFSET-=30;render()">← ${T[LANG].prev}</button>
    <button class="linklike" onclick="TL_OFFSET=0;render()">${T[LANG].backToday}</button>
@@ -299,6 +331,13 @@ function assigneeOptions(selectedIds){
   }
   return roster.map(e=>`<option value="${esc(e.discord_id)}"${selectedIds.includes(String(e.discord_id))?' selected':''}>${esc(e.name)}</option>`).join('');
 }
+function parentOptions(t){
+  const cur=t&&t.parent_id?String(t.parent_id):'';
+  const candidates=treeOrder(DATA.tickets.filter(x=>x.status!=='done'
+    &&(!t||(x.id!==t.id&&!isDescendant(x.id,t.id)))));
+  return `<option value=""${cur?'':' selected'}>${T[LANG].parentNone}</option>`
+    +candidates.map(x=>`<option value="${x.id}"${String(x.id)===cur?' selected':''}>${'　'.repeat(depthOf(x))}${esc(x.title)}</option>`).join('');
+}
 function ticketForm(t,waitingId){
   const x=T[LANG], isNew=!t;
   t=t||{title:'',start_date:today(),end_date:'',status:'todo',description:'',assignees:[]};
@@ -314,6 +353,8 @@ function ticketForm(t,waitingId){
       <label>${x.end}<input type="date" name="end_date" value="${esc(t.end_date||'')}"></label>
     </div>
     <label>${x.assignees}<select name="assignees" multiple size="7">${assigneeOptions(sel)}</select></label>
+    <label>${x.parent}<select name="parent_id">${parentOptions(isNew?null:t)}</select>
+      <span class="muted">${x.parentNote}</span></label>
     <label>${x.description}<textarea name="description" rows="4" maxlength="2000">${esc(t.description||'')}</textarea></label>
     ${canEdit()
       ? `<div class="tform-actions"><button type="submit" class="primary">${isNew?x.create:x.save}</button>
@@ -336,8 +377,9 @@ function openDetail(id){
   if(!t) return;
   const proj=DATA.projects.find(p=>p.id===t.project_id);
   const where=[proj?proj.name:'',t.area||'',t.deliverable||''].filter(Boolean).join(' / ');
+  const kids=childrenOf(t.id);
   openDrawer(`<div class="detail-head"><h2>${esc(t.title)}</h2>
-    <p class="meta">${where?esc(where)+' ・ ':''}${bnderTag(t)}</p></div>`
+    <p class="meta">${where?esc(where)+' ・ ':''}${bnderTag(t)}${parentLabel(t)?'<br>'+parentLabel(t):''}${kids.length?`<br>${T[LANG].children}: `+kids.map(k=>`<button class="linklike" onclick="openDetail(${k.id})">${esc(k.title)}</button>`).join(' / '):''}</p></div>`
     +ticketForm(t));
   const f=$('#ticketForm');
   f.onsubmit=async ev=>{ev.preventDefault();await saveTicket(id,f);};
@@ -354,6 +396,7 @@ async function saveTicket(id,f){
   const payload={title:fd.get('title'),status:fd.get('status'),
     start_date:fd.get('start_date')||null,end_date:fd.get('end_date')||null,
     description:fd.get('description')||'',
+    parent_id:fd.get('parent_id')?Number(fd.get('parent_id')):null,
     assignee_ids:fd.getAll('assignees')};
   if(f.dataset.waiting) payload.waiting_id=Number(f.dataset.waiting);
   const out=$('#formResult');
@@ -428,10 +471,11 @@ function pageBoard(list){
   if(SCOPE==='mine'&&!meId()) return loginBanner();
   return `${SCOPE==='team'?loginBanner():''}
   ${filterChips()}
-  <div class="board-layout">
-    <section class="card" id="board"><h2>${t.board}</h2>${board(list,SCOPE)}</section>
-    ${topics()}
-  </div>`;
+  <section class="card" id="board"><h2>${t.board}</h2>
+    ${canEdit()?`<p class="sub">${t.dropHint}</p>`:''}
+    ${board(list,SCOPE)}
+    ${SCOPE==='mine'?signalSection():''}
+  </section>`;
 }
 function pageTimeline(list){
   if(SCOPE==='mine'&&!meId()) return loginBanner();
@@ -443,11 +487,11 @@ function pageWork(list){
   const open=list.filter(x=>x.status!=='done'), done=list.filter(x=>x.status==='done');
   return `${filterChips()}<section class="card" id="work"><h2>${t.work}</h2>
     ${DATA.projects.map(p=>{
-      const ts=open.filter(x=>x.project_id===p.id);
+      const ts=treeOrder(open.filter(x=>x.project_id===p.id));
       if(!ts.length) return '';
       return `<h3 id="project-${esc(p.id)}">${esc(p.name)} <span class="muted">${ts.length}${t.items}</span></h3>`+ts.map(ticketRow).join('');
     }).join('')||`<p class="muted">${t.none}</p>`}
-    ${done.length?`<details><summary>${t.doneFold} ${done.length}${t.items}</summary>${done.map(ticketRow).join('')}</details>`:''}
+    ${done.length?`<details><summary>${t.doneFold} ${done.length}${t.items}</summary>${treeOrder(done).map(ticketRow).join('')}</details>`:''}
     </section>${SCOPE==='mine'?personalSection():''}`;
 }
 function pagePeople(){
