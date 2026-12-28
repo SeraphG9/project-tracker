@@ -1747,7 +1747,7 @@ function orgSectionDragEnd(ev){
   // dragover target instead of silently doing nothing.
   const d=ORG_DRAG, last=ORG_LAST_DROP;
   ORG_DRAG=null; ORG_LAST_DROP=null;
-  if(d&&d.section&&last&&Date.now()-last.at<1000
+  if(d&&d.section&&last&&Date.now()-last.at<3000
      &&ev.dataTransfer&&ev.dataTransfer.dropEffect==='move')
     moveSectionTo(d.section,last.secId,last.kind);
 }
@@ -1805,12 +1805,14 @@ function orgDragOver(ev,secId,kind){
      &&secId&&secId!==ORG_DRAG.section){
     const r=ev.currentTarget.getBoundingClientRect();
     const x=r.width?(ev.clientX-r.left)/r.width:0.5;
-    if(x<0.28) kind='before';
-    else if(x>0.72) kind='after';
+    if(x<0.22) kind='before';
+    else if(x>0.78) kind='after';
   }
   // Invalid section drops (own descendant etc.) get no highlight
   // and no preventDefault, so the browser shows them as refused.
-  if(ORG_DRAG&&ORG_DRAG.section&&!orgSectionDropValid(secId,kind)) return;
+  if(ORG_DRAG&&ORG_DRAG.section&&!orgSectionDropValid(secId,kind)){
+    ORG_LAST_DROP=null; return;
+  }
   if(kind==='section-root'&&!(ORG_DRAG&&ORG_DRAG.section)) return;
   ev.preventDefault();ev.stopPropagation();
   if(ORG_DRAG&&ORG_DRAG.section
@@ -1834,8 +1836,9 @@ async function orgDrop(ev,secId,kind){
   if(!d) return;
   const t=T[LANG];
   if(d.section){
-    const eff=(last&&last.secId===secId)?last.kind:kind;
-    await moveSectionTo(d.section,secId,eff); return;
+    await moveSectionTo(d.section,last?last.secId:secId,
+                        last?last.kind:kind);
+    return;
   }
   if(kind==='section-root') return;
   if((kind==='leader'||kind==='representative')&&!isManager()){
