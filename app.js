@@ -30,7 +30,8 @@ const params = new URLSearchParams(location.search);
 // In a plain browser the page is view-only unless a session from
 // before already exists; editing happens from the Activity.
 const IN_DISCORD = params.has('frame_id');
-const CIRCLE = params.get('circle') || params.get('guild_id') || '';
+const CIRCLE = params.get('circle') || params.get('guild_id')
+  || (/^\d+$/.test(params.get('custom_id')||'') ? params.get('custom_id') : '');
 const API_BASE = window.PROJECT_TRACKER_API_BASE ??
   (IN_DISCORD ? '/pt'
    : ['localhost','127.0.0.1'].includes(location.hostname) ? ''
@@ -73,12 +74,12 @@ const T={
      topics:'次の作業',board:'ボード',load:'タスクの割り当て状況',loadLegend:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明　書類＝担当依頼中',loadLegendNoWaiting:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明',filteredBy:'で絞り込み中',
      colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
-     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'編集や「自分の作業」は、DiscordのActivityから開くと自動で認証されて使えます。ブラウザでは閲覧のみです。',activityAuthing:'Discordで自動認証しています…',activityAuthFailed:'Discordでの自動認証に失敗しました。閲覧のみになっています。',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集はDiscordのActivityから開いてください（このサーバーのメンバーとして自動で認証されます）',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discForum:'拾うフォーラム',discForumSet:'設定',adminOnly:'この設定は管理者ロールを持つ人だけが変更できます',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能はDiscordのActivityから開いたときに使えます（自動で認証されます）',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）',dropBetween:'ここに入れる（%sの下）',dropTop:'ここに入れる（最上位）',currentHere:'現在ここ'},
+     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'編集や「自分の作業」は、DiscordのActivityから開くと自動で認証されて使えます。ブラウザでは閲覧のみです。',activityAuthing:'Discordで自動認証しています…',activityAuthFailed:'Discordでの自動認証に失敗しました。閲覧のみになっています。',activityRetry:'再試行',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集はDiscordのActivityから開いてください（このサーバーのメンバーとして自動で認証されます）',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discForum:'拾うフォーラム',discForumSet:'設定',adminOnly:'この設定は管理者ロールを持つ人だけが変更できます',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能はDiscordのActivityから開いたときに使えます（自動で認証されます）',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）',dropBetween:'ここに入れる（%sの下）',dropTop:'ここに入れる（最上位）',currentHere:'現在ここ'},
  en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a Circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could Not Load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone (dashed line = its date)',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal Tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Task Assignments',loadLegend:'Ticket = assigned, circled ! = overdue, circled ? = no due date, document = assignment pending',loadLegendNoWaiting:'Ticket = assigned, circled ! = overdue, circled ? = no due date',filteredBy:'Showing only ',
      colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
-     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Open this from the Discord Activity to be authenticated automatically for editing and My Work. In a browser this page is view-only.',activityAuthing:'Authenticating with Discord…',activityAuthFailed:'Discord authentication failed. This page is view-only.',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New Ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Open this from the Discord Activity to edit (you are authenticated automatically as a member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees',addSubAssignee:'Add sub assignee',removeSubAssignee:'Remove this sub assignee',selectPerson:'(Select a person)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add Subtask',help:'Help',helpTitle:'What You Can Do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open Topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discForum:'Forum to Pull From',discForumSet:'Settings',adminOnly:'Only holders of the admin role can change this setting',createTopic:'Create Topic',topicTitle:'Thread title',topicImage:'Image (optional)',createTopicBtn:'Create thread',openInDiscord:'Open in Discord',loginRequired:'Open this from the Discord Activity to use this feature (you are authenticated automatically)',orgChart:'Organization Chart',role:'Role',roleUnset:'No role yet',editRole:'Set role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear role',section:'Section',leader:'Leader',leaderUnset:'No leader yet',addSection:'Add Section',editSection:'Edit Section',sectionName:'Section name',sectionPlaceholder:'e.g. Script section',noSection:'(No section)',unassignedSection:'No section',deleteSection:'Delete section',confirmDeleteSection:'Delete this section? Its members become unassigned.',editMemberOrg:'Set section & role',roleInSection:'Role in section',managerOnly:'Only people with the Manager role can create or edit sections',ownOnly:'You can only set your own assignments',mySection:'My section',allSections:'All sections',addMilestone:'Add Milestone',editMilestone:'Edit Milestone',milestoneName:'Name',date:'Date',askedOf:'Who',actions:'Actions',rolesOf:'Roles',seeBoard:'See on board',stepDown:'Step down as leader',representative:'Representative',representativeUnset:'No representative yet',subsection:'Subsection',addSubsection:'Add Subsection',parentSection:'Parent section',noParent:'(No parent = section)',dropBetween:'Drop here (under %s)',dropTop:'Drop here (top level)',currentHere:'already here'}};
+     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Open this from the Discord Activity to be authenticated automatically for editing and My Work. In a browser this page is view-only.',activityAuthing:'Authenticating with Discord…',activityAuthFailed:'Discord authentication failed. This page is view-only.',activityRetry:'Retry',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New Ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Open this from the Discord Activity to edit (you are authenticated automatically as a member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees',addSubAssignee:'Add sub assignee',removeSubAssignee:'Remove this sub assignee',selectPerson:'(Select a person)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add Subtask',help:'Help',helpTitle:'What You Can Do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open Topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discForum:'Forum to Pull From',discForumSet:'Settings',adminOnly:'Only holders of the admin role can change this setting',createTopic:'Create Topic',topicTitle:'Thread title',topicImage:'Image (optional)',createTopicBtn:'Create thread',openInDiscord:'Open in Discord',loginRequired:'Open this from the Discord Activity to use this feature (you are authenticated automatically)',orgChart:'Organization Chart',role:'Role',roleUnset:'No role yet',editRole:'Set role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear role',section:'Section',leader:'Leader',leaderUnset:'No leader yet',addSection:'Add Section',editSection:'Edit Section',sectionName:'Section name',sectionPlaceholder:'e.g. Script section',noSection:'(No section)',unassignedSection:'No section',deleteSection:'Delete section',confirmDeleteSection:'Delete this section? Its members become unassigned.',editMemberOrg:'Set section & role',roleInSection:'Role in section',managerOnly:'Only people with the Manager role can create or edit sections',ownOnly:'You can only set your own assignments',mySection:'My section',allSections:'All sections',addMilestone:'Add Milestone',editMilestone:'Edit Milestone',milestoneName:'Name',date:'Date',askedOf:'Who',actions:'Actions',rolesOf:'Roles',seeBoard:'See on board',stepDown:'Step down as leader',representative:'Representative',representativeUnset:'No representative yet',subsection:'Subsection',addSubsection:'Add Subsection',parentSection:'Parent section',noParent:'(No parent = section)',dropBetween:'Drop here (under %s)',dropTop:'Drop here (top level)',currentHere:'already here'}};
 // Bnder task number in front of the title, Lychee Redmine style:
 // "#29 第1話の脚本製作". Unlinked tickets have no number yet.
 const num=t=>t&&t.bnder_task_id?'#'+t.bnder_task_id+' ':'';
@@ -924,6 +925,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail();});
 
 // Discord login: API identifies the visitor from the session cookie.
 let ACTIVITY_AUTH_STATE=''; // '' | 'pending' | 'failed' (Discord only)
+let ACTIVITY_AUTH_DETAIL=''; // stage + safe error, shown in the banner
 function renderAuth(){
   const t=T[LANG], box=$('#authBox');
   if(!AUTH||!AUTH.authenticated){box.innerHTML='';return;}
@@ -941,33 +943,63 @@ async function logout(){
 // No explicit login step for the person.
 async function activityAuth(){
   if(!IN_DISCORD||!AUTH||!AUTH.client_id) return false;
-  ACTIVITY_AUTH_STATE='pending';
+  ACTIVITY_AUTH_STATE='pending'; ACTIVITY_AUTH_DETAIL='';
+  let stage='sdk-ready';
   try{
     const {DiscordSDK}=await import('./discord-sdk/index.mjs');
     const sdk=new DiscordSDK(AUTH.client_id);
     await Promise.race([sdk.ready(),
       new Promise((_,rej)=>setTimeout(()=>rej(new Error('sdk ready timeout')),15000))]);
+    stage='authorize';
     const {code}=await sdk.commands.authorize({
       client_id:AUTH.client_id,
       response_type:'code',
+      state:'',
       prompt:'none',
       scope:['identify','guilds','guilds.members.read'],
     });
+    stage='token-exchange';
     const res=await fetch(API_BASE+'/auth/activity-token?circle='
       +encodeURIComponent(CIRCLE),
       {method:'POST',credentials:'include',
        headers:{'Content-Type':'application/json'},
        body:JSON.stringify({code})});
-    const data=await res.json().catch(()=>({}));
-    if(!res.ok||!data.access_token) throw new Error(data.error||res.status);
-    await sdk.commands.authenticate({access_token:data.access_token});
+    const text=await res.text();
+    let data={};
+    try{data=JSON.parse(text);}catch(e){
+      // An HTML page here means the request never reached the API
+      // (Cloudflare bot challenge in front of sitenkessya.com).
+      throw new Error('HTTP '+res.status+' non-JSON response'
+        +' (Cloudflare challenge?)');
+    }
+    if(!res.ok||!data.access_token)
+      throw new Error('HTTP '+res.status+' '
+        +[data.stage,data.error_code,data.detail||data.error]
+          .filter(Boolean).join(' '));
+    stage='authenticate';
+    const auth=await sdk.commands.authenticate(
+      {access_token:data.access_token});
+    if(!auth) throw new Error('authenticate returned null');
     if(data.auth) AUTH=data.auth;
     ACTIVITY_AUTH_STATE='';
     return true;
   }catch(e){
     ACTIVITY_AUTH_STATE='failed';
+    const msg=(e&&(e.message||e.code))||String(e);
+    ACTIVITY_AUTH_DETAIL=stage+': '+String(msg).slice(0,200);
+    console.error('activity auth failed',ACTIVITY_AUTH_DETAIL);
     return false;
   }
+}
+async function retryActivityAuth(){
+  if(await activityAuth()){
+    await reloadData();
+    if(IN_DISCORD&&!(AUTH&&AUTH.authenticated)){
+      ACTIVITY_AUTH_STATE='failed';
+      ACTIVITY_AUTH_DETAIL='session-cookie: not retained';
+    }
+  }
+  render();
 }
 function loginBanner(){
   if(AUTH&&AUTH.authenticated) return '';
@@ -975,7 +1007,12 @@ function loginBanner(){
   const msg=IN_DISCORD
     ? (ACTIVITY_AUTH_STATE==='failed'?t.activityAuthFailed:t.activityAuthing)
     : t.loginHint;
-  return `<section class="loginbar"><span>${msg}</span></section>`;
+  const detail=(IN_DISCORD&&ACTIVITY_AUTH_STATE==='failed'
+      &&ACTIVITY_AUTH_DETAIL)
+    ? ` <span class="muted">(${esc(ACTIVITY_AUTH_DETAIL)})</span>` : '';
+  const retry=(IN_DISCORD&&ACTIVITY_AUTH_STATE==='failed')
+    ? ` <button onclick="retryActivityAuth()">${t.activityRetry}</button>` : '';
+  return `<section class="loginbar"><span>${msg}${detail}</span>${retry}</section>`;
 }
 // Org chart: circle -> representative -> section -> section
 // leader (one person) -> members, with subsections nested as
@@ -1632,7 +1669,13 @@ $('#langLabel').textContent=LANG==='ja'?'English':'日本語';
   // so My Work and editing are simply there. Failure leaves the
   // page view-only with a note in the banner.
   if(IN_DISCORD&&AUTH&&!AUTH.authenticated&&AUTH.client_id){
-    if(await activityAuth()) await reloadData();
+    if(await activityAuth()){
+      await reloadData();
+      if(!(AUTH&&AUTH.authenticated)){
+        ACTIVITY_AUTH_STATE='failed';
+        ACTIVITY_AUTH_DETAIL='session-cookie: not retained';
+      }
+    }
   }
   // Session issued before roles were fetched at login: a manager
   // would look like a non-manager. Refresh it once via login.
