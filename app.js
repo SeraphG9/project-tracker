@@ -42,16 +42,16 @@ function routeFromHash(){
 let [SCOPE,PAGE]=routeFromHash();
 const hashFor=()=>'#'+SCOPE+'/'+PAGE;
 const T={
- ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',filtering:'絞り込み中',clearFilter:'解除',prev:'前へ',nextWin:'次へ',backToday:'今日へ',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン',legendMine:'赤線＝今日',sigFine:'順調',sigLate:'少し遅れそう',sigStuck:'止まってる、助けがほしい',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
+ ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',filtering:'絞り込み中',clearFilter:'解除',prev:'前へ',nextWin:'次へ',backToday:'今日へ',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン',legendMine:'赤線＝今日',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
      topics:'次の作業',board:'ボード',load:'負荷',
      colOverdue:'遅れあり',colNow:'期間中',colLater:'これから',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
-     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者（複数選択可）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',signalSent:'送信しました'},
- en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',filtering:'Filtered',clearFilter:'Clear',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could not load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone',legendMine:'red line = today',sigFine:'Going fine',sigLate:'Might be late',sigStuck:'Stuck, need help',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
+     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者（複数選択可）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました'},
+ en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',filtering:'Filtered',clearFilter:'Clear',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could not load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Load',
      colOverdue:'Overdue',colNow:'In period',colLater:'Upcoming',colNoDate:'No Due Date',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
-     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees (multiple)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',signalSent:'Sent'}};
+     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees (multiple)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed'}};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>new Date().toLocaleDateString('sv-SE');
 const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
@@ -474,7 +474,6 @@ function pageBoard(list){
   <section class="card" id="board"><h2>${t.board}</h2>
     ${canEdit()?`<p class="sub">${t.dropHint}</p>`:''}
     ${board(list,SCOPE)}
-    ${SCOPE==='mine'?signalSection():''}
   </section>`;
 }
 function pageTimeline(list){
@@ -513,18 +512,9 @@ function pageDecisions(){
     </section>`;
 }
 
-// My Work extras: status signal (own board sidebar) and personal
-// tasks kept on this device only (own work list). The board /
+// My Work extras: personal tasks kept on this device only (own work list). The board /
 // timeline / work list themselves are the same pages as the team's,
 // scoped to your tickets.
-function signalSection(){
-  const t=T[LANG];
-  return `<div class="signal">
-      <button onclick="signal('Going fine','sigFine')">${t.sigFine}</button>
-      <button onclick="signal('Might be late','sigLate')">${t.sigLate}</button>
-      <button onclick="signal('Stuck, need help','sigStuck')">${t.sigStuck}</button>
-    </div><p id="signalResult" class="muted"></p>`;
-}
 const personalKey=()=>'pt-personal-'+(params.get('circle')||'')+'-'+(meId()||'anon');
 const personalTasks=()=>{try{return JSON.parse(localStorage.getItem(personalKey())||'[]')}catch(e){return[]}};
 function savePersonal(list){localStorage.setItem(personalKey(),JSON.stringify(list));render();}
@@ -566,11 +556,6 @@ function render(){
   <nav class="pagenav">${pages.map(([id,label])=>`<button class="${PAGE===id?'on':''}" onclick="goPage('${id}')">${label}</button>`).join('')}</nav>
   ${filtering}
   ${body}`;
-}
-async function signal(s,labelKey){
-  const circle=params.get('circle');
-  await fetch(API_BASE+'/api/signal?circle='+encodeURIComponent(circle),{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({signal:s})});
-  document.querySelectorAll('#signalResult').forEach(el=>el.textContent=T[LANG].signalSent+': '+(T[LANG][labelKey]||s));
 }
 window.addEventListener('hashchange',()=>{
   const [scope,page]=routeFromHash();
