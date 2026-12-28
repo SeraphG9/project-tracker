@@ -26,12 +26,12 @@ const T={
      topics:'優先',board:'ボード',load:'負荷',
      colOverdue:'期限超過',colNow:'期間中',colLater:'これから',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'期限超過',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
-     dueSoon:'期限間近',related:'関連候補',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインするとあなた専用のダッシュボードが表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',myWaiting:'あなたへの返事待ち',sync:'Bnderと同期',syncing:'同期中…',synced:'Bnder同期済み',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者（複数選択可）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',signalSent:'送信しました'},
+     dueSoon:'期限間近',related:'関連候補',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインするとあなた専用のダッシュボードが表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',myWaiting:'あなたへの返事待ち',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者（複数選択可）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',signalSent:'送信しました'},
  en:{tickets:'Period work',overdue:'Past target date',waiting:'Waiting',decisions:'Joint decisions',reminders:'Reminders',next:'My next steps',timeline:'Timeline',work:'Work',people:'People',minePage:'Mine',myBoard:'Your board',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No date yet',today:'Today',pick:'Click a name to see their next steps here.',clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:'items',
      topics:'Priority',board:'Board',load:'Load',
      colOverdue:'Past date',colNow:'In period',colLater:'Upcoming',colNoDate:'No date yet',
      fAll:'All',fOverdue:'Past date',fUnassigned:'Unassigned',fNoDate:'No date',fSoon:'Within 7 days',
-     dueSoon:'Due soon',related:'Possibly related',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see your personal dashboard',loginPending:'(login setup pending)',members:'Members',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',myWaiting:'Waiting on you',sync:'Sync with Bnder',syncing:'Syncing…',synced:'Synced with Bnder',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees (multiple)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',signalSent:'Sent'}};
+     dueSoon:'Due soon',related:'Possibly related',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see your personal dashboard',loginPending:'(login setup pending)',members:'Members',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',myWaiting:'Waiting on you',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees (multiple)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',signalSent:'Sent'}};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>new Date().toLocaleDateString('sv-SE');
 const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
@@ -210,17 +210,6 @@ async function reloadData(){
     {credentials:'include'});
   if(res.ok){DATA=await res.json();AUTH=DATA.auth||AUTH;}
   render();
-}
-async function syncBnder(btn){
-  if(btn){btn.disabled=true;btn.textContent=T[LANG].syncing;}
-  try{
-    const circle=params.get('circle');
-    const res=await fetch(API_BASE+'/api/bnder/sync?circle='+encodeURIComponent(circle),
-      {credentials:'include'});
-    const data=await res.json().catch(()=>({}));
-    if(data.status!=='ok') throw new Error(data.detail||data.status);
-    await reloadData();
-  }catch(e){alert(T[LANG].failed+': '+e.message);render();}
 }
 function assigneeOptions(selectedIds){
   const roster=(DATA.member_roster||[]).filter(e=>e.discord_id);
@@ -472,10 +461,8 @@ function render(){
   const pages=[['board',t.board],['timeline',t.timeline],['work',t.work],['people',t.people],['waiting',t.waiting],['mine',t.minePage]];
   const body={board:pageBoard,timeline:pageTimeline,work:pageWork,people:pagePeople,waiting:pageWaiting,mine:pageMine}[PAGE](list);
   $('#app').innerHTML=`
-  <div class="syncbar"><button class="syncbtn" onclick="syncBnder(this)">${t.sync}</button>
-  ${DATA.bnder_sync&&DATA.bnder_sync.status==='ok'?`<span class="muted">${t.synced}（Bnder ${DATA.bnder_sync.bnder_tasks}${t.items}）</span>`:''}
-  ${canEdit()?`<button class="syncbtn" onclick="openNew()">${t.newTicket}</button>`:''}</div>
-  <nav class="pagenav">${pages.map(([id,label])=>`<button class="${PAGE===id?'on':''}" onclick="goPage('${id}')">${label}</button>`).join('')}</nav>
+  <nav class="pagenav">${pages.map(([id,label])=>`<button class="${PAGE===id?'on':''}" onclick="goPage('${id}')">${label}</button>`).join('')}
+  ${canEdit()?`<button class="newticket" onclick="openNew()">＋ ${t.newTicket}</button>`:''}</nav>
   ${body}`;
 }
 async function signal(s){
@@ -491,6 +478,8 @@ window.addEventListener('hashchange',()=>{
   const circle=params.get('circle');
   if(!circle){$('#app').innerHTML='<div class="card"><h2>サークルを指定してください</h2><p class="muted">URLに ?circle=&lt;数字ID&gt; を付けて開いてください。</p></div>';return;}
   try{
+    // Pull the latest Bnder state on page access (no sync button).
+    await fetch(API_BASE+'/api/bnder/sync?circle='+encodeURIComponent(circle),{credentials:'include'}).catch(()=>null);
     const res=await fetch(API_BASE+'/api/dashboard?circle='+encodeURIComponent(circle),{credentials:'include'});
     if(!res.ok) throw new Error(res.status);
     DATA=await res.json();
