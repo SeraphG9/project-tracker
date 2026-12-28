@@ -549,6 +549,8 @@ dialog#confirmDlg{border:2px solid var(--ink);border-radius:0;background:var(--p
 dialog#confirmDlg::backdrop{background:rgba(27,24,21,.45)}
 .confirm-msg{margin:0 0 18px;line-height:1.65}
 dialog#confirmDlg .tform-actions{justify-content:flex-end}
+dialog#confirmDlg .confirm-form label{display:grid;gap:6px;margin-bottom:18px;font-size:13px;color:var(--muted)}
+dialog#confirmDlg .confirm-field{width:100%;box-sizing:border-box}
 .comment-label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
 </style></head><body>
 <header><h1>project-tracker</h1><img id="circleLogo" class="circle-logo" alt="" hidden><span class="circle" id="circleName"></span>
@@ -571,7 +573,7 @@ dialog#confirmDlg .tform-actions{justify-content:flex-end}
   // Activity cannot be reloaded, so an unversioned app.js kept
   // serving the previous build. Ask version.json without cache
   // and load exactly that app.js; bump version.json on deploy.
-  var BUILD='202612282012';
+  var BUILD='202612290023';
   window.PROJECT_TRACKER_BUILD=BUILD;
   var done=false;
   function load(v){
