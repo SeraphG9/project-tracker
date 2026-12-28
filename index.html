@@ -439,8 +439,8 @@ body.org-dragging-section .org-insert-root{width:min(560px,92%)}
 </header>
 <main id="app">読み込み中…</main>
 <footer style="border-top:1px solid var(--rule);padding:16px 20px;color:var(--muted);font-size:13px;display:flex;gap:16px;flex-wrap:wrap">
-<a href="privacy.html" style="color:var(--indigo)">プライバシーポリシー / Privacy Policy</a>
-<a href="terms.html" style="color:var(--indigo)">利用規約 / Terms of Service</a>
+<a href="privacy.html" onclick="try{sessionStorage.setItem('pt-return',location.href)}catch(e){}" style="color:var(--indigo)">プライバシーポリシー / Privacy Policy</a>
+<a href="terms.html" onclick="try{sessionStorage.setItem('pt-return',location.href)}catch(e){}" style="color:var(--indigo)">利用規約 / Terms of Service</a>
 <span id="buildStamp"></span>
 </footer>
 <dialog id="detail" aria-label="チケット"></dialog>
@@ -450,7 +450,7 @@ body.org-dragging-section .org-insert-root{width:min(560px,92%)}
   // Activity cannot be reloaded, so an unversioned app.js kept
   // serving the previous build. Ask version.json without cache
   // and load exactly that app.js; bump version.json on deploy.
-  var BUILD='202612281615';
+  var BUILD='202612281620';
   window.PROJECT_TRACKER_BUILD=BUILD;
   var done=false;
   function load(v){
