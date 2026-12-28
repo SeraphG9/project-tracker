@@ -902,10 +902,13 @@ function orgChartCard(){
   if(!roster.length&&!sections.length) return '';
   const byKey=new Map(roster.map(e=>[String(e.discord_id||('name:'+e.name)),e]));
   const roleIn=(e,secId)=>secId?((e.section_roles||{})[secId]||''):(e.role||'');
-  const memberBox=(e,secId)=>`<div class="org-member"${orgDragAttrs(e,secId)}>`
+  const memberHead=(e,secId)=>`<div class="org-member-head">`
     +orgNameBtn(e)
     +(meId()&&String(e.discord_id||'')===meId()?` <span class="muted">(${t.you})</span>`:'')
     +(roleIn(e,secId)?` <span class="org-member-role">${esc(roleIn(e,secId))}</span>`:'')
+    +'</div>';
+  const memberBox=(e,secId)=>`<div class="org-member"${orgDragAttrs(e,secId)}>`
+    +memberHead(e,secId)
     +orgEditBtn(e,`<button type="button" class="org-edit" data-name="${esc(e.name)}" data-id="${esc(e.discord_id||'')}" onclick="openMemberOrgEditor(this)">${t.editMemberOrg}</button>`)
     +'</div>';
   const leaderOf=sec=>{
@@ -926,9 +929,7 @@ function orgChartCard(){
       +managerBtn(`<button type="button" class="org-edit" data-parent="${esc(sec.id)}" onclick="openSectionEditor(null,null,{parentId:Number(this.dataset.parent)})">+ ${t.subsection}</button>`)
       +`</div>`
       +(leader?`<div class="org-leader"${orgDropAttrs(sec.id,'leader')}><span class="org-leader-label">${t.leader}</span><div class="org-leader-row">`
-               +orgNameBtn(leader)
-               +(meId()&&String(leader.discord_id||'')===meId()?` <span class="muted">(${t.you})</span>`:'')
-               +(roleIn(leader,sec.id)?` <span class="org-member-role">${esc(roleIn(leader,sec.id))}</span>`:'')
+               +memberHead(leader,sec.id)
                // Leaders get the same 所属・役割 button as members:
                // without it, someone whose only section is the one
                // they lead had nowhere to set their role.
@@ -955,9 +956,7 @@ function orgChartCard(){
     : null;
   const repBox=`<div class="org-representative"${orgDropAttrs(-2,'representative')}>`
     +`<span class="org-leader-label">${t.representative}</span>`
-    +(rep0?orgNameBtn(rep0)
-           +(meId()&&String(rep0.discord_id||'')===meId()?` <span class="muted">(${t.you})</span>`:'')
-           +(rep0.role?` <span class="org-member-role">${esc(rep0.role)}</span>`:'')
+    +(rep0?memberHead(rep0,null)
            +orgEditBtn(rep0,`<button type="button" class="org-edit" data-name="${esc(rep0.name)}" data-id="${esc(rep0.discord_id||'')}" onclick="openMemberOrgEditor(this)">${t.editMemberOrg}</button>`)
            +(isManager()?`<span class="org-drag" title="${esc(t.dragOrgHint)}"${orgDragAttrs(rep0,null,false,true)}>⠿</span>`:'')
          :`<span class="muted">${t.representativeUnset}</span>`)
