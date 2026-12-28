@@ -50,6 +50,8 @@ function routeFromHash(){
   return [scope,page,ticketId,commentNum];
 }
 let [SCOPE,PAGE,HASH_TICKET,HASH_COMMENT]=routeFromHash();
+// 甘夏 shows no Assignment Pending (display only; data is kept).
+const NO_WAITING=params.get('circle')==='956173527097172058';
 let OPEN_TICKET=null, OPEN_COMMENT=null;
 const hashFor=()=>'#'+SCOPE+'/'+PAGE
   +(OPEN_TICKET?'/ticket/'+OPEN_TICKET+(OPEN_COMMENT?'/comment/'+OPEN_COMMENT:''):'');
@@ -94,7 +96,7 @@ const people=t=>{
   if(!t.assignees.length)
     return `<button class="linklike muted" onclick="event.stopPropagation();setFilter('unassigned');goPage('board')">${T[LANG].unassigned}</button>`;
   const one=a=>personLink(a.member,a.discord_id)
-    +(a.pending?` <span class="muted">(${T[LANG].waiting})</span>`:'');
+    +(a.pending&&!NO_WAITING?` <span class="muted">(${T[LANG].waiting})</span>`:'');
   const main=t.assignees.filter(a=>(a.role||'main')==='main');
   const subs=t.assignees.filter(a=>a.role==='sub');
   const parts=[];
@@ -225,7 +227,8 @@ function board(list,waitingMode){
   // corresponding ticket is created the item completes itself.
   // Making a ticket from the card links it explicitly, so
   // completion is certain.
-  const waiting=waitingMode==='team'
+  const waiting=NO_WAITING?[]
+    : waitingMode==='team'
     ? (DATA.waiting||[]).filter(w=>!MEMBER&&!MEMBER_ID
         ||(MEMBER_ID&&String(w.discord_id||'')===String(MEMBER_ID))
         ||(MEMBER&&(w.member||'').includes(MEMBER)))
@@ -271,11 +274,11 @@ function workload(){
     }
     for(const a of x.assignees){
       const e=entry(a.discord_id?String(a.discord_id):'name:'+a.member,a.member,a.discord_id||'');
-      if(a.pending) e.pending++;
+      if(a.pending&&!NO_WAITING) e.pending++;
       else {e.assigned++; if(periodState(x)==='overdue') e.late++;}
     }
   }
-  for(const w of DATA.waiting||[]){
+  for(const w of NO_WAITING?[]:(DATA.waiting||[])){
     if(w.discord_id) entry(String(w.discord_id),w.member||'',String(w.discord_id)).pending++;
     else if(w.member&&!w.member.includes(' / ')) entry('name:'+w.member,w.member,'').pending++;
   }
@@ -491,40 +494,55 @@ function openNewChild(parentId){
   const titleInput=f.querySelector('input[name="title"]');
   if(titleInput) titleInput.focus();
 }
-// Help popup: everything this page can do, in one place. The
-// explanations that used to sit on the page live here (and in
-// the small ? tooltips next to headings and fields).
-const HELP={
- ja:[
-  ['ボード','遅れあり／TODO／今後のタスク／期限不明の列で、いまの立ち位置が見えます。担当依頼中はボードの下に並びます。「完了」で消すか、「チケット作成」でチケットにできます。'],
-  ['親子関係','タスクを別のタスクに重ねると子タスクになります。親子関係はこのアプリ上だけの設定で、Bnderには送られません。'],
-  ['チケット','カードをクリックするとポップアップで見て編集できます。子チケットの追加もそこからできます。主担当・副担当もこのアプリ上だけの設定です。'],
-  ['タイムライン','ガントチャートで期間が見えます。赤線＝今日、◆＝マイルストーン。'],
-  ['作業一覧','親の下に子が並びます。完了済みは畳んであります。'],
-  ['メンバー','名前をクリックすると、その人の次の作業が出ます。負荷は、実際に担当している件数と遅れ、担当依頼中を分けて出します。'],
-  ['チームで相談','チームで決めることが並びます。個人のタスクにはしません。'],
-  ['自分の作業','自分の担当だけのボード／タイムライン／作業一覧です。個人タスクはこの端末だけに保存されます。'],
-  ['コメントとリンク','コメントはBnderと連携します。コメント番号をクリックすると、そのコメントへのリンクがアドレスバーに入り、コピーもされます。各タスクは独立したURLで共有できます。'],
-  ['Bnderとの同期','ページを開いたときにBnderの最新状態を取得します。保存するとBnderへ反映されます。'],
-  ['ログインと言語','Discordログインすると「自分の作業」が表示され、編集もできます。言語は右上のボタンで切り替えます。'],
- ],
- en:[
-  ['Board','Overdue / TODO / Upcoming Tasks / No Due Date columns show where things stand. Assignment Pending is listed below the board; use Done to clear an item, or Make ticket to turn it into a ticket.'],
-  ['Parent / child','Drop a task onto another task to make it a child. Parent/child lives only in this app and is not sent to Bnder.'],
-  ['Tickets','Click a card to view and edit it in a popup. Subtasks can be added there. Main/sub assignees also live only in this app.'],
-  ['Timeline','A Gantt chart of each period. Red line = today, ◆ = milestone.'],
-  ['All Tasks','Children are listed under their parent. Done items are folded away.'],
-  ['People',"Click a name to see what's next for them. Load shows assigned count, overdue, and assignment-pending separately."],
-  ['Team Discussion','Things the team decides together. They are not turned into personal tasks.'],
-  ['My Work','Your own board / timeline / task list. Personal tasks are saved on this device only.'],
-  ['Comments and links','Comments sync with Bnder. Clicking a comment number puts a link to that comment in the address bar and copies it. Each task has its own shareable URL.'],
-  ['Sync with Bnder','The latest Bnder state is fetched when the page opens. Saving reflects back to Bnder.'],
-  ['Login and language','Log in with Discord to see My Work and to edit. Switch language with the button at the top right.'],
- ]};
-function openHelp(){
-  openModal(`<div class="detail-head"><h2>${T[LANG].helpTitle}</h2></div>
-    <dl class="help-list">${HELP[LANG].map(([h,b])=>
-      `<dt>${esc(h)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+// Help is per page, not one big list (2026-12-28 user
+// instruction): each page heading carries its own ? ヘルプ button,
+// opening that page's explanation with a GIF of the operation.
+// The GIFs live in help/<page>.gif next to this file and load
+// only when the popup opens.
+const helpBtn=page=>`<button type="button" class="page-help" onclick="openHelp('${page}')" aria-label="${esc(T[LANG].help)}"><span class="help-q" aria-hidden="true">?</span>${T[LANG].help}</button>`;
+const PAGE_HELP={
+ board:{
+  ja:{body:'遅れあり／TODO／今後のタスク／期限不明の列で、いまの立ち位置が見えます。担当依頼中はボードの下に縦一列で並びます。「自分の作業」では自分の担当だけが出ます。',
+      steps:['カードをクリックすると、ポップアップでチケットを見て編集できます。','タスクを別のタスクに重ねると子タスクになります（このアプリ上だけの設定です）。','担当依頼中は「完了」で消すか、「チケット作成」でチケットにできます。']},
+  en:{body:'Overdue / TODO / Upcoming Tasks / No Due Date columns show where things stand. Assignment Pending is listed in a single column below the board. My Work shows only your tickets.',
+      steps:['Click a card to view and edit the ticket in a popup.','Drop a task onto another task to make it a child (only in this app).','For Assignment Pending, use Done to clear an item, or Make ticket to turn it into a ticket.']}},
+ timeline:{
+  ja:{body:'ガントチャートで各作業の期間が見えます。赤線＝今日、◆＝マイルストーン（チームの状態のみ）。期限不明の作業は下に並びます。',
+      steps:['バーをクリックすると、ポップアップでチケットを見て編集できます。','「前へ」「次へ」で表示する期間をずらせます。「今日へ」で戻ります。']},
+  en:{body:'A Gantt chart of each period. Red line = today, ◆ = milestone (Team Status only). Tasks with no due date are listed below.',
+      steps:['Click a bar to view and edit the ticket in a popup.','Earlier / Later shift the visible window; Today brings it back.']}},
+ work:{
+  ja:{body:'プロジェクトごとに作業が並び、親チケットの下に子チケットが字下げして続きます。完了済みは畳んであります。',
+      steps:['タイトルをクリックすると、ポップアップでチケットを見て編集できます。','子チケットの追加は、親チケットのポップアップからできます。']},
+  en:{body:'Tasks are grouped by project, with children indented under their parent. Done items are folded away.',
+      steps:['Click a title to view and edit the ticket in a popup.','Add a subtask from the parent ticket\'s popup.']}},
+ people:{
+  ja:{body:'メンバーの名前をクリックすると、その人の次の作業が出ます。負荷は、実際に担当している件数と遅れ、担当依頼中を分けて出します。',
+      steps:['名前をクリックすると「次の作業」にその人の担当が並びます。','「全員に戻す」で元に戻ります。']},
+  en:{body:"Click a person's name to see what's next for them. Load shows assigned count, overdue, and assignment-pending separately.",
+      steps:["Click a name and their tickets appear under What's Next.",'Show everyone brings the full view back.']}},
+ decisions:{
+  ja:{body:'チームで決めることが並びます。個人の未完了タスクにはしません。このページは一覧だけで、決定はチームの場で行います。',
+      steps:['「チームで相談」タブを開くと、相談事項が並びます。']},
+  en:{body:'Things the team decides together. They are not turned into personal tasks. This page is a list only; decisions happen with the team.',
+      steps:['Open the Team Discussion tab to see the items.']}},
+};
+function openHelp(page){
+  const h=PAGE_HELP[page]; if(!h) return;
+  const label={board:T[LANG].board,timeline:T[LANG].timeline,work:T[LANG].work,
+    people:T[LANG].people,decisions:T[LANG].decisions}[page];
+  let c=h[LANG];
+  if(page==='board'&&NO_WAITING){
+    c=LANG==='ja'
+      ? {body:'遅れあり／TODO／今後のタスク／期限不明の列で、いまの立ち位置が見えます。「自分の作業」では自分の担当だけが出ます。',
+         steps:c.steps.slice(0,2)}
+      : {body:'Overdue / TODO / Upcoming Tasks / No Due Date columns show where things stand. My Work shows only your tickets.',
+         steps:c.steps.slice(0,2)};
+  }
+  openModal(`<div class="detail-head"><h2>${esc(label)} — ${T[LANG].help}</h2></div>
+    <img class="help-gif" src="help/${page}.gif" alt="${esc(label)}">
+    <p class="help-body">${esc(c.body)}</p>
+    <ol class="help-steps">${c.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
     <div class="tform-actions"><button type="button" onclick="closeDetail()">${T[LANG].close}</button></div>`);
 }
 function closeDetail(){
@@ -677,19 +695,19 @@ function pageBoard(list){
   if(SCOPE==='mine'&&!meId()) return loginBanner();
   return `${SCOPE==='team'?loginBanner():''}
   ${filterChips()}
-  <section class="card" id="board"><h2>${t.board}${canEdit()?' '+tip(t.dropHint):''}</h2>
+  <section class="card" id="board"><h2>${t.board} ${helpBtn('board')}${canEdit()?' '+tip(t.dropHint):''}</h2>
     ${board(list,SCOPE)}
   </section>`;
 }
 function pageTimeline(list){
   if(SCOPE==='mine'&&!meId()) return loginBanner();
-  return `${filterChips()}<section class="card" id="timeline"><h2>${T[LANG].timeline}</h2>${timeline(list,SCOPE==='team')}</section>`;
+  return `${filterChips()}<section class="card" id="timeline"><h2>${T[LANG].timeline} ${helpBtn('timeline')}</h2>${timeline(list,SCOPE==='team')}</section>`;
 }
 function pageWork(list){
   const t=T[LANG];
   if(SCOPE==='mine'&&!meId()) return loginBanner();
   const open=list.filter(x=>x.status!=='done'), done=list.filter(x=>x.status==='done');
-  return `${filterChips()}<section class="card" id="work"><h2>${t.work}</h2>
+  return `${filterChips()}<section class="card" id="work"><h2>${t.work} ${helpBtn('work')}</h2>
     ${DATA.projects.map(p=>{
       const own=open.filter(x=>x.project_id===p.id);
       if(!own.length) return '';
@@ -717,7 +735,7 @@ function pagePeople(){
   const t=T[LANG], m=member();
   const mine=(m||MEMBER_ID)?nextTasks(MEMBER_ID,m):[];
   return `
-    <section class="card next" id="next"><h2>${t.next} ${tip(t.pick)}</h2>
+    <section class="card next" id="next"><h2>${t.next} ${helpBtn('people')} ${tip(t.pick)}</h2>
       ${m||MEMBER_ID?`<p class="sub">${esc(m)} <button class="linklike" onclick="clearMember()">× ${t.clear}</button></p>`
         +(mine.map(ticketRow).join('')||`<p class="muted">${t.none}</p>`)
         :''}
@@ -727,7 +745,7 @@ function pagePeople(){
 }
 function pageDecisions(){
   const t=T[LANG];
-  return `<section class="card" id="decisions"><h2>${t.decisions}</h2>
+  return `<section class="card" id="decisions"><h2>${t.decisions} ${helpBtn('decisions')}</h2>
       ${DATA.decisions.map(d=>`<div class="row"><div><div class="t">${esc(d.title)}</div></div></div>`).join('')||`<p class="muted">${t.none}</p>`}
     </section>`;
 }
@@ -756,7 +774,6 @@ function personalSection(){
 function render(){
   const t=T[LANG], list=visibleTickets();
   $('#langLabel').textContent=LANG==='ja'?'English':'日本語';
-  const hb=$('#helpLabel');if(hb)hb.textContent=T[LANG].help;
   $('#circleName').textContent=LANG==='en'?(DATA.circle_name.name_en||DATA.circle_name.name):DATA.circle_name.name;
   renderAuth();
   const pages=SCOPE==='team'
@@ -786,7 +803,6 @@ window.addEventListener('hashchange',()=>{
 });
 $('#app').textContent=T[LANG].loading;
 $('#langLabel').textContent=LANG==='ja'?'English':'日本語';
-  const hb=$('#helpLabel');if(hb)hb.textContent=T[LANG].help;
 (async()=>{
   const circle=params.get('circle');
   if(!circle){$('#app').innerHTML=`<div class="card"><h2>${T[LANG].needCircle}</h2><p class="muted">${esc(T[LANG].needCircleHint)}</p></div>`;return;}
