@@ -331,9 +331,13 @@ function workload(){
   // Assigned (agreed) and assignment-pending are separate numbers, so
   // "N assigned, M of them overdue, and K more being asked of them"
   // is visible at a glance. Pending includes pending assignments and
-  // assignment-pending items addressed to that person.
+  // assignment-pending items addressed to that person. No-due-date
+  // tickets are counted on both sides: a pending assignment with no
+  // deadline is still a ticket with no deadline (EzoGaming's three
+  // were invisible while nodate only counted agreed assignments).
+  // Overdue stays agreed-only -- an unagreed ask is not their delay.
   const t=T[LANG], rows=new Map();
-  const entry=(key,name,id)=>{if(!rows.has(key))rows.set(key,{name,id,assigned:0,late:0,nodate:0,pending:0});return rows.get(key);};
+  const entry=(key,name,id)=>{if(!rows.has(key))rows.set(key,{name,id,assigned:0,late:0,nodate:0,pending:0,nodatePending:0});return rows.get(key);};
   for(const x of DATA.tickets.filter(v=>v.status!=='done')){
     if(!x.assignees.length){
       const e=entry('unassigned',t.unassigned,''); e.assigned++;
@@ -343,7 +347,7 @@ function workload(){
     }
     for(const a of x.assignees){
       const e=entry(a.discord_id?String(a.discord_id):'name:'+a.member,a.member,a.discord_id||'');
-      if(a.pending&&!NO_WAITING) e.pending++;
+      if(a.pending&&!NO_WAITING){e.pending++; if(!x.end_date) e.nodatePending++;}
       else {e.assigned++; if(periodState(x)==='overdue') e.late++; if(!x.end_date) e.nodate++;}
     }
   }
@@ -365,7 +369,8 @@ function workload(){
       e.nodate?`${t.colNoDate} ${e.nodate}${t.items}`:''].filter(Boolean).join('・');
     const label=`${t.assigned} ${e.assigned}${t.items}`
       +(notes?` (${notes})`:'')
-      +(e.pending?` +${t.pendingPlus} ${e.pending}${t.items}`:'');
+      +(e.pending?` +${t.pendingPlus} ${e.pending}${t.items}`
+        +(e.nodatePending?` (${t.colNoDate} ${e.nodatePending}${t.items})`:''):'');
     const dated=Math.max(e.assigned-e.late-e.nodate,0);
     return `<div class="load-row"><div>${nameHtml}</div>
     <div class="load-track"><div class="load-bar" style="width:${dated/max*100}%"></div>${e.late?`<div class="load-late" style="left:${dated/max*100}%;width:${e.late/max*100}%"></div>`:''}${e.nodate?`<div class="load-nodate" style="left:${(dated+e.late)/max*100}%;width:${e.nodate/max*100}%"></div>`:''}${e.pending?`<div class="load-pending" style="left:${e.assigned/max*100}%;width:${e.pending/max*100}%"></div>`:''}</div>
