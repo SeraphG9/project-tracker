@@ -61,3 +61,8 @@ push後、GitHub Pagesへ自動反映される（反映まで少し時間がか�
   アバター円・影は使わない。状態は色付きドット＋文字で示す
 - 要約は4枚のカードではなく、罫線で区切った1行の数字
 - フィルターはチップではなく下線タブ。メンバーは組織図でセクションごとに、リーダーの下に並べる
+
+## プライバシーポリシー・利用規約
+
+- プライバシーポリシー: https://seraphg9.github.io/project-tracker/privacy.html
+- 利用規約: https://seraphg9.github.io/project-tracker/terms.html
