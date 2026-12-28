@@ -321,9 +321,8 @@ function waitingItems(mode){
 }
 function pageWaiting(){
   const t=T[LANG];
-  if(SCOPE==='mine'&&!meId()) return loginBanner();
   const waiting=waitingItems(SCOPE);
-  return `${SCOPE==='team'?loginBanner():''}
+  return `${loginBanner()}
   <section class="card" id="waiting"><h2>${t.waiting} <span class="n">${waiting.length}</span> ${helpBtn('waiting')}</h2>
     ${waiting.length?`<table class="waiting-table"><thead><tr>
         <th>${t.title}</th><th>${t.askedOf}</th><th>${t.actions}</th></tr></thead><tbody>`
@@ -598,7 +597,7 @@ function assigneeOptions(selectedIds,excludeIds){
 // each dropdown excludes everyone already selected (main + subs).
 function subAssigneeRow(value,excludeIds){
   const x=T[LANG];
-  return `<div class="sub-row"><select name="sub_assignees">`
+  return `<div class="sub-row"><select name="sub_assignees"${canEdit()?"":" disabled"}>`
     +`<option value=""${value?'':' selected'}>${x.selectPerson}</option>`
     +assigneeOptions(value?[value]:[],excludeIds)
     +`</select>`
@@ -661,6 +660,7 @@ function parentOptions(t){
 }
 function ticketForm(t,waitingId,forceNew,childrenHtml){
   const x=T[LANG], isNew=forceNew||!t;
+  const dis=canEdit()?'':' disabled'; // view-only: read, not edit
   t=t||{title:'',start_date:today(),end_date:'',status:'todo',description:'',assignees:[]};
   const mainSel=String(((t.assignees||[]).find(a=>(a.role||'main')==='main')||{}).discord_id||'');
   const subSel=(t.assignees||[]).filter(a=>a.role==='sub')
@@ -668,23 +668,23 @@ function ticketForm(t,waitingId,forceNew,childrenHtml){
   // 主担当/副担当 stack vertically: side by side, the tall sub
   // list stretches the main dropdown to its height.
   return `<form id="ticketForm" class="tform" data-waiting="${waitingId||''}">
-    <label>${x.title}<input name="title" required maxlength="1250" value="${esc(t.title)}"></label>
-    <label>${x.status}<select name="status">
+    <label>${x.title}<input name="title" required maxlength="1250" value="${esc(t.title)}"${dis}></label>
+    <label>${x.status}<select name="status"${dis}>
       ${[['todo',x.stTodo],['in_progress',x.stDoing],['done',x.stDone]]
         .map(([v,l])=>`<option value="${v}"${(t.status===v||(v==='todo'&&t.status==='open'))?' selected':''}>${l}</option>`).join('')}
     </select></label>
     <div class="tform-grid">
-      <label>${x.start}<input type="date" name="start_date" value="${esc(t.start_date||'')}"></label>
-      <label>${x.end}<input type="date" name="end_date" value="${esc(t.end_date||'')}"></label>
+      <label>${x.start}<input type="date" name="start_date" value="${esc(t.start_date||'')}"${dis}></label>
+      <label>${x.end}<input type="date" name="end_date" value="${esc(t.end_date||'')}"${dis}></label>
     </div>
-    <label>${x.mainAssignee}<select name="main_assignee"><option value="">${x.noMain}</option>${assigneeOptions(mainSel?[mainSel]:[],subSel)}</select></label>
+    <label>${x.mainAssignee}<select name="main_assignee"${dis}><option value="">${x.noMain}</option>${assigneeOptions(mainSel?[mainSel]:[],subSel)}</select></label>
     <div class="sub-field"><span class="field-label">${x.subAssignees} ${tip(x.assigneeNote)}</span>
       <div id="subAssignees">${subSel.map((id,i)=>subAssigneeRow(id,[mainSel,...subSel.filter((_,j)=>j!==i)].filter(Boolean))).join('')}</div>
       ${editBtn(`<button type="button" class="add-sub" data-action="add-sub">+ ${x.addSubAssignee}</button>`)}
     </div>
-    <label><span>${x.parent} ${tip(x.parentNote)}</span><select name="parent_id">${parentOptions(t)}</select></label>
+    <label><span>${x.parent} ${tip(x.parentNote)}</span><select name="parent_id"${dis}>${parentOptions(t)}</select></label>
     ${childrenHtml||''}
-    <label>${x.description}<textarea name="description" rows="4" maxlength="2000">${esc(t.description||'')}</textarea></label>
+    <label>${x.description}<textarea name="description" rows="4" maxlength="2000"${dis}>${esc(t.description||'')}</textarea></label>
     <div class="tform-actions">${editBtn(`<button type="submit" class="primary">${isNew?x.create:x.save}</button>`)}
          ${isNew?'':editBtn(`<button type="button" class="danger" onclick="deleteTicket(${t.id})">${x.del}</button>`)}
          <button type="button" onclick="closeDetail()">${x.close}</button></div>
@@ -1453,22 +1453,19 @@ function filterChips(){
 }
 function pageBoard(list){
   const t=T[LANG];
-  if(SCOPE==='mine'&&!meId()) return loginBanner();
-  return `${SCOPE==='team'?loginBanner():''}
+  return `${loginBanner()}
   ${filterChips()}
   <section class="card" id="board"><h2>${t.board} ${helpBtn('board')}</h2>
     ${board(list)}
   </section>`;
 }
 function pageTimeline(list){
-  if(SCOPE==='mine'&&!meId()) return loginBanner();
-  return `${filterChips()}<section class="card" id="timeline"><h2>${T[LANG].timeline} ${helpBtn('timeline')}</h2>${timeline(list,SCOPE==='team')}</section>`;
+  return `${loginBanner()}${filterChips()}<section class="card" id="timeline"><h2>${T[LANG].timeline} ${helpBtn('timeline')}</h2>${timeline(list,SCOPE==='team')}</section>`;
 }
 function pageWork(list){
   const t=T[LANG];
-  if(SCOPE==='mine'&&!meId()) return loginBanner();
   const open=list.filter(x=>x.status!=='done'), done=list.filter(x=>x.status==='done');
-  return `${filterChips()}<section class="card" id="work"><h2>${t.work} ${helpBtn('work')}</h2>
+  return `${loginBanner()}${filterChips()}<section class="card" id="work"><h2>${t.work} ${helpBtn('work')}</h2>
     ${DATA.projects.map(p=>{
       const own=open.filter(x=>x.project_id===p.id);
       if(!own.length) return '';
@@ -1628,7 +1625,9 @@ function render(){
     ? [['board',t.board],['waiting',t.waiting],['timeline',t.timeline],['work',t.work],['people',t.people],['decisions',t.decisions]]
     : [['board',t.board],['waiting',t.waiting],['timeline',t.timeline],['work',t.work]])
     .filter(([id])=>!(NO_WAITING&&id==='waiting'));
-  const body={board:pageBoard,waiting:pageWaiting,timeline:pageTimeline,work:pageWork,people:pagePeople,decisions:pageDecisions}[PAGE](list);
+  let body;
+  try{body={board:pageBoard,waiting:pageWaiting,timeline:pageTimeline,work:pageWork,people:pagePeople,decisions:pageDecisions}[PAGE](list);}
+  catch(e){console.error(e);body=`<section class="card"><p class="muted">${esc(t.loadFailed)}: ${esc(e.message||e)}</p></section>`;}
   $('#detail').setAttribute('aria-label',t.ticket);
   $('#app').innerHTML=`
   <nav class="scopenav" aria-label="${esc(t.teamScope)} / ${esc(t.mineScope)}">
