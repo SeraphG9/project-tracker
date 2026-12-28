@@ -83,6 +83,17 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .tl-canvas{min-width:100%}
 .g-row>.g-name,.axis>.g-name{position:sticky;left:0;background:var(--paper);z-index:4}
 .g-row>.g-dates,.axis>.g-dates{position:sticky;right:0;background:var(--paper);z-index:4}
+/* The sticky cell is only as tall as its text (rows centre
+   their contents, milestone tracks are 44px), so without this
+   the shifted chart showed through above/below the heading
+   and in the column gap: the moved part had no background
+   (2026-12-28 user report). Paint the paper over the row
+   margins and the gap too; neighbouring headings paint above
+   it, the chart (bars, chips, guides) below it. */
+.g-row>.g-name::before,.axis>.g-name::before{content:"";position:absolute;
+  inset:-16px calc(-1*var(--g-gap)) -16px 0;background:var(--paper);z-index:-1}
+.g-row>.g-dates::before,.axis>.g-dates::before{content:"";position:absolute;
+  inset:-16px 0 -16px calc(-1*var(--g-gap));background:var(--paper);z-index:-1}
 .g-row{display:grid;grid-template-columns:210px minmax(260px,1fr) 128px;gap:12px;
   align-items:center;margin:5px 0;font-size:13px}
 .g-track{position:relative;height:18px;border-bottom:1px solid #ece5d8}
