@@ -2585,17 +2585,17 @@ function openIdentityLinks(message){
     &&!primaryIds.has(String(e.discord_id))));
   const mainOpts=options(candidates.filter(e=>
     !aliasIds.has(String(e.discord_id))));
-  const rows=links.map(l=>`<div class="row"><div><div class="t">`
-    +`${esc(l.alias_name)}${l.alias_username&&l.alias_username!==l.alias_name?` <span class="muted">(@${esc(l.alias_username)})</span>`:''}`
-    +` → ${esc(l.primary_name)}${l.primary_username&&l.primary_username!==l.primary_name?` <span class="muted">(@${esc(l.primary_username)})</span>`:''}`
-    +` <button type="button" class="btn-small" data-alias="${esc(l.alias_id)}" onclick="unlinkIdentity(this)">${t.identityUnlink}</button>`
-    +`</div></div></div>`).join('');
+  const rows=links.map(l=>`<div class="row"><div>`
+    +`<div class="t">${t.identityMain}: ${esc(l.primary_name)}${l.primary_username&&l.primary_username!==l.primary_name?` <span class="muted">(@${esc(l.primary_username)})</span>`:''}`
+    +` <button type="button" class="btn-small" data-alias="${esc(l.alias_id)}" onclick="unlinkIdentity(this)">${t.identityUnlink}</button></div>`
+    +`<div class="muted">${t.identitySub}: ${esc(l.alias_name)}${l.alias_username&&l.alias_username!==l.alias_name?` (@${esc(l.alias_username)})`:''}</div>`
+    +`</div></div>`).join('');
   openModal(`<div class="detail-head"><h2>${t.identityTitle}</h2></div>
   <form id="identityForm" class="tform" novalidate>
     <p class="muted">${t.identityNote}</p>
     ${rows||`<p class="muted">${t.identityNone}</p>`}
-    <label><span>${t.identitySub}${reqMark()}</span><select name="alias_id" required>${subOpts}</select></label>
     <label><span>${t.identityMain}${reqMark()}</span><select name="primary_id" required>${mainOpts}</select></label>
+    <label><span>${t.identitySub}${reqMark()}</span><select name="alias_id" required>${subOpts}</select></label>
     <div class="tform-actions"><button type="submit" class="primary">${t.identityLinkBtn}</button>
       <button type="button" onclick="closeDetail()">${t.close}</button></div>
     <p id="identityResult" class="muted">${esc(message||'')}</p>
