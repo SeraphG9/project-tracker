@@ -386,10 +386,10 @@ function timeline(list,showMilestones){
   };
   const guides=milestones.map(m=>
     `<span class="g-ms-guide" style="left:calc(var(--g-name) + var(--g-gap) + (100% - var(--g-name) - var(--g-dates) - 2*var(--g-gap))*${pos(m.date)/100})"></span>`).join('');
-  return `<div class="gantt"><p class="sub">${esc(min)} 〜 ${esc(max)} ${tip(showMilestones?T[LANG].legendTeam:T[LANG].legendMine)}
-   <button class="linklike" onclick="TL_OFFSET-=30;render()">← ${T[LANG].prev}</button>
-   <button class="linklike" onclick="TL_OFFSET=0;render()">${T[LANG].backToday}</button>
-   <button class="linklike" onclick="TL_OFFSET+=30;render()">${T[LANG].nextWin} →</button></p>
+  return `<div class="gantt"><div class="tl-head"><span class="tl-range">${esc(min)} 〜 ${esc(max)}</span>
+   <span class="tl-nav"><button type="button" class="btn-small" onclick="TL_OFFSET-=30;render()">← ${T[LANG].prev}</button>
+   <button type="button" class="btn-small" onclick="TL_OFFSET=0;render()">${T[LANG].backToday}</button>
+   <button type="button" class="btn-small" onclick="TL_OFFSET+=30;render()">${T[LANG].nextWin} →</button></span></div>
    <div class="axis"><div></div><div class="ticks">${ticks}</div><div></div></div>
    <div class="g-body">${guides}`+
    milestones.map(msRow).join('')+
@@ -508,7 +508,7 @@ function openDetail(id,commentNum){
   const where=[proj?proj.name:'',t.area||'',t.deliverable||''].filter(Boolean).join(' / ');
   openModal(`<div class="detail-head"><h2>${esc(titleOf(t))}</h2>
     <p class="meta">${where?esc(where)+' ・ ':''}${bnderTag(t)}
-    <button type="button" class="linklike" onclick="copyTicketLink(this)">${T[LANG].copyLink}</button>
+    <button type="button" class="btn-small" onclick="copyTicketLink(this)">${T[LANG].copyLink}</button>
     ${parentLabel(t)?'<br>'+parentLabel(t):''}</p></div>`
     +ticketForm(t)+subtasksHtml(t)
     +`<section class="comments" id="comments"><h3>${T[LANG].comments}</h3>
@@ -749,7 +749,7 @@ function pageBoard(list){
   if(SCOPE==='mine'&&!meId()) return loginBanner();
   return `${SCOPE==='team'?loginBanner():''}
   ${filterChips()}
-  <section class="card" id="board"><h2>${t.board} ${helpBtn('board')}${canEdit()?' '+tip(t.dropHint):''}</h2>
+  <section class="card" id="board"><h2>${t.board} ${helpBtn('board')}</h2>
     ${board(list,SCOPE)}
   </section>`;
 }
@@ -789,8 +789,8 @@ function pagePeople(){
   const t=T[LANG], m=member();
   const mine=(m||MEMBER_ID)?nextTasks(MEMBER_ID,m):[];
   return `
-    <section class="card next" id="next"><h2>${t.next} ${helpBtn('people')} ${tip(t.pick)}</h2>
-      ${m||MEMBER_ID?`<p class="sub">${esc(m)} <button class="linklike" onclick="clearMember()">× ${t.clear}</button></p>`
+    <section class="card next" id="next"><h2>${t.next} ${helpBtn('people')}</h2>
+      ${m||MEMBER_ID?`<p class="sub">${esc(m)} <button type="button" class="btn-small" onclick="clearMember()">× ${t.clear}</button></p>`
         +(mine.map(ticketRow).join('')||`<p class="muted">${t.none}</p>`)
         :''}
     </section>
