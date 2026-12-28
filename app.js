@@ -67,7 +67,7 @@ const $=s=>document.querySelector(s);
 // 'unsafe-eval' is in the policy, so the Function constructor
 // is allowed; handler code keeps its `this` and `event`, and
 // returning false still prevents the default action.
-const INLINE_EVENTS=['click','keydown','change','input','submit',
+const INLINE_EVENTS=['click','keydown','change','input','submit','pointerdown',
   'dragstart','dragover','dragleave','drop','dragend','dragenter'];
 function convertInlineHandlers(root){
   if(!root||root.nodeType!==1) return;
@@ -92,7 +92,10 @@ new MutationObserver(muts=>{
   for(const m of muts)
     for(const n of m.addedNodes) convertInlineHandlers(n);
 }).observe(document.body,{childList:true,subtree:true});
-let DATA=null, LANG=params.get('lang')==='en'?'en':'ja', FILTER='all', SECTION_FILTER='', PROJECT_FILTER='', AUTH=null, MEMBER='', MEMBER_ID='', TL_OFFSET=0, LAST_FOCUS=null;
+let DATA=null, LANG=params.get('lang')==='en'?'en':'ja', FILTER='all', SECTION_FILTER='', PROJECT_FILTER='', AUTH=null, MEMBER='', MEMBER_ID='', LAST_FOCUS=null;
+// Timeline scale: unit (all/year/month/week/day) and the
+// window's first day (null = the unit's default around today).
+let TL_UNIT='week', TL_START=null, TL_VIEW=null;
 const TEAM_PAGES=['board','waiting','timeline','work','people','decisions'];
 const MINE_PAGES=['board','waiting','timeline','work'];
 // Legacy hashes (#board, #mine, #waiting, ...) land on the
@@ -128,12 +131,12 @@ const hashFor=()=>'#'+SCOPE+'/'+PAGE
 // frame, navigation must still happen.
 const setHash=()=>{try{history.replaceState(null,'',hashFor());}catch(e){}};
 const T={
- ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',prev:'前へ',nextWin:'次へ',backToday:'今日へ',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン（プロジェクトごとに1列、破線がその日付）',legendMine:'赤線＝今日',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
+ ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',prev:'前へ',nextWin:'次へ',backToday:'今日へ',tlAll:'全体',tlYear:'年',tlMonth:'月',tlWeek:'週',tlDay:'日',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン（プロジェクトごとに1列、破線がその日付）',legendMine:'赤線＝今日',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
      topics:'次の作業',board:'ボード',load:'タスクの割り当て状況',loadLegend:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明　書類＝担当依頼中',loadLegendNoWaiting:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明',filteredBy:'で絞り込み中',
      colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',colDone:'完了',reopen:'戻す',
      fAll:'すべて',fOverdue:'遅れあり',fNow:'期間中',fSoon:'7日以内',fNoDate:'期限不明',fUnassigned:'担当未定',
      dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'編集や「自分の作業」は、DiscordのActivityから開くと自動で認証されて使えます。ブラウザでは閲覧のみです。',activityAuthing:'Discordで自動認証しています…',activityAuthFailed:'Discordでの自動認証に失敗しました。閲覧のみになっています。',activityRetry:'再試行',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集はDiscordのActivityから開いてください（このサーバーのメンバーとして自動で認証されます）',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discForum:'拾うフォーラム',discForumSet:'設定',memberRole:'メンバーとして数えるロール',memberRoleUnset:'（未設定＝サーバーの全員）',memberRoleNote:'選んだロールを持つ人だけをメンバーとして数えます。未設定ならサーバーの人間メンバー全員です。',importRoles:'ロールからインポート',importRolesTitle:'ロールからセクションをインポート',importRolesNote:'選んだロールを、そのロール名のままセクションとして取り込みます。ロール保持者はそのセクションのメンバーになります。既に同じ名前のセクションがある場合は、そのセクションに紐づけて重複を作りません。',importRolesSearch:'ロール名で絞り込む',importRolesAll:'表示中をすべて選択',importRolesNone:'選択を解除',importRolesMembers:'ロール保持者をセクションのメンバーにする',importRolesSync:'ロールから外れた人をセクションからも外す',importRolesBtn:'選んだロールをインポート',importRolesPick:'インポートするロールを選んでください',importRolesEmpty:'インポートできるロールがありません（Botがサーバーのロールを取得できていない可能性があります）',importRolesDone:'インポートしました',roleMembers:'人',roleImported:'インポート済み',roleExistingSection:'既存セクション「%s」に紐づきます',roleManaged:'連携ロール',adminOnly:'この設定は管理者ロールを持つ人とサーバー管理者だけが変更できます',adminOnlyServerAdmin:'管理者ロールが無いため、この設定はサーバー管理者だけが変更できます',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',topicTag:'タグ',selectTag:'（選んでください）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能はDiscordのActivityから開いたときに使えます（自動で認証されます）',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',managerOnlyServerAdmin:'マネージャーロールが無いため、セクションの作成・編集はサーバー管理者だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',allProjects:'全プロジェクト',member:'メンバー',allMembers:'全メンバー',clearFilters:'フィルタをクリア',noProject:'（プロジェクト未設定）',project:'プロジェクト',projectNote:'このチケットが属するプロジェクトです。Bnderと連携したプロジェクトを選ぶと、Bnder側のタスクもそのプロジェクトへ移ります。連携していないプロジェクトは、このアプリ上の分類だけです。',addProject:'プロジェクトを追加',editProject:'プロジェクトを編集',projectName:'プロジェクト名',projectDeadline:'プロジェクトの期限（任意）',saveProject:'プロジェクトを保存',projectSaved:'プロジェクトを保存しました',projectManagerOnly:'プロジェクトの作成・編集はマネージャーロールを持つ人だけが行えます',projectManagerOnlyServerAdmin:'マネージャーロールが無いため、プロジェクトの作成・編集はサーバー管理者だけが行えます',startWork:'進行中にする',backTodo:'未着手に戻す',requiredMark:'*必須',requiredMissing:'必須項目が未入力です',confirmClose:'保存していない変更があります。閉じますか？',discardClose:'閉じる',cancel:'戻る',confirmDeletePersonal:'この個人タスクを削除します。よろしいですか？',dateOrder:'終了日は開始日以降にしてください',sectionUnset:'（未設定）',sectionNote:'このチケットの作業のセクションです（このアプリ上だけの設定で、Bnderには送られません）。セクションで絞り込むと、そのセクションの作業だけが出ます。',inTaskFilter:'ボードの絞り込みに出す（作業のセクション）',adoptSections:'このセクションの下に移す（中間セクションにする）',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）',dropBetween:'ここに入れる（%sの下）',dropMiddle:'%sとその下のセクションの間に入れる（中間セクションにする）',dropTop:'ここに入れる（最上位）',currentHere:'現在ここ'},
- en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a Circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could Not Load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone (dashed line = its date)',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal Tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
+ en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',tlAll:'All',tlYear:'Year',tlMonth:'Month',tlWeek:'Week',tlDay:'Day',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a Circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could Not Load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone (dashed line = its date)',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal Tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Task Assignments',loadLegend:'Ticket = assigned, circled ! = overdue, circled ? = no due date, document = assignment pending',loadLegendNoWaiting:'Ticket = assigned, circled ! = overdue, circled ? = no due date',filteredBy:'Showing only ',
      colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',colDone:'Done',reopen:'Reopen',
      fAll:'All',fOverdue:'Overdue',fNow:'In Period',fSoon:'Within 7 days',fNoDate:'No Due Date',fUnassigned:'Unassigned',
@@ -699,74 +702,287 @@ function workload(){
     <div class="load-track" tabindex="0" role="button" aria-label="${esc(label)}" data-tip="${esc(label)}" onclick="toggleTip(event,this)"><div class="load-bar" style="width:${dated/max*100}%"></div>${e.late?`<div class="load-late" style="left:${dated/max*100}%;width:${e.late/max*100}%"></div>`:''}${e.nodate?`<div class="load-nodate" style="left:${(dated+e.late)/max*100}%;width:${e.nodate/max*100}%"></div>`:''}${e.pending?`<div class="load-pending" style="left:${e.assigned/max*100}%;width:${e.pending/max*100}%"></div>`:''}</div></div>`;
   }).join('');
 }
-function timeline(list,showMilestones){
-  const dated=treeOrder(list.filter(t=>t.end_date&&t.status!=='done')
-    .sort((a,b)=>a.end_date<b.end_date?-1:1));
-  if(!dated.length&&!(showMilestones&&DATA.milestones.length)) return `<p class="muted">${T[LANG].none}</p>`;
-  const shift=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toLocaleDateString('sv-SE');};
-  const min=shift(today(),-7+TL_OFFSET), max=shift(today(),45+TL_OFFSET);
-  const pos=d=>Math.min(100,Math.max(0,(new Date(d)-new Date(min))/(new Date(max)-new Date(min))*100));
-  const todayLine=`<div class="g-today" style="left:${pos(today())}%"></div>`;
-  const ticks=[0,.25,.5,.75,1].map(f=>{
-    const d=new Date(new Date(min).getTime()+f*(new Date(max)-new Date(min)));
-    return `<span style="left:${f*100}%">${d.toLocaleDateString('sv-SE').slice(5)}</span>`;
-  }).join('');
-  const bar=t=>{
-    const end=t.end_date, start=t.start_date;
-    const late=end<today();
-    const label=start?`${esc(start.slice(5))}〜${esc(end.slice(5))}`:`${T[LANG].noStart} 〜${esc(end.slice(5))}`;
-    let style,cls='g-bar'+(late?' late':'');
-    if(start){
-      const l=pos(start),w=Math.max(pos(end)-l,0);
-      style=`left:${l}%;width:max(${w}%,14px)`;
-      if(end<min) style=`left:0;width:14px`;
-      if(start>max) style=`left:calc(100% - 14px);width:14px`;
-    }else{
-      cls+=' open';
-      style=`left:0;width:max(${pos(end)}%,14px)`;
-      if(end<min) style=`left:0;width:14px`;
+// ---- Timeline (Gantt): draggable bars, click-chosen scale ----
+// Scale units (2026-12-28 user instruction): 全体 / 年 / 月 / 週 / 日,
+// chosen by clicking the unit buttons, so a drag can be adjusted
+// as finely as the unit allows. Dragging a bar moves the whole
+// period; dragging its left / right edge changes only the start /
+// end date; dragging a milestone diamond moves its date. A plain
+// click still opens the ticket popup / milestone chip. Saving
+// goes through the same update as the popup, Bnder included.
+const TL_UNITS={day:{days:14,step:7,back:2},week:{days:56,step:28,back:7},
+  month:{days:182,step:91,back:30},year:{days:365,step:182,back:60}};
+// Dates as UTC day numbers, so arithmetic never crosses a
+// timezone boundary. A bar's right edge is the day after the end
+// date (the end date itself is inside the period).
+const dnum=s=>Date.parse(s+'T00:00:00Z')/864e5;
+const dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
+function tlWindow(list,showMilestones){
+  if(TL_UNIT==='all'){
+    const ns=[dnum(today())];
+    for(const t of list){
+      if(t.start_date) ns.push(dnum(t.start_date));
+      if(t.end_date) ns.push(dnum(t.end_date)+1);
     }
-    const depth=depthOf(t);
-    return `<div class="g-row"${dragAttrs(t.id)}><div style="padding-left:${depth*16}px">${depth?'↳ ':''}<button class="linklike" onclick="openDetail(${t.id})">${esc(titleOf(t))}</button>${childrenLabel(t)?' '+childrenLabel(t):''}</div>
-     <div class="g-track">${todayLine}<button type="button" class="${cls}" data-tip="${esc(titleOf(t))} ${label}" onclick="openDetail(${t.id})" style="${style}"></button></div>
+    if(showMilestones) for(const m of DATA.milestones||[])
+      if(m.date) ns.push(dnum(m.date));
+    let lo=Math.min(...ns), hi=Math.max(...ns);
+    const pad=Math.max(2,Math.round((hi-lo)*.03));
+    lo-=pad; hi+=pad;
+    if(hi-lo<14){const c=(lo+hi)/2;lo=Math.floor(c-7);hi=lo+14;}
+    return {min:lo,days:hi-lo};
+  }
+  const u=TL_UNITS[TL_UNIT];
+  return {min:TL_START?dnum(TL_START):dnum(today())-u.back,days:u.days};
+}
+function tlSetUnit(unit){
+  if(unit===TL_UNIT) return;
+  // Keep the date at the centre of the window in view.
+  if(unit!=='all'&&TL_VIEW)
+    TL_START=dstr(Math.round(TL_VIEW.min+TL_VIEW.days/2
+      -TL_UNITS[unit].days/2));
+  TL_UNIT=unit; render();
+}
+function tlShift(dir){
+  if(TL_UNIT==='all'||!TL_VIEW) return;
+  TL_START=dstr(TL_VIEW.min+dir*TL_UNITS[TL_UNIT].step); render();
+}
+function tlToday(){TL_START=null;render();}
+// Axis ticks at the unit's grain: days, Mondays, month starts,
+// or year starts when the whole span is years long.
+function tlTicks(min,days){
+  const out=[], max=min+days;
+  const push=(n,label)=>{if(n>=min&&n<max)out.push({n,label});};
+  const md=n=>dstr(n).slice(5).replace('-','/');
+  if(days<=21){
+    for(let n=min;n<max;n++) push(n,md(n));
+  }else if(days<=130){
+    // Mondays. Day number 0 (1970-01-01) was a Thursday, so
+    // (n+3)%7 is the days since Monday.
+    let n=min-(((min+3)%7)+7)%7;
+    for(;n<max;n+=7) push(n,md(n));
+  }else if(days<=800){
+    const d=new Date(min*864e5); d.setUTCDate(1);
+    while(d.getTime()/864e5<max){
+      const n=d.getTime()/864e5;
+      push(n,dstr(n).slice(0,7));
+      d.setUTCMonth(d.getUTCMonth()+1);
+    }
+  }else{
+    for(let y=new Date(min*864e5).getUTCFullYear();;y++){
+      const n=Date.UTC(y,0,1)/864e5;
+      if(n>=max) break;
+      push(n,String(y));
+    }
+  }
+  return out;
+}
+const tlBarStyle=(s,e)=>{ // s null = no start date, fade from the edge
+  const l=s===null?0:(s-TL_VIEW.min)/TL_VIEW.days*100;
+  const r=(e+1-TL_VIEW.min)/TL_VIEW.days*100;
+  if(r<=0) return 'left:0;width:14px';
+  if(l>=100) return 'left:calc(100% - 14px);width:14px';
+  const cl=Math.max(0,l), cr=Math.min(100,r);
+  return `left:${cl}%;width:max(${Math.max(cr-cl,0)}%,14px)`;
+};
+let TL_SUPPRESS=false;
+function tlBarClick(ev,id){
+  if(TL_SUPPRESS){TL_SUPPRESS=false;return;}
+  openDetail(id);
+}
+function tlMsClick(ev,id){
+  ev.stopPropagation();
+  if(TL_SUPPRESS){TL_SUPPRESS=false;return;}
+  openMilestoneEditor(id,null,null,ev);
+}
+// Shared pointer drag: paint(deltaDays) redraws while dragging,
+// drop(deltaDays) saves on release. A press that never travels
+// 4px stays a click, so the popup still opens.
+function tlDrag(ev,paint,drop){
+  if(!canEdit()||(ev.button!==undefined&&ev.button>0)) return;
+  const el=ev.currentTarget, track=el.closest('.g-track'),
+    row=el.closest('.g-row');
+  if(!track||!TL_VIEW) return;
+  const tw=track.getBoundingClientRect().width;
+  if(!tw) return;
+  ev.preventDefault();
+  const x0=ev.clientX;
+  let dragging=false, delta=0;
+  // Keep the row's HTML5 parent-child drag out of this gesture.
+  if(row) row.draggable=false;
+  document.body.classList.add('tl-dragging-body');
+  try{el.setPointerCapture(ev.pointerId);}catch(e){}
+  const move=e2=>{
+    const dx=e2.clientX-x0;
+    if(!dragging&&Math.abs(dx)<4) return;
+    if(!dragging){dragging=true;hideTip();el.classList.add('tl-dragging');}
+    delta=Math.round(dx/tw*TL_VIEW.days);
+    paint(delta);
+  };
+  const finish=save=>{
+    removeEventListener('pointermove',move);
+    removeEventListener('pointerup',up);
+    removeEventListener('pointercancel',cancel);
+    if(row) row.draggable=true;
+    el.classList.remove('tl-dragging');
+    document.body.classList.remove('tl-dragging-body');
+    if(dragging){
+      TL_SUPPRESS=true;
+      setTimeout(()=>{TL_SUPPRESS=false;},350);
+      if(save) drop(delta); else paint(0);
+    }
+  };
+  const up=()=>finish(true), cancel=()=>finish(false);
+  addEventListener('pointermove',move);
+  addEventListener('pointerup',up);
+  addEventListener('pointercancel',cancel);
+}
+function tlBarDown(ev,id){
+  const t=ticketById(id);
+  if(!t||!canEdit()) return;
+  const edge=ev.target&&ev.target.dataset?ev.target.dataset.edge:'';
+  const mode=edge||(t.start_date?'move':'end');
+  const bar=ev.currentTarget, row=bar.closest('.g-row');
+  const datesEl=row?row.querySelector('.g-dates'):null;
+  const origStart=t.start_date?dnum(t.start_date):null,
+    origEnd=dnum(t.end_date);
+  let next=null;
+  const paint=delta=>{
+    let s=origStart, e=origEnd;
+    if(mode==='move'){s+=delta;e+=delta;}
+    else if(mode==='start') s=Math.min(origStart+delta,origEnd);
+    else e=origStart===null?origEnd+delta
+      :Math.max(origEnd+delta,origStart);
+    next={s,e};
+    bar.style.cssText=tlBarStyle(s,e);
+    bar.classList.toggle('late',dstr(e)<today());
+    if(datesEl){
+      datesEl.textContent=s===null
+        ?`${T[LANG].noStart} 〜${dstr(e).slice(5)}`
+        :`${dstr(s).slice(5)}〜${dstr(e).slice(5)}`;
+      datesEl.classList.toggle('overdue',dstr(e)<today());
+    }
+  };
+  tlDrag(ev,paint,async()=>{
+    if(!next||(next.s===origStart&&next.e===origEnd)) return;
+    const payload={end_date:dstr(next.e)};
+    if(next.s!==null) payload.start_date=dstr(next.s);
+    if(next.s!==null) t.start_date=payload.start_date;
+    t.end_date=payload.end_date;
+    try{await apiPost('/api/tickets/'+id+'/update',payload);}
+    catch(err){alert(T[LANG].failed+': '+err.message);}
+    await reloadData();
+  });
+}
+function tlMsDown(ev,id){
+  ev.stopPropagation();
+  const m=(DATA.milestones||[]).find(x=>x.id===id);
+  if(!m||!canEdit()) return;
+  const orig=dnum(m.date);
+  let next=orig;
+  const row=ev.currentTarget.closest('.g-row');
+  const paint=delta=>{
+    next=orig+delta;
+    const p=Math.max(0,Math.min(100,
+      (next-TL_VIEW.min)/TL_VIEW.days*100));
+    if(row) row.querySelectorAll(`[data-ms="${id}"]`)
+      .forEach(el=>{el.style.left=p+'%';});
+    const guide=document.querySelector(`[data-guide="${id}"]`);
+    if(guide) guide.style.left='calc(var(--g-name) + var(--g-gap)'
+      +' + (100% - var(--g-name) - var(--g-dates)'
+      +` - 2*var(--g-gap))*${p/100})`;
+    const chip=row?row.querySelector(`.g-ms-chip[data-ms="${id}"]`):null;
+    if(chip){
+      chip.classList.toggle('flip',p>68);
+      chip.textContent=`${dstr(next).slice(5).replace('-','/')} ${m.name}`;
+    }
+  };
+  tlDrag(ev,paint,async()=>{
+    if(next===orig) return;
+    m.date=dstr(next);
+    try{await apiPost('/api/milestones/'+id,
+      {name:m.name,date:m.date,project_id:m.project_id});}
+    catch(err){alert(T[LANG].failed+': '+err.message);}
+    await reloadData();
+  });
+}
+function timeline(list,showMilestones){
+  const t=T[LANG];
+  const dated=treeOrder(list.filter(x=>x.end_date&&x.status!=='done')
+    .sort((a,b)=>a.end_date<b.end_date?-1:1));
+  if(!dated.length&&!(showMilestones&&DATA.milestones.length))
+    return `<p class="muted">${t.none}</p>`;
+  const view=tlWindow(list,showMilestones);
+  TL_VIEW=view;
+  const min=view.min, days=view.days, max=min+days;
+  const posN=n=>Math.min(100,Math.max(0,(n-min)/days*100));
+  const todayLine=`<div class="g-today" style="left:${posN(dnum(today()))}%"></div>`;
+  const ticks=tlTicks(min,days);
+  const gridLeft=p=>'calc(var(--g-name) + var(--g-gap)'
+    +' + (100% - var(--g-name) - var(--g-dates)'
+    +` - 2*var(--g-gap))*${p/100})`;
+  const grid=ticks.map(tk=>
+    `<span class="g-grid" style="left:${gridLeft(posN(tk.n))}"></span>`).join('');
+  const editable=canEdit();
+  const bar=x=>{
+    const end=dnum(x.end_date),
+      start=x.start_date?dnum(x.start_date):null;
+    const late=x.end_date<today();
+    const label=start===null
+      ?`${t.noStart} 〜${esc(x.end_date.slice(5))}`
+      :`${esc(x.start_date.slice(5))}〜${esc(x.end_date.slice(5))}`;
+    const cls='g-bar'+(late?' late':'')+(start===null?' open':'')
+      +(editable?' editable':'');
+    const handles=editable
+      ?(start===null?''
+          :'<span class="g-handle g-handle-l" data-edge="start"></span>')
+        +'<span class="g-handle g-handle-r" data-edge="end"></span>'
+      :'';
+    const depth=depthOf(x);
+    return `<div class="g-row"${dragAttrs(x.id)}><div style="padding-left:${depth*16}px">${depth?'↳ ':''}<button class="linklike" onclick="openDetail(${x.id})">${esc(titleOf(x))}</button>${childrenLabel(x)?' '+childrenLabel(x):''}</div>
+     <div class="g-track">${todayLine}<button type="button" class="${cls}" aria-label="${esc(titleOf(x))} ${label}" data-tip="${esc(titleOf(x))} ${label}" onpointerdown="tlBarDown(event,${x.id})" onclick="tlBarClick(event,${x.id})" style="${tlBarStyle(start,end)}">${handles}</button></div>
      <div class="g-dates ${late?'overdue':''}">${label}</div></div>`;
   };
-  const nodate=treeOrder(list.filter(t=>!t.end_date&&t.status!=='done'));
+  const nodate=treeOrder(list.filter(x=>!x.end_date&&x.status!=='done'));
   // Milestones, after Lychee Redmine's Gantt: one row per project,
   // its milestones side by side along the row -- filled diamonds on
   // the project's line, "date + name" labels by the diamonds, and a
   // dashed guide dropping from each diamond through the chart so
   // the buffer to each bar can be read at a glance. Clicking the
   // line opens the add chip with the clicked date filled in;
-  // clicking a milestone edits its name and date. Both save to
-  // Bnder (see milestone_create / milestone_update in the backend).
+  // clicking a milestone edits its name and date, dragging the
+  // diamond or its label moves the date. Both save to Bnder (see
+  // milestone_create / milestone_update in the backend).
   const milestones=(showMilestones?DATA.milestones:[])
-    .filter(m=>m.date&&m.date>=min&&m.date<=max)
+    .filter(m=>m.date&&dnum(m.date)>=min&&dnum(m.date)<max)
     .sort((a,b)=>a.date<b.date?-1:1);
   const msMark=(m,i)=>{
-    const p=pos(m.date), flip=p>68;
+    const p=posN(dnum(m.date)), flip=p>68;
     const md=m.date.slice(5).replace('-','/');
-    return `<button type="button" class="g-ms clickable" aria-label="${esc(m.name)} ${esc(m.date)}" data-tip="${esc(m.name)} ${esc(m.date)}" onclick="event.stopPropagation();openMilestoneEditor(${m.id},null,null,event)" style="left:${p}%"></button>`
-      +`<button type="button" class="g-ms-chip${flip?' flip':''}${i%2?' low':''}" onclick="event.stopPropagation();openMilestoneEditor(${m.id},null,null,event)" style="left:${p}%">${esc(md)} ${esc(m.name)}</button>`;
+    return `<button type="button" class="g-ms clickable" data-ms="${m.id}" aria-label="${esc(m.name)} ${esc(m.date)}" data-tip="${esc(m.name)} ${esc(m.date)}" onpointerdown="tlMsDown(event,${m.id})" onclick="tlMsClick(event,${m.id})" style="left:${p}%"></button>`
+      +`<button type="button" class="g-ms-chip${flip?' flip':''}${i%2?' low':''}" data-ms="${m.id}" onpointerdown="tlMsDown(event,${m.id})" onclick="tlMsClick(event,${m.id})" style="left:${p}%">${esc(md)} ${esc(m.name)}</button>`;
   };
   const msRow=proj=>{
     const own=milestones.filter(m=>m.project_id===proj.id);
     return `<div class="g-row g-ms-row"><div class="g-ms-name"><button class="linklike" onclick="goProject('${esc(proj.id)}')">◆ ${esc(proj.name)}</button></div>
-     <div class="g-track g-ms-track" data-tip="${esc(T[LANG].addMilestone)}" onclick="milestoneLineClick(event,'${esc(proj.id)}','${min}','${max}')">${todayLine}<span class="g-ms-line"></span>${own.map(msMark).join('')}</div>
+     <div class="g-track g-ms-track" data-tip="${esc(t.addMilestone)}" onclick="milestoneLineClick(event,'${esc(proj.id)}','${dstr(min)}','${dstr(max)}')">${todayLine}<span class="g-ms-line"></span>${own.map(msMark).join('')}</div>
      <div class="g-dates">${own.map(m=>esc(m.date.slice(5))).join(' / ')}</div></div>`;
   };
   const msRows=showMilestones?DATA.projects.map(msRow).join(''):'';
   const guides=milestones.map(m=>
-    `<span class="g-ms-guide" style="left:calc(var(--g-name) + var(--g-gap) + (100% - var(--g-name) - var(--g-dates) - 2*var(--g-gap))*${pos(m.date)/100})"></span>`).join('');
-  return `<div class="gantt"><div class="tl-head"><span class="tl-range">${esc(min)} 〜 ${esc(max)}</span>
-   <span class="tl-nav"><button type="button" class="btn-small" onclick="TL_OFFSET-=30;render()">← ${T[LANG].prev}</button>
-   <button type="button" class="btn-small" onclick="TL_OFFSET=0;render()">${T[LANG].backToday}</button>
-   <button type="button" class="btn-small" onclick="TL_OFFSET+=30;render()">${T[LANG].nextWin} →</button></span></div>
-   <div class="axis"><div></div><div class="ticks">${ticks}</div><div></div></div>
-   <div class="g-body">${guides}`+
+    `<span class="g-ms-guide" data-guide="${m.id}" style="left:${gridLeft(posN(dnum(m.date)))}"></span>`).join('');
+  const unitBtn=(u,label)=>`<button type="button" class="btn-small${TL_UNIT===u?' on':''}" aria-pressed="${TL_UNIT===u}" onclick="tlSetUnit('${u}')">${label}</button>`;
+  const navDis=TL_UNIT==='all'?' disabled':'';
+  return `<div class="gantt"><div class="tl-head"><span class="tl-range">${dstr(min)} 〜 ${dstr(max-1)}</span>
+   <span class="tl-units" role="group" aria-label="${esc(t.timeline)}">${unitBtn('all',t.tlAll)}${unitBtn('year',t.tlYear)}${unitBtn('month',t.tlMonth)}${unitBtn('week',t.tlWeek)}${unitBtn('day',t.tlDay)}</span>
+   <span class="tl-nav"><button type="button" class="btn-small" onclick="tlShift(-1)"${navDis}>← ${t.prev}</button>
+   <button type="button" class="btn-small" onclick="tlToday()"${navDis}>${t.backToday}</button>
+   <button type="button" class="btn-small" onclick="tlShift(1)"${navDis}>${t.nextWin} →</button></span></div>
+   <div class="axis"><div></div><div class="ticks${ticks.length>10?' ticks-dense':''}">${ticks.map(tk=>`<span style="left:${posN(tk.n)}%">${esc(tk.label)}</span>`).join('')}</div><div></div></div>
+   <div class="g-body">${grid}${guides}`+
    msRows+
-   dated.map(bar).join('')+'</div>' 
-   +(nodate.length?`<h3>${T[LANG].unknown} <span class="muted">${nodate.length}${T[LANG].items}</span></h3>`
+   dated.map(bar).join('')+'</div>'
+   +(nodate.length?`<h3>${t.unknown} <span class="muted">${nodate.length}${t.items}</span></h3>`
      +nodate.map(ticketRow).join(''):'')
    +'</div>';
 }
@@ -1321,9 +1537,9 @@ const PAGE_HELP={
       steps:['Done clears an item that does not need a ticket.','Make ticket turns it into a ticket; once a corresponding ticket exists, the item completes itself.']}},
  timeline:{
   ja:{body:'ガントチャートで各作業の期間が見えます。マイルストーンはプロジェクトごとに1列で横並びです（◆、日付と名前のラベル付き、破線がその日付。チームの状態のみ）。期限不明の作業は下に並びます。',
-      steps:['バーをクリックすると、ポップアップでチケットを見て編集できます。','マイルストーンの線をクリックすると、その上に出る小さなチップでその日付のマイルストーンを追加できます。◆をクリックすると、チップで名前と日付を編集できます。どちらもBnderへ反映されます。','「前へ」「次へ」で表示する期間をずらせます。「今日へ」で戻ります。']},
+      steps:['バーをクリックすると、ポップアップでチケットを見て編集できます。バーをドラッグすると期間全体が動き、バーの左端・右端をドラッグすると開始日・終了日だけが変わります。どちらもBnderへ反映されます。','「全体」「年」「月」「週」「日」のボタンで、日付を見る単位を切り替えられます。細かく調整したいときは「日」にしてください。','マイルストーンの線をクリックすると、その上に出る小さなチップでその日付のマイルストーンを追加できます。◆をクリックすると、チップで名前と日付を編集でき、◆やそのラベルをドラッグすると日付だけが動きます。どちらもBnderへ反映されます。','「前へ」「次へ」で表示する期間をずらせます。「今日へ」で戻ります。「全体」では期間全体が常に出ます。']},
   en:{body:'A Gantt chart of each period. Milestones sit one row per project, side by side (◆ with a date-and-name label, dashed line at its date; Team Status only). Tasks with no due date are listed below.',
-      steps:['Click a bar to view and edit the ticket in a popup.','Click a milestone line to add a milestone at that date in the small chip that pops up above it; click a ◆ to edit its name and date in the chip. Both write through to Bnder.','Earlier / Later shift the visible window; Today brings it back.']}},
+      steps:['Click a bar to view and edit the ticket in a popup. Dragging a bar moves the whole period; dragging its left or right edge changes only the start or end date. Both write through to Bnder.','The All / Year / Month / Week / Day buttons switch the scale dates are viewed at. Use Day for fine adjustments.','Click a milestone line to add a milestone at that date in the small chip that pops up above it; click a ◆ to edit its name and date in the chip, or drag the ◆ or its label to move just the date. Both write through to Bnder.','Earlier / Later shift the visible window; Today brings it back. All always shows the whole span.']}},
  work:{
   ja:{body:'プロジェクトごとに作業が並び、親チケットの下に子チケットが字下げして続きます。完了済みは畳んであります。',
       steps:['タイトルをクリックすると、ポップアップでチケットを見て編集できます。','子チケットの追加は、親チケットのポップアップからできます。']},

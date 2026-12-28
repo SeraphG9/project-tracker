@@ -189,6 +189,24 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .tl-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:8px 0 16px}
 .tl-range{color:var(--muted);font-size:13px;font-family:var(--mono)}
 .tl-nav{display:inline-flex;gap:8px;flex-wrap:wrap}
+/* Timeline drag: bar body moves the period, edges resize it.
+   touch-action none so a touch drag is not taken as scrolling. */
+.g-bar{touch-action:none}
+.g-bar.editable{cursor:grab}
+.g-bar.editable.open{cursor:ew-resize}
+.g-bar.tl-dragging{cursor:grabbing;z-index:3;box-shadow:0 1px 4px rgba(27,24,21,.35)}
+body.tl-dragging-body{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.g-handle{position:absolute;top:-3px;bottom:-3px;width:min(10px,33%);cursor:ew-resize;z-index:1}
+.g-handle-l{left:0}.g-handle-r{right:0}
+.g-bar.editable:hover .g-handle{background:rgba(250,248,243,.45)}
+.g-grid{position:absolute;top:0;bottom:0;width:0;pointer-events:none;border-left:1px solid #e9e1d0}
+.g-ms,.g-ms-chip{touch-action:none}
+.g-ms.tl-dragging,.g-ms-chip.tl-dragging{cursor:grabbing}
+.tl-units{display:inline-flex}
+.tl-units .btn-small{margin-left:-1px}
+.tl-units .btn-small:first-child{margin-left:0}
+.tl-units .btn-small.on{background:var(--ink);color:var(--paper)}
+@media(max-width:640px){.axis .ticks-dense span:nth-child(even){display:none}}
 .row .meta .linklike,.rel .linklike{color:var(--indigo)}
 .flash{animation:flash 1.6s ease-out}
 @keyframes flash{0%{background:#f3e2b8}100%{background:transparent}}
@@ -516,7 +534,7 @@ dialog#confirmDlg .tform-actions{justify-content:flex-end}
   // Activity cannot be reloaded, so an unversioned app.js kept
   // serving the previous build. Ask version.json without cache
   // and load exactly that app.js; bump version.json on deploy.
-  var BUILD='202612281812';
+  var BUILD='202612281823';
   window.PROJECT_TRACKER_BUILD=BUILD;
   var done=false;
   function load(v){
