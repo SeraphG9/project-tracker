@@ -1159,6 +1159,48 @@ function showConfirm(message,okLabel,danger){
     d.querySelector('.confirm-cancel').focus({preventScroll:true});
   });
 }
+// In-app input/select popup, same dialog as showConfirm.
+// window.prompt()/alert() are silently disabled inside the
+// Discord Activity iframe (no allow-modals), so file rename /
+// move / new-folder appeared to do nothing there
+// (2026-12-29 user report). Never use prompt/alert for these.
+// Resolves the entered string, or null when cancelled.
+function showFieldDialog({message,label,value,options,okLabel}){
+  return new Promise(resolve=>{
+    const d=$('#confirmDlg'), t=T[LANG];
+    const field=options
+      ?`<select class="confirm-field">${options.map(o=>
+          `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('')}</select>`
+      :`<input class="confirm-field" type="text" value="${esc(value||'')}">`;
+    d.innerHTML=`<form class="tform confirm-form">
+      <p class="confirm-msg">${esc(message)}</p>
+      <label>${esc(label)}${field}</label>
+      <div class="tform-actions">
+        <button type="button" class="confirm-cancel">${t.cancel}</button>
+        <button type="submit" class="confirm-ok primary">${esc(okLabel||t.savePlain)}</button>
+      </div></form>`;
+    let done=false;
+    const finish=v=>{if(done)return;done=true;if(d.open)d.close();
+      if(!$('#detail').open)document.documentElement.classList.remove('modal-open');
+      resolve(v);};
+    d.querySelector('.confirm-cancel').onclick=()=>finish(null);
+    d.querySelector('.confirm-form').onsubmit=ev=>{
+      ev.preventDefault();
+      finish(d.querySelector('.confirm-field').value);};
+    d.oncancel=ev=>{ev.preventDefault();finish(null);};
+    d.onclick=ev=>{
+      const r=d.getBoundingClientRect();
+      if(ev.clientX<r.left||ev.clientX>r.right
+         ||ev.clientY<r.top||ev.clientY>r.bottom) finish(null);
+    };
+    document.documentElement.classList.add('modal-open');
+    d.showModal();
+    const f=d.querySelector('.confirm-field');
+    f.focus({preventScroll:true});
+    if(f.select)f.select();
+  });
+}
+const showMessage=message=>showConfirm(message,T[LANG].close,false);
 // Unsaved-changes tracking for the popup: snapshot every control
 // when the popup opens, compare when something tries to close or
 // replace it. Programmatic fills (project editor) refresh their
@@ -3432,26 +3474,28 @@ async function driveAction(path,payload){
 }
 async function createDriveFolder(){
   const t=T[LANG];
-  const name=prompt(t.folderName);
+  const name=await showFieldDialog({message:t.newFolder,
+    label:t.folderName,value:'',okLabel:t.createPlain});
   if(!name||!name.trim()) return;
   try{await driveAction('/api/files/create-folder',
     {parent_id:fileFolderId(),name:name.trim()});}
-  catch(e){alert(t.failed+': '+e.message);}
+  catch(e){await showMessage(t.failed+': '+e.message);}
 }
 async function renameDriveFile(btn){
   const t=T[LANG];
-  const name=prompt(t.fileName,btn.dataset.name);
+  const name=await showFieldDialog({message:t.renameFile,
+    label:t.fileName,value:btn.dataset.name,okLabel:t.renameFile});
   if(!name||!name.trim()||name.trim()===btn.dataset.name) return;
   try{await driveAction('/api/files/rename',
     {file_id:btn.dataset.id,name:name.trim()});}
-  catch(e){alert(t.failed+': '+e.message);}
+  catch(e){await showMessage(t.failed+': '+e.message);}
 }
 async function trashDriveFile(btn){
   const t=T[LANG];
   if(!await showConfirm(t.confirmTrash.replace('%s',btn.dataset.name),
       t.trashFile,true)) return;
   try{await driveAction('/api/files/trash',{file_id:btn.dataset.id});}
-  catch(e){alert(t.failed+': '+e.message);}
+  catch(e){await showMessage(t.failed+': '+e.message);}
 }
 async function moveDriveFile(btn){
   const t=T[LANG];
@@ -3460,13 +3504,12 @@ async function moveDriveFile(btn){
     .filter(f=>f.mimeType==='application/vnd.google-apps.folder'
       &&f.id!==btn.dataset.id);
   const opts=[{id:'',name:t.rootFolder}].concat(folders);
-  const choice=prompt(t.moveTo+'\n'+opts.map((f,i)=>i+': '+f.name).join('\n'),'0');
-  if(choice===null) return;
-  const dest=opts[Number(choice)];
-  if(!dest) return;
+  const destId=await showFieldDialog({message:t.moveFile,
+    label:t.moveTo,options:opts,okLabel:t.moveFile});
+  if(destId===null) return;
   try{await driveAction('/api/files/move',
-    {file_id:btn.dataset.id,parent_id:dest.id});}
-  catch(e){alert(t.failed+': '+e.message);}
+    {file_id:btn.dataset.id,parent_id:destId});}
+  catch(e){await showMessage(t.failed+': '+e.message);}
 }
 const fileToBase64=file=>new Promise((resolve,reject)=>{
   const reader=new FileReader();
@@ -3478,14 +3521,14 @@ async function uploadDriveFiles(input){
   const t=T[LANG];
   try{
     for(const file of input.files){
-      if(file.size>20*1024*1024){alert(t.fileTooLarge+': '+file.name);continue;}
+      if(file.size>20*1024*1024){await showMessage(t.fileTooLarge+': '+file.name);continue;}
       await apiPost('/api/files/upload',{
         parent_id:fileFolderId(),name:file.name,
         mime_type:file.type||'application/octet-stream',
         content_base64:await fileToBase64(file)});
     }
     FILES_DATA=null; await loadFiles();
-  }catch(e){alert(t.failed+': '+e.message);}
+  }catch(e){await showMessage(t.failed+': '+e.message);}
   input.value='';
 }
 function replaceDriveFile(btn){
@@ -3495,12 +3538,12 @@ function replaceDriveFile(btn){
   input.onchange=async()=>{
     const file=input.files[0];
     if(!file) return;
-    if(file.size>20*1024*1024){alert(t.fileTooLarge);return;}
+    if(file.size>20*1024*1024){await showMessage(t.fileTooLarge);return;}
     try{await driveAction('/api/files/replace',{
       file_id:btn.dataset.id,
       mime_type:file.type||'application/octet-stream',
       content_base64:await fileToBase64(file)});}
-    catch(e){alert(t.failed+': '+e.message);}
+    catch(e){await showMessage(t.failed+': '+e.message);}
   };
   input.click();
 }
