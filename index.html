@@ -158,11 +158,14 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .sw-assigned{background:var(--indigo)}
 .sw-late{background:var(--accent)}
 .sw-pending{background:repeating-linear-gradient(45deg,#c98a1b 0 3px,transparent 3px 7px)}
+.sw-nodate{background:repeating-linear-gradient(90deg,rgba(46,64,87,.55) 0 3px,transparent 3px 6px)}
 .member-filter{margin:0 0 8px}
 .load-bar{position:absolute;left:0;top:0;bottom:0;background:var(--indigo)}
 .load-late{position:absolute;top:0;bottom:0;background:var(--accent)}
 .load-pending{position:absolute;top:0;bottom:0;
   background:repeating-linear-gradient(45deg,#c98a1b 0 3px,transparent 3px 7px)}
+.load-nodate{position:absolute;top:0;bottom:0;
+  background:repeating-linear-gradient(90deg,rgba(46,64,87,.55) 0 3px,transparent 3px 6px)}
 .clickable{cursor:pointer}
 .linklike{background:none;border:none;padding:0;font:inherit;color:inherit;
   cursor:pointer;text-align:left}
@@ -232,6 +235,22 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
 .tform input,.tform textarea,.tform select{font:inherit;font-size:14.5px;color:var(--ink);
   background:transparent;border:1px solid var(--rule);border-radius:0;padding:7px 9px}
 .tform-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.sub-field{display:grid;gap:6px}
+.sub-field .field-label{font-size:12.5px;color:var(--muted)}
+#subAssignees{display:grid;gap:6px}
+.sub-row{display:flex;gap:8px;align-items:center}
+.sub-row select{flex:1;font:inherit;font-size:14.5px;color:var(--ink);
+  background:transparent;border:1px solid var(--rule);border-radius:0;padding:7px 9px}
+.sub-remove{font:inherit;font-size:16px;line-height:1;background:transparent;
+  color:var(--muted);border:1px solid var(--rule);border-radius:0;
+  padding:6px 11px;cursor:pointer}
+.sub-remove:hover{color:var(--ink);border-color:var(--ink)}
+.add-sub{font:inherit;font-size:12.5px;background:transparent;color:var(--ink);
+  border:1px solid var(--ink);border-radius:0;padding:4px 10px;cursor:pointer;
+  justify-self:start}
+.add-sub:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.add-sub:disabled{opacity:.45;cursor:default}
+.tform .subtasks{margin-top:0}
 .tform-actions{display:flex;gap:12px;flex-wrap:wrap}
 .tform-actions button{font:inherit;font-size:13.5px;background:transparent;color:var(--ink);
   border:1px solid var(--ink);border-radius:0;padding:7px 16px;cursor:pointer}
