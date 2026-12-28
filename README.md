@@ -1,69 +1,185 @@
-# project-tracker
+# Bnder TaskManager（MVP）
 
-プロジェクトの見通しを持つためのダッシュボード（フロントエンド）。
-GitHub Pagesで公開し、APIは `https://sitenkessya.com/api/project-tracker` を呼ぶ。
+複数サークルが独立運用できるプロジェクト管理Webアプリ。チケットは「開始日と終了日を持つ、期間管理が必要な作業」だけにする。リマインドはBot側の仕事でこのページの責務外。担当依頼中はボードと同レベルの独立ページ（ボードのステータスではない）で、表形式に並ぶ。タイムラインのマイルストーンはプロジェクトごとに1列で横並び。線をクリックするとその日付でマイルストーンを追加でき、◆をクリックすると名前と日付を編集できる。どちらもBnderのマイルストーンへ反映され、Bnder側のマイルストーンも取り込む（未連携の既存マイルストーンは初回保存時にBnderへ作成）。チームで相談は会話から拾わず、設定された特定のフォーラムのDiscordスレッドだけを基準に「進行中の議題／解決／ボツになったもの」に振り分ける（状態はアプリ側DBのみ、タイトルからスレッドへリンク。ログイン情報・アカウントまとめ系チャンネルのスレッドは出さない。項目にチャンネル名やアーカイブ済み等の表記は付けない）。どのフォーラムから拾うかはページ上で設定でき、変更できるのはDiscordの管理者ロール（ふれんずいろ・甘夏に存在、サモナーズカルテットには無い）を持つ人だけ。初期値は作成先フォーラム（制作議論／アイデア・意見交換）で、議題の作成先も設定したフォーラムになる。タイトルをクリックすると説明・画像がポップアップで出る。「議題を作成」から実際にDiscordスレッドを作れる（作成先は制作議論／アイデア・意見交換／アイデアとフィードバック、`DISCUSSION_PARENT_CHANNELS` で変更可）。スレッド一覧の自動更新と作成にはサーバー `.env` の `DISCORD_BOT_TOKEN` が必要で、未設定の間はキャッシュ済み一覧を表示し、作成はその旨を返して失敗する。ログインユーザ自身のOAuthアクセストークンでは代替できない（2026-12-28公式OAuth2ドキュメントで確認：スコープ一覧にチャンネル／メッセージ書き込み系が無く、スレッド作成はbot権限のルート）。メンバーページは組織図（サークル名→代表者→セクション→セクションのリーダー→メンバー）で表示する。代表者はサークル名の下の枠で、特別な権限は無く、ドラッグで交代できる（ふれんずいろは初期値としてSeraphim）。リーダーはセクションごとに1人で、複数人を上に置きたい場合はサブセクションを重ねて上下関係を作る。リーダーがいないセクションは、セクション編集でリーダーをつけるまでリーダーを表示しない。セクションの下にサブセクションを作れ、サブセクションの下にもさらに作れる（例：Blenderセクションの下にアドバイザーと実働）。サブセクションにもリーダーとメンバーを設定でき、親セクションを削除するとサブセクションは削除したセクションの親の下へ移る。既存の複数リーダーデータは先頭の1人をリーダーとし、他の人はメンバーとして残す形で移行する。リーダーにもメンバーと同じ「所属・役割を設定」ボタンがあり、所属がリーダーを務めるセクションだけでも役割を設定できる。セクションの作成・編集・削除とリーダーの設定は、Discordのマネージャーロール（ふれんずいろのみ存在）を持つ人だけが行える。他の人は自分の所属（複数セクション可）とセクション内での役割だけを設定できる。所属・役割はアプリ側DBに保持し、セクション未所属の人はその枝に並ぶ。ボード等は「自分のセクション」で自分のセクションの担当分だけに絞れる。甘夏・サモナーズカルテットにはマネージャーロールが無いため、ロールを作って `MANAGER_ROLE_IDS`（環境変数、guild ID→role IDのJSON）かseedに設定するまでセクションを作成できない。未完了チケットの有無で「その他のメンバー」に分けることはしない（完了済みだけの人も同じ一覧に出る）。Discordログインを要する操作は未ログイン時も要素を表示し、Disabled＋ツールチップ「この機能はDiscordのActivityから開いたときに使えます（自動で認証されます）」で無効化する。明示的なログインボタンは無い（Discord内では自動認証、ブラウザ単体では閲覧のみ）。内部メモは書かない（列挙のみ）。ツールはAIが見るためではなく、人間が自分の立ち位置と全体の目標を即座に理解・調整するためのもの。
 
-## 使い方
+## 構成
+- Frontend: 静的SPA（`frontend/`、ビルド不要。GitHub Pages等へ静的配信可）
+- Backend: Python標準ライブラリのみの単一プロセス（`backend/app.py`）
+- Database: SQLite、サークルごとに1ファイル（`data/<circle>.db`）
+- 外部API: Bnder（読み取り同期、MVP）、Google Calendar（期間予定読み取り、双方向同期は次段階）
 
-サークル識別子をURLに含めて開く。
+## サークル識別子
+サークルの識別子は単純な数字＝Discord guild ID（Bnderがサーバーを指すのに使うIDと同じ）を使う。
 
-- ふれんずいろ: `?circle=542689951549095957`
-- 甘夏: `?circle=956173527097172058`
-- サモナーズカルテット: `?circle=1560603078510780446`
-- 英語表示: `&lang=en` を追加
+| サークル | 識別子（guild ID） |
+|---|---|
+| ふれんずいろ（けものフレンズとらべる） | `542689951549095957` |
+| 甘夏 -アマナツ- | `956173527097172058` |
+| サモナーズカルテット | `1560603078510780446` |
 
-サークル／個人は一段上のタブ「チームの状態」「自分の作業」で分け、それぞれボード／タイムライン／作業一覧を持つ（チーム側はメンバー・チームで相談も）。
-未ログイン時は「Discordログインすると「自分の作業」が表示されます」と表示される。初期表示はチームの状態のボード。
-ボードに「次の作業」サイドバーは置かない（ボードのカードと重複するため）。ボードは小さめのスクロール領域。
-親子関係はこのアプリ上だけの設定（Bnderへは送らない）。ポップアップの「親チケット」か、ボード／ガントチャート／作業一覧でタスクを別のタスクにドラッグ＆ドロップして設定する。
+- API: `GET /dashboard?circle=542689951549095957` のように数字IDで指定する。内部スラッグ（`furenzuiro` 等）は後方互換の別名として受け付けるが、正規の識別子は数字ID。
+- フロントエンド: `?circle=542689951549095957` でサークルを指定して開ける。画面上の切替でもURLが更新される。
+- **guild IDは識別子であって認証ではない。** IDを知っていれば誰でもそのサークルのデータを取得できる。本人判定はDiscordログイン（後述）で行うが、閲覧自体は制限していない。各サーバーに見えるよう配置する前提で、他サークルからのアクセスは想定しない。
+
+## サークル分離
+既定の推奨は **1デプロイ＝1サークル＝1DB＝1組の認証情報**。環境変数 `CIRCLE=542689951549095957`（数字ID、スラッグも可）を設定すると、そのプロセスは他サークルへ403を返す。未設定時は全サークルを切り替えられる。
+
+## セットアップ
+```bash
+cp .env.example .env   # 値を編集。秘密情報はリポジトリに含めない
+set -a; . ./.env; set +a
+python3 backend/app.py
+# http://127.0.0.1:8765
+```
+DBは初回起動時に自動作成・初期データ投入される（`backend/seed.py`、出典は ticket-final-2026-12-28.md）。再投入したい場合は対象の `data/<circle>.db` を削除して再起動する（既存データは消える）。
+
+## 環境変数
+`.env.example` 参照。`PORT`、`CIRCLE`、`DATA_DIR`、`BNDER_API_KEYS`（サーバーごとのキーをJSONディクショナリで）、`BNDER_AUTH_HEADER`。
+
+## Bnder API連携（双方向同期、2026-12-28実装・実キー検証済み）
+- Bnder→ダッシュボード: ページアクセス時に自動取得（最大5分間隔、同期ボタンなし）。全プロジェクト・全タスクを `bnder_task_id` で対応付けて取り込む。未連携の棚卸しチケットは、タイトルが一意に一致する場合だけリンクし、重複を作らない。Bnderから消えたタスクは削除済みとして表示から外す。合意状態はBnder標準に無いため自作DB側で保持し、同期で上書きしない。Bnderから新たに現れた担当者は合意状態不明（合意済みとも意見未取得ともしない）。担当範囲・依頼状況・稼働見込みも同期で保持する。担当未定は未定のまま。
+- ダッシュボード→Bnder: チケット詳細（作業一覧の「開く・編集」）からタイトル・状態（未着手／進行中／完了）・開始日・終了日・担当者（複数）・説明を編集して保存するとBnderへ反映される。新規作成は `idempotency_key` 付きでBnderにも作成される。未連携チケットは初回保存時にBnderへ作成される（自動一括送信はしない）。削除は確認のうえBnder（ゴミ箱→完全削除）とダッシュボードの両方から消す。
+- 書き込み権限: 閲覧は公開のまま、作成・更新・削除はDiscordログイン済みでそのサーバーに参加しているメンバーだけ（APIが401で拒否する）。
+- 検証記録（2026-12-28）: テストタスクをダッシュボード側から作成（Bnder #38）→更新→Bnder側で完了に変更→取り込みでローカルも完了→削除（Bnder 404、ローカルも消滅）まで確認。取り込み件数: ふれんずいろ32件・甘夏4件・サモナーズ1件。
+- APIキーはサーバーごとに発行されるため、環境変数1つにJSONディクショナリ形式でサークルIDとキーのペアを持つ: `BNDER_API_KEYS={"542689951549095957":"...","956173527097172058":"...","1560603078510780446":"..."}`。circleに応じてそのサーバーのキーだけを使う。
+- APIキーはバックエンド環境変数でのみ受け取る。フロントエンドへ渡さない（公式禁止事項）。
+- 認証は公式OpenAPIのsecuritySchemesで確認済み: `Authorization: Bearer <APIキー>`。未設定時 `/api/bnder/sync?circle=...` は `not_configured` を返す。メンバー一覧 `GET /consumer/v1/guilds/{guildId}/members` も同じキーで取得する（要MANAGE系権限、1000人超は413）。
+- キー発行: Bnder User Settings → Advanced → Development。ワークスペースオーナーのみ。
+
+## Google Calendar
+MVPは期間予定の読み取り表示のみ（初期データ投入分）。双方向同期は次段階で、対応表 `sync_mappings`（task↔event、etag、方向、tombstone、重複防止のUNIQUE制約）と `sync_runs` の土台を用意済み。個人カレンダーは本人が明示接続し公開範囲を設定した場合のみ扱う設計とする。
+
+## バックアップ・復元
+- バックアップ: サーバー停止後（またはSQLiteオンラインバックアップで）`data/<circle>.db` と `.env` を別媒体へコピー。
+- 復元: 同じ場所へ戻して再起動。
+- アップデート: ソース更新後、DBファイルは保持したまま再起動。スキーマ変更時はマイグレーションを別途用意する。
+
+## 設計原則
+1. 担当者が決まっていない案件は、無理に担当者を設定しない（未定は未定）。
+2. 共同決定は共同決定として管理し、個人の未完了タスクに変換しない。
+3. 意見未取得と、依頼への未回答を区別する。
+4. 誰かが動く必要がある場合でも、その人が実行することに合意したとはみなさない。
+5. 管理者だからといって、他メンバーの作業や全体決定を引き受けさせない。
+6. タスクが存在することと、今すぐ誰かに依頼すべきことを区別する（`request_now`）。
+- 階層: サークル→プロジェクト→制作領域→成果物／マイルストーン→タスク。担当者は割り当て情報として分離（担当範囲・依頼状況・本人合意状況・稼働見込み、複数担当可）。
+- 本人向け「次の作業」は最大3件（合意済みの担当のみ、遅れ→期限順）、英語切替可。本人が特定できない時は全体の順位を出さずログイン案内のみ。
+- 親子関係はこのアプリ上だけの設定（Bnderはプレミアムプランでしか親子関係が作れないため、DBの `parent_id` に保持し、Bnderへは同期しない）。ポップアップの「親チケット」選択か、ボード／ガントチャート／作業一覧でのドラッグ＆ドロップ（タスクを別のタスクに重ねると子になる）で設定する。循環は拒否し、親を削除すると子は最上位に戻る。ボードに「次の作業」サイドバーは置かない（カードと重複）。ボードは小さめのスクロール領域。
 - チケットはポップアップで開いて見て編集する（サイドバーではない）。タイトルにはBnderのタスク番号を付ける（`#29 第1話の脚本製作`）。子チケットはLychee Redmine式に「子チケット」見出しの下へ `#番号 名前` を並べる。作業一覧では親も表示し、子をインデントしてその下に並べる（親が別プロジェクト配下でも引き込む）。
 - 各チケットは独立したURLで共有できる（`#team/board/ticket/<id>`、コメントは `.../comment/<n>`）。コメントはBnderのタスクコメントと連携し、番号（#1、#2…）をクリックするとアドレスバーがそのコメントへのリンクになり、クリップボードにもコピーされる。
 - 担当者は主担当（1人）／副担当（複数可）としてこのアプリ上だけで保持する（Bnder無料プランでは複数担当ができないため、Bnderへは同期しない）。Bnder取り込みでも副担当は消えない。
-担当依頼中はボードと同レベルの独立ページで表形式に並び、専用ヘルプ（説明＋GIF）があり、全部に「完了」ボタンがある。対応するチケットが作られたら自動で完了状態になる。甘夏では担当依頼中を表示しない（チケット管理に集中する。データは削除していない）。タイムラインのマイルストーンはプロジェクトごとに1列で横並び。線クリックでその日付のマイルストーンを追加、◆クリックで名前と日付を編集でき、どちらもBnderへ反映される。
-ヘルプは全体一覧ではなくページごと（ボード／タイムライン／作業一覧／メンバー／チームで相談）。各ページ見出しの「? ヘルプ」から、そのページの説明と操作GIF（`help/<page>.gif`）が開く。
-リマインドはBot側の仕事で、このページには出さない。内部メモも書かない（列挙のみ）。
-けものフレンズとらべるのメンバー一覧は「とらべる制作チーム」ロール保持者だけに絞る。メンバーページは組織図（サークル名→代表者→セクション→リーダー→メンバー）で表示する。代表者は特別な権限の無い枠でドラッグで交代できる。リーダーはセクションごとに1人で、複数人を上に置きたい場合はサブセクションを重ねて上下関係を作る。リーダーがいないセクションは、セクション編集でリーダーをつけるまでリーダーを表示しない。セクションの下にサブセクションを作れ、サブセクションの下にもさらに作れる（リーダー・メンバー設定可）。リーダーにも「所属・役割を設定」ボタンがあり、所属がそのセクションだけでも役割を設定できる。セクションの作成・編集・削除とリーダーの設定はDiscordのマネージャーロール保持者だけが行える。他の人は自分の所属（複数セクション可）とセクション内での役割だけを設定できる。ボード等は「自分のセクション」で絞り込める。未完了チケットの有無で「その他のメンバー」に分けることはしない。
-チームで相談は設定された特定のフォーラムのスレッドだけを拾い、項目にチャンネル名やアーカイブ済み等の表記は付けない。どのフォーラムから拾うかは管理者ロール保持者だけがページ上で変更できる（初期値は制作議論／アイデア・意見交換、議題の作成先も同じフォーラム）。チームで相談のスレッド作成はbot権限のルートで、ログインユーザ自身のOAuthアクセストークンでは代替できない（DiscordのOAuth2スコープにチャンネル／メッセージ書き込み系が無い。2026-12-28公式ドキュメントで確認）。
-ユーザー識別はDiscordユーザーIDのみを突き合わせる。
+- 担当依頼中（ボードと同レベルの独立ページ、専用ヘルプ付き）: 全部に「完了」ボタンがあり、対応するチケットが作られたら自動で完了状態になる。チケットを作るまでもないものは完了ボタンで消す。カードからチケット作成もでき、その場合は明示的にリンクして完了する。
+- 負荷表示: 実際にアサインされている（合意済み）件数とそのうちの遅れ件数、加えて担当依頼中の件数を分けて出す。
+- 完了日時は保持しない（必要な時は会話で追う）。完了済みは作業一覧で畳んで表示する。
+- ユーザー識別はDiscordユーザーIDのみを突き合わせる。username・表示名の一致では本人判定しない。
+- 根拠のない完成予測は表示しない。
 
-## 構成
+## 未確認事項・調査課題
+- Bnder Webhookの有無と形式（確認まではポーリング前提。ページアクセス時の取得、最大5分間隔）
+- custom_fieldsの定義方法と合意状態の保持方法（現状は自作DB側で保持）
+- Google Calendar OAuth接続・双方向同期（次段階）
+- 権限ロール実装（現状は本人判定と表示切替のみ、閲覧制限なし）
+- EzoGaming本人が新画面を使う意思があるか
 
-- `index.html` / `app.js` / `help/*.gif` — ビルド不要の静的SPA。リポジトリ直下に置き、GitHub Pages（mainブランチ直下）で配信する
-- API・DB・秘密情報はこのリポジトリに含めない。APIはMochahost側でホストする
+## project-tracker 配置（GitHub Pages + Mochahost API）
 
-## 更新手順
-
-ローカルの作業コピー `~/workspace/project-tracker/` を編集してpushする。
-
-```bash
-cd ~/workspace/project-tracker
-# index.html / app.js を編集
-git add index.html app.js README.md help
-git commit -m "Update frontend"
-git push
-```
-
-push後、GitHub Pagesへ自動反映される（反映まで少し時間がかかる場合がある）。
+### フロントエンド（GitHub Pages）
+`frontend/` 一式（`index.html`、`app.js`）がそのままGitHub Pages配置用。ビルド不要。
 - 更新時は `version.json` の `version` を必ず上げる。`index.html` がキャッシュなしで `version.json` を読み、`app.js?v=<version>` を読み込む（GitHub Pagesの `max-age=600` とDiscord Activityでリロードできない問題への対策）。フッターの `build ...` 表示で読み込まれた版を確認できる。
 
-## デザイン方針（Unslop、2026-12-28）
+1. GitHubにリポジトリを作成し、`frontend/` の中身をリポジトリ直下（または `docs/`）へ置いてpushする。
+2. リポジトリ Settings → Pages で配信ブランチ／フォルダを選ぶ。
+3. APIベースURLは既定で `https://sitenkessya.com/api/project-tracker`（`frontend/app.js` の `API_BASE`。localhost配信時のみ同一オリジン）。別APIを向ける場合は読み込み前に `window.PROJECT_TRACKER_API_BASE` を設定する。
+4. サークルごとのURLはクエリで分ける。例:
+   - ふれんずいろ: `https://<user>.github.io/<repo>/?circle=542689951549095957`
+   - 甘夏: `https://<user>.github.io/<repo>/?circle=956173527097172058`
+   - サモナーズカルテット: `https://<user>.github.io/<repo>/?circle=1560603078510780446`
+   - 英語表示は `&lang=en` を付ける。
 
-参照: [How to de-slopify your designs](https://uxdesign.cc/how-to-de-slopify-your-designs-4c40c57c1dc9)
+### API（Mochahost）
+- 配置済み: `https://sitenkessya.com/api/project-tracker`。本体（`backend/`、`data/*.db`）はドキュメントルート外 `~/project-tracker/`、公開側は `~/public_html/api/project-tracker/` のCGI入口（`deploy/project-tracker.cgi`、実行権限付与）と `.htaccess` のみ。DB・ソースはWebから直接ダウンロードできない。
+- 再配置は `backend/app.py`、`backend/seed.py` を `~/project-tracker/backend/` へ、CGIを `~/public_html/api/project-tracker/` へコピーする（既存DBは保持）。
+- CORS: セッションCookieを使うため、リクエスト元オリジンをそのまま返して credentials を許可する。限定する場合は `.htaccess` の `SetEnv CORS_ORIGIN https://<user>.github.io` を有効化する。
+- Cloudflareのbotチェックはブラウザからのクロスオリジンfetchで通過確認済み（2026-12-28）。除外ルールは不要。
+- Bnder APIキーはサーバー側環境変数のみ。未設定時は `not_configured`。
 
-美学は「SaaSダッシュボード」ではなく「制作進行表（コールシート）」。
-同人制作の進行表らしく、紙と墨と罫線で見通しを示す。
+## Discordログインと本人専用ダッシュボード
 
-- 地は温かい紙色 `#faf8f3`、文字は墨色 `#1b1815`、罫線は `#ddd5c7`
-- 朱色 `#bc3a24` は「遅れている／いま手を打つ」専用。意味のない色は使わない
-- 藍色 `#2e4057` は通常の期間バーとリンクのみ
-- 見出しは明朝（Hiragino Mincho / Yu Mincho / Georgia）、本文は
-  Avenir Next 系サンセリフ、日付と件数は等幅
-- 区切りはカードではなく罫線と余白。角丸・ピル型バッジ・
-  アバター円・影は使わない。状態は色付きドット＋文字で示す
-- 要約は4枚のカードではなく、罫線で区切った1行の数字
-- フィルターはチップではなく下線タブ。メンバーは組織図でセクションごとに、リーダーの下に並べる
+サークル／個人は一段上のタブ「チームの状態」「自分の作業」で分け、それぞれ個別にボード／タイムライン／作業一覧を持つ（チーム側はメンバー・チームで相談も）。明示的なログインボタンは無い。DiscordのActivityから開くと自動で認証され（identify + guilds + guilds.members.read スコープ、ロール情報も取得）、「自分の作業」と編集が使える。ブラウザ単体で開いた場合は閲覧のみで、その旨の案内を表示する（以前のセッションが残っていればそのまま編集でき、ログアウトもできる）。初期表示はチームの状態のボード。
+
+- メンバー一覧はDiscordログインに依存しない。けものフレンズとらべるは「とらべる制作チーム」ロール（`542690795904565248`、【休眠】ロールは別）保持者だけに絞る。ロール取得にはサーバー `.env` の `DISCORD_BOT_TOKEN`（そのサーバーに参加し Server Members intent を有効化したbot）が必要で、取得結果は1時間キャッシュする。未設定・取得不可の間は、既に担当のある人だけを表示し、サーバー全員は出さない。編集権限もログイン時のロールで判定する（ロール情報の無い旧セッションは次回ログインまで参加判定にフォールバック）。
+- 他サークルはBnderメンバー（`GET /consumer/v1/guilds/{guildId}/members`）を1時間キャッシュして表示する。Bnderのメンバー応答にロールは含まれない（2026-12-28確認）。
+- 本人の付き合わせ: DiscordユーザーIDのみ。表示名はロール／BnderロスターのID一致、次に対応表（`backend/seed.py` の `MEMBER_DISCORD_IDS`、`DISCORD_MEMBER_MAP` で上書き可）から引く。名前表記の一致では判定しない。
+- セッションはHMAC署名付きCookie（`pt_session`、HttpOnly、30日）。サーバー側ストア無しでCGIでも動く。フロントが別オリジン（GitHub Pages）のため `SameSite=None; Secure`、CORSはリクエスト元オリジンを返して credentials を許可する。
+- OAuth未設定時はログイン無効で、従来通り誰でも閲覧できる。
+
+### ユーザーが行う設定（Discord開発者ポータル）
+1. https://discord.com/developers/applications で New Application を作成する（名前は任意。例: project-tracker）。
+2. OAuth2 → Redirects に次を登録する:
+   `https://sitenkessya.com/api/project-tracker/auth/callback`
+3. OAuth2 → Client ID と Client Secret を控える（Secretはチャットやリポジトリに貼らない）。
+4. Mochahostの `~/project-tracker/.env`（ドキュメントルート外、権限600）に書く:
+   ```
+   DISCORD_CLIENT_ID=<Client ID>
+   DISCORD_CLIENT_SECRET=<Client Secret>
+   SESSION_SECRET=<ランダムな長い文字列>
+   DISCORD_REDIRECT_URI=https://sitenkessya.com/api/project-tracker/auth/callback
+   # 任意: 戻り先オリジンの限定（カンマ区切り）
+   # FRONTEND_ORIGINS=https://<user>.github.io
+   # 任意: Bnderメンバー取得・読み取り同期用。キーはサーバーごとに発行されるため
+   # JSONディクショナリでサークルIDとキーのペアを持つ
+   # BNDER_API_KEYS={"542689951549095957":"<ふれんずいろのAPIキー>","956173527097172058":"<甘夏のAPIキー>","1560603078510780446":"<サモナーズカルテットのAPIキー>"}
+   ```
+5. 設定後は再配置不要（CGIが毎回 `.env` を読む）。
+
+ローカル確認時はリダイレクトURIに `http://127.0.0.1:8765/auth/callback` も登録し、`.env` の `DISCORD_REDIRECT_URI` をそちらに合わせる。
+
+## Discord Activity（Embedded App SDK）
+
+GitHub PagesのフロントをDiscord ActivityとしてDiscord上で直接動かし、ユーザー情報を自動取得する。認証中継（トークン交換）はCloudflare Workersを別に立てず、既存のMochahost APIが担う：`POST /auth/activity-token` がSDKのauthorizeで得たcodeを、サーバー側だけにあるClient Secretで交換し、Activity用セッションCookie（`Domain=<client_id>.discordsays.com; SameSite=None; Secure; Partitioned`、Discord公式のNetworkingガイド準拠）を設定して、SDKのauthenticateに必要なaccess_tokenを返す。秘密鍵をフロントに置かない。
+
+- フロントは起動URLの `frame_id` 有無でDiscord内かどうかを判定する。Discord内ではサークル＝起動したサーバーの `guild_id`、APIはURL Mapping経由の `/pt`（→ `sitenkessya.com/api/project-tracker`）を叩き、Embedded App SDK（`frontend/discord-sdk/` に同梱、@discord/embedded-app-sdk 2.5.0、MIT）で自動認証する。SDKのモジュール群には `_virtual/` ディレクトリがあり、GitHub Pages（Jekyll）が配信しないため404になる（2026-12-28実測）。そのため読み込みは1ファイルに束ねた `frontend/discord-sdk.bundle.js`（`bun build` で生成、`window.DiscordSDK` を公開）を使い、あわせて `.nojekyll` を置く。ログインボタンもログアウトボタンも出ない。
+- ブラウザ単体では閲覧のみ。編集や「自分の作業」はActivityから開く。以前のブラウザログインのセッションが残っていればそのまま使え、ログアウトもできる。
+- 外部API通信はすべてURL Mappings経由になる（Activityはサンドボックスで、未マッピングの外部URLはCSPで遮断される）。
+
+### ユーザーが行う設定（Discord Developer Portal、Activity用）
+既存のOAuth用アプリケーション（Client ID/Secretがサーバー `.env` にあるもの）をそのまま使う。
+
+1. **Installation**: User Install と Guild Install の両方を有効にする。
+2. **OAuth2 → Redirects**: 既存の `https://sitenkessya.com/api/project-tracker/auth/callback` に加えて、プレースホルダとして `https://127.0.0.1` を追加して保存する（ActivityのauthorizeはSDKが戻り先を処理する）。
+3. **Activities → Settings**: Enable Activities をオンにする（既定のLaunchコマンドが作られる）。Supported Platforms で使うプラットフォーム（Desktop / Web / iOS / Android）にチェックする。
+4. **Activities → URL Mappings**: 次の2件を設定する（TARGETに `https://` は付けない。`/pt` を `/` より先に置く）。
+   - PREFIX `/pt` → TARGET `sitenkessya.com/api/project-tracker`
+   - PREFIX `/` → TARGET `seraphg9.github.io/project-tracker`
+5. Application URL Override は無効のままにする。
+
+### サーバーへの導入とテスト手順
+1. フロント（GitHub Pages）とAPI（Mochahost）を最新に配置する。`.env` の追加設定は不要（既存の `DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET` を使う）。トークン交換でredirect_uri不一致になる場合だけ、`.env` に `DISCORD_ACTIVITY_REDIRECT_URI=https://127.0.0.1` を足す。
+2. Discordクライアントで開発者モードを有効にする（ユーザー設定 → 詳細設定）。開発中のActivityはアプリ所有者／開発チームメンバーだけが起動できる。
+3. 対象サーバー（ふれんずいろ等）のボイス／テキストチャンネルでApp Launcherを開き、このアプリのActivityを起動する。
+4. 初回は認可モーダルが出るので許可する。自動で認証され、右上に自分の名前が出て、「自分の作業」と編集（チケット作成等）が使えることを確認する。ログインボタンが出ないことも確認する。
+5. ブラウザで従来URL（`?circle=<guild ID>`）を開き、閲覧のみで案内文が出ること、既存セッションがあれば編集できることを確認する。
+6. うまくいかない場合: 画面が真っ白／`blocked:csp` はURL MappingsのTARGET形式（`https://` を付けていないか、`/pt` が `/` より先か）を疑う。認証で失敗する場合は、画面のバナーに出る失敗段階（`sdk-ready` / `authorize` / `token-exchange` / `authenticate` / `session-cookie`）と理由を見る。`token-exchange: HTTP 403 non-JSON response` はCloudflareのbotチェック（次項）、`authorize` はRedirectsの `https://127.0.0.1` 登録、`token-exchange` の `invalid_client` 等はサーバー `.env` のClient ID/Secretが同じアプリのものかを確認する。サーバー側はホストのエラーログに `project-tracker activity-auth stage=... status=... error=...` を残す（code/token/secretは出さない）。
+7. Activity経由のAPI通信はDiscordのプロキシから来るため、sitenkessya.com側のCloudflare botチェックに当たる場合がある（2026-12-28、VMからのPOSTでチャレンジを確認。GETは通過）。Activity内で保存や認証だけ失敗する場合は、CloudflareのWAFカスタムルールで `/api/project-tracker/*` へのbotチェックをスキップする。
 
 ## プライバシーポリシー・利用規約
 
+Discordアプリ認証（App Verification）用に、日英併記の公開ページを用意している。
+
 - プライバシーポリシー: https://seraphg9.github.io/project-tracker/privacy.html
 - 利用規約: https://seraphg9.github.io/project-tracker/terms.html
+
+### 常時起動について
+Discord Activityを常時起動しておく方法は無い。公式仕様では、ActivityのインスタンスはユーザーがApp LauncherのEntry Pointコマンドを実行するか、interactionへの `LAUNCH_ACTIVITY` 応答で開いたときに作られ、チャンネル内の全員が離れる／閉じるとそのインスタンスは終了して再利用されない。botが勝手に起動し続けるAPIも無い。
+
+代替案:
+- 起動リンク `https://discord.com/activities/<アプリケーションID>?custom_id=<サーバーID>` をチャンネルにピン留めする。クリックで起動し、`custom_id` のサーバーIDをサークルとして開く（フロントが対応済み）。ふれんずいろ用は `custom_id=542689951549095957`。
+- 誰か1人がActivityを開いたままにしておけば、その間は同じインスタンスに他の人も参加できる。
+- セッションCookieは30日有効なので、開き直しても自動認証される（初回の認可モーダルは一度だけ）。
+
+### Activity起動時のチャンネルメッセージを止める
+既定のEntry Point handler（DISCORD_LAUNCH_ACTIVITY）は、誰かがActivityを開くたびに起動したチャンネルへメッセージを投稿する。止めるには:
+1. Developer Portal > General Information の Public Key をサーバー `~/project-tracker/.env` に `DISCORD_PUBLIC_KEY=` として書く。
+2. Developer Portal > General Information の Interactions Endpoint URL に `https://sitenkessya.com/api/project-tracker/interactions` を保存する（保存時にDiscordがPINGで検証する）。
+3. Project TrackerアプリのBotトークンを `.env` の `DISCORD_BOT_TOKEN=` に書く（名簿取得・スレッド作成と共通。Botはサーバー参加＋Server Members intent）。
+4. サーバーで `python3 ~/project-tracker/set-entry-point-handler.py` を一度実行し、Entry PointのhandlerをAPP_HANDLER（1）に変える。以後はInteractionsエンドポイントがLAUNCH_ACTIVITYだけを返し、チャンネルには何も投稿されない。
+順序を守ること。handlerを先に変えると、エンドポイント未設定の間Activityが起動しなくなる。

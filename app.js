@@ -990,8 +990,20 @@ async function activityAuth(){
   ACTIVITY_AUTH_STATE='pending'; ACTIVITY_AUTH_DETAIL='';
   let stage='sdk-ready';
   try{
-    const {DiscordSDK}=await import('./discord-sdk/index.mjs');
-    const sdk=new DiscordSDK(AUTH.client_id);
+    // Single-file bundle: the SDK's own module tree contains a
+    // _virtual/ directory, which GitHub Pages (Jekyll) does not
+    // serve, so importing discord-sdk/index.mjs fails in Discord.
+    if(!window.DiscordSDK){
+      await new Promise((resolve,reject)=>{
+        const s=document.createElement('script');
+        s.src='discord-sdk.bundle.js?v='
+          +encodeURIComponent(window.PROJECT_TRACKER_BUILD||'');
+        s.onload=resolve;
+        s.onerror=()=>reject(new Error('discord-sdk.bundle.js load failed'));
+        document.head.appendChild(s);
+      });
+    }
+    const sdk=new window.DiscordSDK(AUTH.client_id);
     await Promise.race([sdk.ready(),
       new Promise((_,rej)=>setTimeout(()=>rej(new Error('sdk ready timeout')),15000))]);
     stage='authorize';
