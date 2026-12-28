@@ -58,12 +58,12 @@ const T={
      topics:'次の作業',board:'ボード',load:'負荷',
      colOverdue:'遅れあり',colNow:'期間中',colLater:'これから',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
-     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者（複数選択可）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…'},
+     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当（複数選択可）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…'},
  en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',filtering:'Filtered',clearFilter:'Clear',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could not load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Load',
      colOverdue:'Overdue',colNow:'In period',colLater:'Upcoming',colNoDate:'No Due Date',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
-     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees (multiple)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…'}};
+     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees (multiple)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…'}};
 // Bnder task number in front of the title, Lychee Redmine style:
 // "#29 第1話の脚本製作". Unlinked tickets have no number yet.
 const num=t=>t&&t.bnder_task_id?'#'+t.bnder_task_id+' ':'';
@@ -73,9 +73,20 @@ const today=()=>new Date().toLocaleDateString('sv-SE');
 const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
 const personLink=(name,id)=>`<button class="linklike" title="${esc(name)}" onclick="event.stopPropagation();goMember(this.dataset.name,this.dataset.id)" data-name="${esc(name)}" data-id="${esc(id||'')}">${esc(name)}</button>`;
 // Pending assignees are marked with the plain words 担当依頼中, nothing mechanical.
-const people=t=>t.assignees.length
-  ? t.assignees.map(a=>personLink(a.member,a.discord_id)+(a.pending?` <span class="muted">(${T[LANG].waiting})</span>`:'')).join(' ')
-  : `<button class="linklike muted" onclick="event.stopPropagation();setFilter('unassigned');goPage('board')">${T[LANG].unassigned}</button>`;
+// 主担当/副担当 are app-only (Bnder free plan cannot hold multiple
+// assignees); shown plainly as 主担当 X / 副担当 Y, Z.
+const people=t=>{
+  if(!t.assignees.length)
+    return `<button class="linklike muted" onclick="event.stopPropagation();setFilter('unassigned');goPage('board')">${T[LANG].unassigned}</button>`;
+  const one=a=>personLink(a.member,a.discord_id)
+    +(a.pending?` <span class="muted">(${T[LANG].waiting})</span>`:'');
+  const main=t.assignees.filter(a=>(a.role||'main')==='main');
+  const subs=t.assignees.filter(a=>a.role==='sub');
+  const parts=[];
+  if(main.length) parts.push(`${T[LANG].mainAssignee} `+main.map(one).join(', '));
+  if(subs.length) parts.push(`${T[LANG].subAssignees.split('（')[0].split(' (')[0]} `+subs.map(one).join(', '));
+  return parts.join(' / ');
+};
 // A person is their Discord user ID. Name matching is only a fallback
 // for roster entries that have no ID yet (never for the logged-in user).
 const isPerson=(a,id,name)=>id?String(a.discord_id||'')===String(id):(!a.discord_id&&a.member===name);
@@ -358,7 +369,9 @@ function parentOptions(t){
 function ticketForm(t,waitingId){
   const x=T[LANG], isNew=!t;
   t=t||{title:'',start_date:today(),end_date:'',status:'todo',description:'',assignees:[]};
-  const sel=(t.assignees||[]).map(a=>String(a.discord_id||'')).filter(Boolean);
+  const mainSel=String(((t.assignees||[]).find(a=>(a.role||'main')==='main')||{}).discord_id||'');
+  const subSel=(t.assignees||[]).filter(a=>a.role==='sub')
+    .map(a=>String(a.discord_id||'')).filter(Boolean);
   return `<form id="ticketForm" class="tform" data-waiting="${waitingId||''}">
     <label>${x.title}<input name="title" required maxlength="1250" value="${esc(t.title)}"></label>
     <label>${x.status}<select name="status">
@@ -369,7 +382,11 @@ function ticketForm(t,waitingId){
       <label>${x.start}<input type="date" name="start_date" value="${esc(t.start_date||'')}"></label>
       <label>${x.end}<input type="date" name="end_date" value="${esc(t.end_date||'')}"></label>
     </div>
-    <label>${x.assignees}<select name="assignees" multiple size="7">${assigneeOptions(sel)}</select></label>
+    <div class="tform-grid">
+      <label>${x.mainAssignee}<select name="main_assignee"><option value="">${x.noMain}</option>${assigneeOptions(mainSel?[mainSel]:[])}</select></label>
+      <label>${x.subAssignees}<select name="sub_assignees" multiple size="7">${assigneeOptions(subSel)}</select>
+        <span class="muted">${x.assigneeNote}</span></label>
+    </div>
     <label>${x.parent}<select name="parent_id">${parentOptions(isNew?null:t)}</select>
       <span class="muted">${x.parentNote}</span></label>
     <label>${x.description}<textarea name="description" rows="4" maxlength="2000">${esc(t.description||'')}</textarea></label>
@@ -514,7 +531,8 @@ async function saveTicket(id,f){
     start_date:fd.get('start_date')||null,end_date:fd.get('end_date')||null,
     description:fd.get('description')||'',
     parent_id:fd.get('parent_id')?Number(fd.get('parent_id')):null,
-    assignee_ids:fd.getAll('assignees')};
+    main_assignee_id:fd.get('main_assignee')||null,
+    sub_assignee_ids:fd.getAll('sub_assignees')};
   if(f.dataset.waiting) payload.waiting_id=Number(f.dataset.waiting);
   const out=$('#formResult');
   try{
