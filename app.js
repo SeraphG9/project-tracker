@@ -29,29 +29,45 @@ const TEAM_PAGES=['board','timeline','work','people','decisions'];
 const MINE_PAGES=['board','timeline','work'];
 // Legacy hashes (#board, #mine, #waiting, ...) land on the
 // corresponding scope/page.
+// Shareable ticket URLs: #team/board/ticket/<id> opens that ticket's
+// popup; .../ticket/<id>/comment/<n> also jumps to comment n.
 function routeFromHash(){
   const p=(location.hash||'').slice(1);
-  if(!p||p==='waiting'||p==='board') return ['team','board'];
-  if(p==='mine') return ['mine','board'];
-  const [a,b]=p.split('/');
-  if(a==='team'&&TEAM_PAGES.includes(b)) return ['team',b];
-  if(a==='mine'&&MINE_PAGES.includes(b)) return ['mine',b];
-  if(TEAM_PAGES.includes(p)) return ['team',p];
-  return ['team','board'];
+  if(!p||p==='waiting'||p==='board') return ['team','board',null,null];
+  if(p==='mine') return ['mine','board',null,null];
+  const parts=p.split('/');
+  const [a,b]=parts;
+  let scope='team',page='board';
+  if(a==='team'&&TEAM_PAGES.includes(b)){scope='team';page=b;}
+  else if(a==='mine'&&MINE_PAGES.includes(b)){scope='mine';page=b;}
+  else if(TEAM_PAGES.includes(a)){scope='team';page=a;}
+  let ticketId=null,commentNum=null;
+  const ti=parts.indexOf('ticket');
+  if(ti>=0&&parts[ti+1]) ticketId=Number(parts[ti+1])||null;
+  const ci=parts.indexOf('comment');
+  if(ci>=0&&parts[ci+1]) commentNum=Number(parts[ci+1])||null;
+  return [scope,page,ticketId,commentNum];
 }
-let [SCOPE,PAGE]=routeFromHash();
-const hashFor=()=>'#'+SCOPE+'/'+PAGE;
+let [SCOPE,PAGE,HASH_TICKET,HASH_COMMENT]=routeFromHash();
+let OPEN_TICKET=null, OPEN_COMMENT=null;
+const hashFor=()=>'#'+SCOPE+'/'+PAGE
+  +(OPEN_TICKET?'/ticket/'+OPEN_TICKET+(OPEN_COMMENT?'/comment/'+OPEN_COMMENT:''):'');
+const setHash=()=>history.replaceState(null,'',hashFor());
 const T={
  ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',filtering:'絞り込み中',clearFilter:'解除',prev:'前へ',nextWin:'次へ',backToday:'今日へ',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン',legendMine:'赤線＝今日',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
      topics:'次の作業',board:'ボード',load:'負荷',
      colOverdue:'遅れあり',colNow:'期間中',colLater:'これから',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
-     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者（複数選択可）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました'},
+     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者（複数選択可）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…'},
  en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',filtering:'Filtered',clearFilter:'Clear',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could not load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Load',
      colOverdue:'Overdue',colNow:'In period',colLater:'Upcoming',colNoDate:'No Due Date',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
-     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees (multiple)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed'}};
+     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees (multiple)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…'}};
+// Bnder task number in front of the title, Lychee Redmine style:
+// "#29 第1話の脚本製作". Unlinked tickets have no number yet.
+const num=t=>t&&t.bnder_task_id?'#'+t.bnder_task_id+' ':'';
+const titleOf=t=>num(t)+t.title;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>new Date().toLocaleDateString('sv-SE');
 const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
@@ -98,7 +114,7 @@ function treeOrder(list){
   return out;
 }
 const parentLabel=t=>{const par=t.parent_id?ticketById(t.parent_id):null;
-  return par?`<span class="muted">↳ ${T[LANG].childOf}: <button class="linklike" onclick="event.stopPropagation();openDetail(${par.id})">${esc(par.title)}</button></span>`:'';};
+  return par?`<span class="muted">↳ ${T[LANG].childOf}: <button class="linklike" onclick="event.stopPropagation();openDetail(${par.id})">${esc(titleOf(par))}</button></span>`:'';};
 const childrenLabel=t=>{const n=childrenOf(t.id).length;
   return n?`<span class="muted">${T[LANG].children} ${n}${T[LANG].items}</span>`:'';};
 // Drag a task onto another task to make it that task's child.
@@ -157,22 +173,22 @@ const visibleTickets=()=>DATA.tickets.filter(t=>{
 });
 function setFilter(f){FILTER=f;render();}
 function flash(el){if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}
-function goPage(p){PAGE=p;history.replaceState(null,'',hashFor());render();window.scrollTo(0,0);}
+function goPage(p){PAGE=p;OPEN_TICKET=null;OPEN_COMMENT=null;closeModal();setHash();render();window.scrollTo(0,0);}
 function goScope(scope){
-  SCOPE=scope; MEMBER=''; MEMBER_ID='';
+  SCOPE=scope; MEMBER=''; MEMBER_ID=''; OPEN_TICKET=null; OPEN_COMMENT=null; closeModal();
   if(scope==='mine'&&!MINE_PAGES.includes(PAGE)) PAGE='board';
-  history.replaceState(null,'',hashFor()); render(); window.scrollTo(0,0);
+  setHash(); render(); window.scrollTo(0,0);
 }
-function goMember(name,id){MEMBER=name;MEMBER_ID=id||'';SCOPE='team';PAGE='people';history.replaceState(null,'',hashFor());render();}
+function goMember(name,id){MEMBER=name;MEMBER_ID=id||'';SCOPE='team';PAGE='people';OPEN_TICKET=null;OPEN_COMMENT=null;closeModal();setHash();render();}
 function clearMember(){MEMBER='';MEMBER_ID='';render();}
 function clearFilter(){FILTER='all';MEMBER='';MEMBER_ID='';render();}
-function goProject(pid){PAGE='work';history.replaceState(null,'',hashFor());
+function goProject(pid){PAGE='work';OPEN_TICKET=null;OPEN_COMMENT=null;closeModal();setHash();
   if(SCOPE==='team'&&!visibleTickets().some(x=>x.project_id===pid)){FILTER='all';MEMBER='';MEMBER_ID='';}
   render();flash(document.getElementById('project-'+pid));}
 function ticketRow(t){
   const proj=DATA.projects.find(p=>p.id===t.project_id);
   const depth=depthOf(t);
-  return `<div class="row" id="ticket-${t.id}" style="margin-left:${depth*22}px"${dragAttrs(t.id)}><div><div class="t">${depth?'↳ ':''}<button class="linklike" onclick="openDetail(${t.id})">${esc(t.title)}</button> ${childrenLabel(t)}</div>
+  return `<div class="row" id="ticket-${t.id}" style="margin-left:${depth*22}px"${dragAttrs(t.id)}><div><div class="t">${depth?'↳ ':''}<button class="linklike" onclick="openDetail(${t.id})">${esc(titleOf(t))}</button> ${childrenLabel(t)}</div>
     <div class="meta">${proj?`<button class="linklike" onclick="goProject('${esc(proj.id)}')">${esc(proj.name)}</button> ・ `:''}${esc(t.area||'')}${t.deliverable?' / '+esc(t.deliverable):''} ・ ${people(t)}${parentLabel(t)?' ・ '+parentLabel(t):''}</div></div>
     <div class="right">${dateLabel(t)}<br><span class="muted">${esc(statusLabel(t.status))}</span></div></div>`;
 }
@@ -203,7 +219,7 @@ function board(list,waitingMode){
     const cards=treeOrder(list.filter(t=>periodState(t)===key));
     return `<div class="col"><h4>${label} <span class="n">${cards.length}</span></h4>`+
       cards.map(t=>{const depth=depthOf(t);
-        return `<div class="kcard" role="button" tabindex="0" onclick="openDetail(${t.id})" onkeydown="if(event.key==='Enter')openDetail(${t.id})" title="${esc(t.title)}" style="margin-left:${depth*14}px"${dragAttrs(t.id)}><span class="t">${depth?'↳ ':''}${esc(t.title)}</span>
+        return `<div class="kcard" role="button" tabindex="0" onclick="openDetail(${t.id})" onkeydown="if(event.key==='Enter')openDetail(${t.id})" title="${esc(titleOf(t))}" style="margin-left:${depth*14}px"${dragAttrs(t.id)}><span class="t">${depth?'↳ ':''}${esc(titleOf(t))}</span>
         <span class="meta">${people(t)}${childrenLabel(t)?' ・ '+childrenLabel(t):''}</span>
         ${parentLabel(t)?`<span class="meta">${parentLabel(t)}</span>`:''}
         <span class="meta">${dateLabel(t)}</span></div>`;}).join('')+'</div>';
@@ -281,8 +297,8 @@ function timeline(list,showMilestones){
       if(end<min) style=`left:0;width:14px`;
     }
     const depth=depthOf(t);
-    return `<div class="g-row"${dragAttrs(t.id)}><div style="padding-left:${depth*16}px">${depth?'↳ ':''}<button class="linklike" onclick="openDetail(${t.id})">${esc(t.title)}</button>${childrenLabel(t)?' '+childrenLabel(t):''}</div>
-     <div class="g-track">${todayLine}<button type="button" class="${cls}" title="${esc(t.title)} ${label}" onclick="openDetail(${t.id})" style="${style}"></button></div>
+    return `<div class="g-row"${dragAttrs(t.id)}><div style="padding-left:${depth*16}px">${depth?'↳ ':''}<button class="linklike" onclick="openDetail(${t.id})">${esc(titleOf(t))}</button>${childrenLabel(t)?' '+childrenLabel(t):''}</div>
+     <div class="g-track">${todayLine}<button type="button" class="${cls}" title="${esc(titleOf(t))} ${label}" onclick="openDetail(${t.id})" style="${style}"></button></div>
      <div class="g-dates ${late?'overdue':''}">${label}</div></div>`;
   };
   const nodate=treeOrder(list.filter(t=>!t.end_date&&t.status!=='done'));
@@ -300,9 +316,10 @@ function timeline(list,showMilestones){
    +'</div>';
 }
 
-// ---- Sidebar: ticket detail / edit ----
+// ---- Popup: ticket detail / edit ----
+// A modal, not a sidebar: wider, easier to read and write in.
 // Only what a person needs: title, status, period, assignees,
-// description, and where it belongs. Nothing mechanical.
+// description, subtasks, comments. Nothing mechanical.
 const canEdit=()=>!!(AUTH&&AUTH.authenticated&&AUTH.is_member_of_circle);
 const bnderTag=t=>t.bnder_task_id
   ? `<span class="muted">${T[LANG].bnderLinked}${esc(t.bnder_task_id)}</span>`
@@ -336,7 +353,7 @@ function parentOptions(t){
   const candidates=treeOrder(DATA.tickets.filter(x=>x.status!=='done'
     &&(!t||(x.id!==t.id&&!isDescendant(x.id,t.id)))));
   return `<option value=""${cur?'':' selected'}>${T[LANG].parentNone}</option>`
-    +candidates.map(x=>`<option value="${x.id}"${String(x.id)===cur?' selected':''}>${'　'.repeat(depthOf(x))}${esc(x.title)}</option>`).join('');
+    +candidates.map(x=>`<option value="${x.id}"${String(x.id)===cur?' selected':''}>${'　'.repeat(depthOf(x))}${esc(titleOf(x))}</option>`).join('');
 }
 function ticketForm(t,waitingId){
   const x=T[LANG], isNew=!t;
@@ -365,32 +382,132 @@ function ticketForm(t,waitingId){
     <p id="formResult" class="muted"></p>
   </form>`;
 }
-function openDrawer(html){
-  const d=$('#drawer');
-  LAST_FOCUS=document.activeElement;
-  d.innerHTML=`<button class="drawer-close" onclick="closeDetail()" aria-label="${T[LANG].close}">×</button>`+html;
-  d.classList.add('open'); $('#scrim').classList.add('open');
-  const close=d.querySelector('.drawer-close'); if(close) close.focus();
+// Subtasks, Lychee Redmine style: a heading, then one
+// "#number title" line per child.
+function subtasksHtml(t){
+  const kids=treeOrder(DATA.tickets.filter(k=>k.parent_id===t.id));
+  if(!kids.length) return '';
+  return `<section class="subtasks"><h3>${T[LANG].subtasks}</h3><ul>`
+    +kids.map(k=>`<li><button class="linklike" onclick="openDetail(${k.id})">${esc(titleOf(k))}</button>`
+      +(k.status==='done'?` <span class="muted">(${T[LANG].stDone})</span>`:'')+'</li>').join('')
+    +'</ul></section>';
 }
-function openDetail(id){
+function openModal(html){
+  const d=$('#detail');
+  if(!d.open) LAST_FOCUS=document.activeElement;
+  d.innerHTML=`<button class="drawer-close" onclick="closeDetail()" aria-label="${T[LANG].close}">×</button>`+html;
+  if(!d.open) d.showModal();
+  d.scrollTop=0;
+  d.onclick=ev=>{ // click on the backdrop closes the popup
+    const r=d.getBoundingClientRect();
+    if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)
+      closeDetail();
+  };
+  d.onclose=()=>{if(OPEN_TICKET){OPEN_TICKET=null;OPEN_COMMENT=null;setHash();}};
+}
+function closeModal(){const d=$('#detail');if(d&&d.open)d.close();}
+function openDetail(id,commentNum){
   const t=DATA.tickets.find(x=>x.id===id);
   if(!t) return;
+  OPEN_TICKET=id; OPEN_COMMENT=commentNum||null; setHash();
   const proj=DATA.projects.find(p=>p.id===t.project_id);
   const where=[proj?proj.name:'',t.area||'',t.deliverable||''].filter(Boolean).join(' / ');
-  const kids=childrenOf(t.id);
-  openDrawer(`<div class="detail-head"><h2>${esc(t.title)}</h2>
-    <p class="meta">${where?esc(where)+' ・ ':''}${bnderTag(t)}${parentLabel(t)?'<br>'+parentLabel(t):''}${kids.length?`<br>${T[LANG].children}: `+kids.map(k=>`<button class="linklike" onclick="openDetail(${k.id})">${esc(k.title)}</button>`).join(' / '):''}</p></div>`
-    +ticketForm(t));
+  openModal(`<div class="detail-head"><h2>${esc(titleOf(t))}</h2>
+    <p class="meta">${where?esc(where)+' ・ ':''}${bnderTag(t)}
+    <button type="button" class="linklike" onclick="copyTicketLink(this)">${T[LANG].copyLink}</button>
+    ${parentLabel(t)?'<br>'+parentLabel(t):''}</p></div>`
+    +ticketForm(t)+subtasksHtml(t)
+    +`<section class="comments" id="comments"><h3>${T[LANG].comments}</h3>
+       <div id="commentList"><p class="muted">${T[LANG].loadingComments}</p></div>
+       ${canEdit()
+         ? `<form id="commentForm" class="comment-form">
+              <textarea name="text" rows="3" maxlength="4000" required placeholder="${T[LANG].commentPlaceholder}"></textarea>
+              <div class="tform-actions"><button type="submit" class="primary">${T[LANG].postComment}</button></div>
+              <p id="commentResult" class="muted"></p></form>`
+         : `<p class="muted">${T[LANG].loginToEdit}</p>`}
+     </section>`);
   const f=$('#ticketForm');
   f.onsubmit=async ev=>{ev.preventDefault();await saveTicket(id,f);};
+  const cf=$('#commentForm');
+  if(cf) cf.onsubmit=async ev=>{ev.preventDefault();await postComment(id,cf);};
+  loadComments(id);
 }
 function openNew(waitingId,title){
-  openDrawer(`<div class="detail-head"><h2>${T[LANG].newTicket}</h2></div>`
+  OPEN_TICKET=null; OPEN_COMMENT=null;
+  openModal(`<div class="detail-head"><h2>${T[LANG].newTicket}</h2></div>`
     +ticketForm(title?{title,start_date:today(),end_date:'',status:'todo',description:'',assignees:[]}:null,waitingId));
   const f=$('#ticketForm');
   f.onsubmit=async ev=>{ev.preventDefault();await saveTicket(null,f);};
 }
-function closeDetail(){$('#drawer').classList.remove('open');$('#scrim').classList.remove('open');if(LAST_FOCUS&&LAST_FOCUS.focus)LAST_FOCUS.focus();}
+function closeDetail(){
+  closeModal();
+  if(OPEN_TICKET){OPEN_TICKET=null;OPEN_COMMENT=null;setHash();}
+  if(LAST_FOCUS&&LAST_FOCUS.focus)LAST_FOCUS.focus();
+}
+async function copyText(text,btn){
+  try{await navigator.clipboard.writeText(text);}
+  catch(e){
+    const ta=document.createElement('textarea');ta.value=text;
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');}catch(_){}
+    ta.remove();
+  }
+  if(btn){const old=btn.textContent;btn.textContent=T[LANG].copied;
+    setTimeout(()=>{btn.textContent=old;},1600);}
+}
+const pageUrl=()=>location.href.split('#')[0]+hashFor();
+function copyTicketLink(btn){copyText(pageUrl(),btn);}
+// Clicking a comment number points the address bar at that comment
+// and copies the link.
+function commentLink(n,btn){
+  OPEN_COMMENT=n; setHash();
+  copyText(pageUrl(),btn);
+  const el=document.getElementById('comment-'+n);
+  if(el){el.scrollIntoView({behavior:'smooth',block:'center'});flash(el);}
+}
+const commentDate=v=>v?new Date(v).toLocaleString(LANG==='ja'?'ja-JP':'en-GB',
+  {year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+function renderComments(data){
+  const box=$('#commentList'); if(!box) return;
+  const list=(data&&data.comments)||[];
+  box.innerHTML=(data&&!data.linked?`<p class="muted">${T[LANG].commentsUnlinked}</p>`:'')
+    +(list.length?list.map(c=>`<article class="comment" id="comment-${c.number}">
+        <p class="comment-head"><button type="button" class="comment-num" onclick="commentLink(${c.number},this)" title="${T[LANG].copyLink}">#${c.number}</button>
+        <span class="comment-author">${esc(c.author_name||'')}</span>
+        <span class="muted">${esc(commentDate(c.created_at))}</span></p>
+        <p class="comment-body">${esc(c.text)}</p></article>`).join('')
+      :`<p class="muted">${T[LANG].noComments}</p>`);
+  if(OPEN_COMMENT){
+    const el=document.getElementById('comment-'+OPEN_COMMENT);
+    if(el){el.scrollIntoView({block:'center'});flash(el);}
+  }
+}
+async function loadComments(id){
+  try{
+    const circle=params.get('circle');
+    const res=await fetch(API_BASE+'/api/tickets/'+id+'/comments?circle='
+      +encodeURIComponent(circle),{credentials:'include'});
+    if(!res.ok) throw new Error(res.status);
+    if(OPEN_TICKET===id) renderComments(await res.json());
+  }catch(e){
+    const box=$('#commentList');
+    if(box&&OPEN_TICKET===id) box.innerHTML=`<p class="muted">${T[LANG].failed}: ${esc(e.message)}</p>`;
+  }
+}
+async function postComment(id,f){
+  const text=f.text.value.trim(); if(!text) return;
+  const out=$('#commentResult');
+  try{
+    const data=await apiPost('/api/tickets/'+id+'/comments',{text});
+    f.reset(); renderComments(data);
+    const list=data.comments||[];
+    if(list.length){
+      const el=document.getElementById('comment-'+list[list.length-1].number);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    reloadData();
+  }catch(e){if(out)out.textContent=T[LANG].failed+': '+e.message;}
+}
 async function saveTicket(id,f){
   const fd=new FormData(f);
   const payload={title:fd.get('title'),status:fd.get('status'),
@@ -486,9 +603,24 @@ function pageWork(list){
   const open=list.filter(x=>x.status!=='done'), done=list.filter(x=>x.status==='done');
   return `${filterChips()}<section class="card" id="work"><h2>${t.work}</h2>
     ${DATA.projects.map(p=>{
-      const ts=treeOrder(open.filter(x=>x.project_id===p.id));
-      if(!ts.length) return '';
-      return `<h3 id="project-${esc(p.id)}">${esc(p.name)} <span class="muted">${ts.length}${t.items}</span></h3>`+ts.map(ticketRow).join('');
+      const own=open.filter(x=>x.project_id===p.id);
+      if(!own.length) return '';
+      // Parents are shown too, children indented under them. A parent
+      // often lives under another project (Bnder: default) while its
+      // children sit in the production project; without pulling the
+      // parent in, the list is just orphaned ↳ rows. Ancestors are
+      // included as context rows even when filtered out themselves.
+      const expanded=new Map(own.map(x=>[x.id,x]));
+      for(const x of own){
+        let cur=x, seen=new Set();
+        while(cur&&cur.parent_id&&!seen.has(cur.id)){
+          seen.add(cur.id);
+          cur=ticketById(cur.parent_id);
+          if(cur&&cur.status!=='deleted') expanded.set(cur.id,cur);
+        }
+      }
+      const ts=treeOrder([...expanded.values()]);
+      return `<h3 id="project-${esc(p.id)}">${esc(p.name)} <span class="muted">${own.length}${t.items}</span></h3>`+ts.map(ticketRow).join('');
     }).join('')||`<p class="muted">${t.none}</p>`}
     ${done.length?`<details><summary>${t.doneFold} ${done.length}${t.items}</summary>${treeOrder(done).map(ticketRow).join('')}</details>`:''}
     </section>${SCOPE==='mine'?personalSection():''}`;
@@ -547,7 +679,7 @@ function render(){
   const filtering=(FILTER!=='all'||MEMBER||MEMBER_ID)
     ? `<p class="filterbar">${t.filtering}: ${esc([filterLabel,MEMBER].filter(Boolean).join(' / '))}
        <button class="linklike" onclick="clearFilter()">× ${t.clearFilter}</button></p>` : '';
-  $('#drawer').setAttribute('aria-label',t.ticket);
+  $('#detail').setAttribute('aria-label',t.ticket);
   $('#app').innerHTML=`
   <nav class="scopenav" aria-label="${esc(t.teamScope)} / ${esc(t.mineScope)}">
     <button class="${SCOPE==='team'?'on':''}" onclick="goScope('team')">${t.teamScope}</button>
@@ -558,8 +690,16 @@ function render(){
   ${body}`;
 }
 window.addEventListener('hashchange',()=>{
-  const [scope,page]=routeFromHash();
+  const [scope,page,ticketId,commentNum]=routeFromHash();
   if(scope!==SCOPE||page!==PAGE){SCOPE=scope;PAGE=page;if(DATA)render();}
+  if(!DATA) return;
+  if(ticketId&&ticketId!==OPEN_TICKET) openDetail(ticketId,commentNum);
+  else if(ticketId&&commentNum&&commentNum!==OPEN_COMMENT){
+    OPEN_COMMENT=commentNum;
+    const el=document.getElementById('comment-'+commentNum);
+    if(el){el.scrollIntoView({block:'center'});flash(el);}
+  }
+  else if(!ticketId&&OPEN_TICKET) closeDetail();
 });
 $('#app').textContent=T[LANG].loading;
 $('#langLabel').textContent=LANG==='ja'?'English':'日本語';
@@ -580,4 +720,5 @@ $('#langLabel').textContent=LANG==='ja'?'English':'日本語';
   $('#langBtn').onclick=()=>{LANG=LANG==='ja'?'en':'ja';
     const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u);render();};
   render();
+  if(HASH_TICKET) openDetail(HASH_TICKET,HASH_COMMENT);
 })();
