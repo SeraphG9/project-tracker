@@ -14,10 +14,9 @@
 // One page, one responsibility. Board first; priority tasks sit in
 // the side sidebar, own tasks only. Reminders are the bot's job,
 // not this page's; assignment-pending lives on the board.
-// Assignment Pending belongs with the board (2026-12-28 user
-// instruction), not on its own page: work waiting on someone's
-// answer is part of the board's picture, listed below the board
-// columns rather than as a column of its own.
+// Assignment Pending is its own page at the same level as the
+// board (2026-12-28 user instruction): it is not a board status
+// and not an appendage below the board. Amanatsu does not show it.
 // Clicking a ticket anywhere opens a sidebar with only the fields a
 // person needs: title, status, period, assignees, description.
 // No mechanical system statuses (agreement state etc.) are shown.
@@ -26,15 +25,16 @@ const API_BASE = window.PROJECT_TRACKER_API_BASE ??
 const params = new URLSearchParams(location.search);
 const $=s=>document.querySelector(s);
 let DATA=null, LANG=params.get('lang')==='en'?'en':'ja', FILTER='all', AUTH=null, MEMBER='', MEMBER_ID='', TL_OFFSET=0, LAST_FOCUS=null;
-const TEAM_PAGES=['board','timeline','work','people','decisions'];
-const MINE_PAGES=['board','timeline','work'];
+const TEAM_PAGES=['board','waiting','timeline','work','people','decisions'];
+const MINE_PAGES=['board','waiting','timeline','work'];
 // Legacy hashes (#board, #mine, #waiting, ...) land on the
 // corresponding scope/page.
 // Shareable ticket URLs: #team/board/ticket/<id> opens that ticket's
 // popup; .../ticket/<id>/comment/<n> also jumps to comment n.
 function routeFromHash(){
   const p=(location.hash||'').slice(1);
-  if(!p||p==='waiting'||p==='board') return ['team','board',null,null];
+  if(!p||p==='board') return ['team','board',null,null];
+  if(p==='waiting') return ['team','waiting',null,null];
   if(p==='mine') return ['mine','board',null,null];
   const parts=p.split('/');
   const [a,b]=parts;
@@ -258,31 +258,8 @@ function ticketRow(t){
     <div class="meta">${proj?`<button class="linklike" onclick="goProject('${esc(proj.id)}')">${esc(proj.name)}</button> ・ `:''}${esc(t.area||'')}${t.deliverable?' / '+esc(t.deliverable):''} ・ ${people(t)}${parentLabel(t)?' ・ '+parentLabel(t):''}</div></div>
     <div class="right">${dateLabel(t)}<br><span class="muted">${esc(statusLabel(t.status))}</span></div></div>`;
 }
-function board(list,waitingMode){
+function board(list){
   const cols=[['overdue',T[LANG].colOverdue],['now',T[LANG].colNow],['later',T[LANG].colLater],['nodate',T[LANG].colNoDate]];
-  // Assignment Pending is listed below the board, not as a column.
-  // Enumeration only: title and who it is with. Every card has a
-  // 完了 button (for items too small for a ticket); when a
-  // corresponding ticket is created the item completes itself.
-  // Making a ticket from the card links it explicitly, so
-  // completion is certain.
-  const waiting=NO_WAITING?[]
-    : waitingMode==='team'
-    ? (DATA.waiting||[]).filter(w=>!MEMBER&&!MEMBER_ID
-        ||(MEMBER_ID&&String(w.discord_id||'')===String(MEMBER_ID))
-        ||(MEMBER&&(w.member||'').includes(MEMBER)))
-    : waitingMode==='mine'
-      ? (DATA.waiting||[]).filter(w=>meId()&&String(w.discord_id||'')===meId())
-      : [];
-  const waitingBelow=waiting.length
-    ? `<div class="waiting-below"><h4>${T[LANG].waiting} <span class="n">${waiting.length}</span></h4><div class="waiting-list">`+
-      waiting.map(w=>`<div class="kcard waiting"><div class="t">${esc(w.title)}</div>
-        ${w.member?`<div class="meta">${esc(w.member)}</div>`:''}
-        <div class="waiting-actions">
-          <button type="button" onclick="completeWaiting(${w.id})">${T[LANG].complete}</button>
-          <button type="button" onclick="openNew(${w.id},this.dataset.title)" data-title="${esc(w.title)}">${T[LANG].makeTicket}</button>
-        </div></div>`).join('')+'</div></div>'
-    : '';
   return `<div class="board-scroll"><div class="board">`+cols.map(([key,label])=>{
     const cards=treeOrder(list.filter(t=>periodState(t)===key));
     return `<div class="col"><h4>${label} <span class="n">${cards.length}</span></h4>`+
@@ -291,7 +268,36 @@ function board(list,waitingMode){
         <span class="meta">${people(t)}${childrenLabel(t)?' ・ '+childrenLabel(t):''}</span>
         ${parentLabel(t)?`<span class="meta">${parentLabel(t)}</span>`:''}
         <span class="meta">${dateLabel(t)}</span></div>`;}).join('')+'</div>';
-  }).join('')+'</div></div>'+waitingBelow;
+  }).join('')+'</div></div>';
+}
+// Assignment Pending: its own page, same level as the board.
+// Enumeration only: title and who it is with. Every card has a
+// 完了 button (for items too small for a ticket); when a
+// corresponding ticket is created the item completes itself.
+// Making a ticket from the card links it explicitly, so
+// completion is certain.
+function waitingItems(mode){
+  if(NO_WAITING) return [];
+  return mode==='mine'
+    ? (DATA.waiting||[]).filter(w=>meId()&&String(w.discord_id||'')===meId())
+    : (DATA.waiting||[]).filter(w=>!MEMBER&&!MEMBER_ID
+        ||(MEMBER_ID&&String(w.discord_id||'')===String(MEMBER_ID))
+        ||(MEMBER&&(w.member||'').includes(MEMBER)));
+}
+function pageWaiting(){
+  const t=T[LANG];
+  if(SCOPE==='mine'&&!meId()) return loginBanner();
+  const waiting=waitingItems(SCOPE);
+  return `${SCOPE==='team'?loginBanner():''}
+  <section class="card" id="waiting"><h2>${t.waiting} <span class="n">${waiting.length}</span> ${helpBtn('waiting')}</h2>
+    ${waiting.length?`<div class="waiting-list">`+waiting.map(w=>`<div class="kcard waiting"><div class="t">${esc(w.title)}</div>
+        ${w.member?`<div class="meta">${esc(w.member)}</div>`:''}
+        <div class="waiting-actions">
+          <button type="button" onclick="completeWaiting(${w.id})">${t.complete}</button>
+          <button type="button" onclick="openNew(${w.id},this.dataset.title)" data-title="${esc(w.title)}">${t.makeTicket}</button>
+        </div></div>`).join('')+'</div>'
+      :`<p class="muted">${t.none}</p>`}
+  </section>`;
 }
 async function completeWaiting(id){
   if(!canEdit()){alert(T[LANG].loginToEdit);return;}
@@ -556,10 +562,15 @@ function openNewChild(parentId){
 const helpBtn=page=>`<button type="button" class="page-help" onclick="openHelp('${page}')" aria-label="${esc(T[LANG].help)}"><span class="help-q" aria-hidden="true">?</span>${T[LANG].help}</button>`;
 const PAGE_HELP={
  board:{
-  ja:{body:'遅れあり／TODO／今後のタスク／期限不明の列で、いまの立ち位置が見えます。担当依頼中はボードの下に縦一列で並びます。「自分の作業」では自分の担当だけが出ます。',
-      steps:['カードをクリックすると、ポップアップでチケットを見て編集できます。','タスクを別のタスクに重ねると子タスクになります（このアプリ上だけの設定です）。','担当依頼中は「完了」で消すか、「チケット作成」でチケットにできます。']},
-  en:{body:'Overdue / TODO / Upcoming Tasks / No Due Date columns show where things stand. Assignment Pending is listed in a single column below the board. My Work shows only your tickets.',
-      steps:['Click a card to view and edit the ticket in a popup.','Drop a task onto another task to make it a child (only in this app).','For Assignment Pending, use Done to clear an item, or Make ticket to turn it into a ticket.']}},
+  ja:{body:'遅れあり／TODO／今後のタスク／期限不明の列で、いまの立ち位置が見えます。「自分の作業」では自分の担当だけが出ます。',
+      steps:['カードをクリックすると、ポップアップでチケットを見て編集できます。','タスクを別のタスクに重ねると子タスクになります（このアプリ上だけの設定です）。']},
+  en:{body:'Overdue / TODO / Upcoming Tasks / No Due Date columns show where things stand. My Work shows only your tickets.',
+      steps:['Click a card to view and edit the ticket in a popup.','Drop a task onto another task to make it a child (only in this app).']}},
+ waiting:{
+  ja:{body:'誰かに担当をお願いしていて、返事を待っていることが並びます。ボードの状態ではなく、独立した項目です。合意が取れるまでは、その人の担当や遅れにはなりません。「自分の作業」では自分宛ての分だけが出ます。',
+      steps:['「完了」で消せます。チケットを作るまでもないものはこれで終わらせます。','「チケット作成」でチケットにできます。対応するチケットが作られると自動で完了になります。']},
+  en:{body:'Things someone has been asked to take on, still awaiting their answer. This is its own item, not a board status. Until they agree, it is not their assignment or their delay. My Work shows only items addressed to you.',
+      steps:['Done clears an item that does not need a ticket.','Make ticket turns it into a ticket; once a corresponding ticket exists, the item completes itself.']}},
  timeline:{
   ja:{body:'ガントチャートで各作業の期間が見えます。赤線＝今日、◆＝マイルストーン（日付と名前のラベル付き、破線がその日付。チームの状態のみ）。期限不明の作業は下に並びます。',
       steps:['バーをクリックすると、ポップアップでチケットを見て編集できます。','「前へ」「次へ」で表示する期間をずらせます。「今日へ」で戻ります。']},
@@ -583,7 +594,7 @@ const PAGE_HELP={
 };
 function openHelp(page){
   const h=PAGE_HELP[page]; if(!h) return;
-  const label={board:T[LANG].board,timeline:T[LANG].timeline,work:T[LANG].work,
+  const label={board:T[LANG].board,waiting:T[LANG].waiting,timeline:T[LANG].timeline,work:T[LANG].work,
     people:T[LANG].people,decisions:T[LANG].decisions}[page];
   let c=h[LANG];
   if(page==='board'&&NO_WAITING){
@@ -750,7 +761,7 @@ function pageBoard(list){
   return `${SCOPE==='team'?loginBanner():''}
   ${filterChips()}
   <section class="card" id="board"><h2>${t.board} ${helpBtn('board')}</h2>
-    ${board(list,SCOPE)}
+    ${board(list)}
   </section>`;
 }
 function pageTimeline(list){
@@ -830,10 +841,12 @@ function render(){
   $('#langLabel').textContent=LANG==='ja'?'English':'日本語';
   $('#circleName').textContent=LANG==='en'?(DATA.circle_name.name_en||DATA.circle_name.name):DATA.circle_name.name;
   renderAuth();
-  const pages=SCOPE==='team'
-    ? [['board',t.board],['timeline',t.timeline],['work',t.work],['people',t.people],['decisions',t.decisions]]
-    : [['board',t.board],['timeline',t.timeline],['work',t.work]];
-  const body={board:pageBoard,timeline:pageTimeline,work:pageWork,people:pagePeople,decisions:pageDecisions}[PAGE](list);
+  if(NO_WAITING&&PAGE==='waiting') PAGE='board';
+  const pages=(SCOPE==='team'
+    ? [['board',t.board],['waiting',t.waiting],['timeline',t.timeline],['work',t.work],['people',t.people],['decisions',t.decisions]]
+    : [['board',t.board],['waiting',t.waiting],['timeline',t.timeline],['work',t.work]])
+    .filter(([id])=>!(NO_WAITING&&id==='waiting'));
+  const body={board:pageBoard,waiting:pageWaiting,timeline:pageTimeline,work:pageWork,people:pagePeople,decisions:pageDecisions}[PAGE](list);
   $('#detail').setAttribute('aria-label',t.ticket);
   $('#app').innerHTML=`
   <nav class="scopenav" aria-label="${esc(t.teamScope)} / ${esc(t.mineScope)}">
