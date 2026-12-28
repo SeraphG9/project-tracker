@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>project-tracker</title>
 <style>
 /* Design direction (de-slopified, 2026-12-28):
@@ -439,7 +440,31 @@ body.org-dragging-section .org-insert-root{width:min(560px,92%)}
 <footer style="border-top:1px solid var(--rule);padding:16px 20px;color:var(--muted);font-size:13px;display:flex;gap:16px;flex-wrap:wrap">
 <a href="privacy.html" style="color:var(--indigo)">プライバシーポリシー / Privacy Policy</a>
 <a href="terms.html" style="color:var(--indigo)">利用規約 / Terms of Service</a>
+<span id="buildStamp"></span>
 </footer>
 <dialog id="detail" aria-label="チケット"></dialog>
-<script src="app.js"></script>
+<script>
+(function(){
+  // GitHub Pages sends Cache-Control: max-age=600 and a Discord
+  // Activity cannot be reloaded, so an unversioned app.js kept
+  // serving the previous build. Ask version.json without cache
+  // and load exactly that app.js; bump version.json on deploy.
+  var BUILD='202612281605';
+  window.PROJECT_TRACKER_BUILD=BUILD;
+  var done=false;
+  function load(v){
+    if(done)return; done=true;
+    var el=document.getElementById('buildStamp');
+    if(el)el.textContent='build '+v;
+    var s=document.createElement('script');
+    s.src='app.js?v='+encodeURIComponent(v);
+    document.body.appendChild(s);
+  }
+  setTimeout(function(){load(BUILD);},3000);
+  fetch('version.json',{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(d){load((d&&d.version)||BUILD);})
+    .catch(function(){load(BUILD);});
+})();
+</script>
 </body></html>

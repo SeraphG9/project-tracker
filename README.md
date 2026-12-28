@@ -44,6 +44,7 @@ git push
 ```
 
 push後、GitHub Pagesへ自動反映される（反映まで少し時間がかかる場合がある）。
+- 更新時は `version.json` の `version` を必ず上げる。`index.html` がキャッシュなしで `version.json` を読み、`app.js?v=<version>` を読み込む（GitHub Pagesの `max-age=600` とDiscord Activityでリロードできない問題への対策）。フッターの `build ...` 表示で読み込まれた版を確認できる。
 
 ## デザイン方針（Unslop、2026-12-28）
 
