@@ -180,6 +180,16 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
 .tform-actions button.danger{border-color:var(--accent);color:var(--accent)}
 .tform-actions button:hover{background:var(--ink);color:var(--paper)}
 
+.scopenav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  margin:16px 0 0;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.scopenav button{font-family:var(--serif);font-size:19px;font-weight:600;
+  background:transparent;border:1px solid var(--rule);border-radius:0;
+  padding:8px 22px;cursor:pointer;color:var(--muted)}
+.scopenav button:hover{color:var(--ink);border-color:var(--ink)}
+.scopenav button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.scopenav .newticket{font-family:var(--sans);font-size:13.5px;font-weight:600;
+  margin-left:auto;color:var(--ink);border-color:var(--ink)}
+.scopenav .newticket:hover{background:var(--ink);color:var(--paper)}
 .pagenav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 .pagenav button{font:inherit;font-size:14px;font-weight:600;background:transparent;
   border:1px solid var(--ink);border-radius:0;padding:7px 16px;cursor:pointer;color:var(--ink)}
@@ -215,7 +225,6 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
   border:1px solid var(--ink);border-radius:0;padding:6px 12px;cursor:pointer}
 .personal-add button:hover{background:var(--ink);color:var(--paper)}
 .priority li.done-task label{color:var(--muted);text-decoration:line-through}
-.pagenav button:last-child{margin-left:auto}
 @media(max-width:640px){
   .board,.board.with-waiting{grid-template-columns:1fr;gap:18px;overflow-x:visible}
   .g-row,.axis{grid-template-columns:104px minmax(120px,1fr) 76px;gap:8px}
@@ -230,6 +239,6 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
 <span id="authBox"></span>
 </header>
 <main id="app">読み込み中…</main>
-<div id="scrim" onclick="closeDetail()"></div><aside id="drawer" role="dialog" aria-modal="true" aria-label="ticket"></aside>
+<div id="scrim" onclick="closeDetail()"></div><aside id="drawer" role="dialog" aria-modal="true" aria-label="チケット"></aside>
 <script src="app.js"></script>
 </body></html>
