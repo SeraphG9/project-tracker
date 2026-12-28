@@ -130,12 +130,12 @@ const setHash=()=>{try{history.replaceState(null,'',hashFor());}catch(e){}};
 const T={
  ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',prev:'前へ',nextWin:'次へ',backToday:'今日へ',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン（プロジェクトごとに1列、破線がその日付）',legendMine:'赤線＝今日',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
      topics:'次の作業',board:'ボード',load:'タスクの割り当て状況',loadLegend:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明　書類＝担当依頼中',loadLegendNoWaiting:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明',filteredBy:'で絞り込み中',
-     colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',
+     colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',colDone:'完了',reopen:'戻す',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
      dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'編集や「自分の作業」は、DiscordのActivityから開くと自動で認証されて使えます。ブラウザでは閲覧のみです。',activityAuthing:'Discordで自動認証しています…',activityAuthFailed:'Discordでの自動認証に失敗しました。閲覧のみになっています。',activityRetry:'再試行',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集はDiscordのActivityから開いてください（このサーバーのメンバーとして自動で認証されます）',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discForum:'拾うフォーラム',discForumSet:'設定',adminOnly:'この設定は管理者ロールを持つ人だけが変更できます',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能はDiscordのActivityから開いたときに使えます（自動で認証されます）',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',sectionUnset:'（未設定）',sectionNote:'このチケットの作業のセクションです（このアプリ上だけの設定で、Bnderには送られません）。セクションで絞り込むと、そのセクションの作業だけが出ます。',inTaskFilter:'ボードの絞り込みに出す（作業のセクション）',adoptSections:'このセクションの下に移す（中間セクションにする）',moveLeft:'左へ並び替え',moveRight:'右へ並び替え',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）',dropBetween:'ここに入れる（%sの下）',dropTop:'ここに入れる（最上位）',currentHere:'現在ここ'},
  en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a Circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could Not Load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone (dashed line = its date)',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal Tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Task Assignments',loadLegend:'Ticket = assigned, circled ! = overdue, circled ? = no due date, document = assignment pending',loadLegendNoWaiting:'Ticket = assigned, circled ! = overdue, circled ? = no due date',filteredBy:'Showing only ',
-     colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',
+     colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',colDone:'Done',reopen:'Reopen',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
      dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Open this from the Discord Activity to be authenticated automatically for editing and My Work. In a browser this page is view-only.',activityAuthing:'Authenticating with Discord…',activityAuthFailed:'Discord authentication failed. This page is view-only.',activityRetry:'Retry',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New Ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Open this from the Discord Activity to edit (you are authenticated automatically as a member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees',addSubAssignee:'Add sub assignee',removeSubAssignee:'Remove this sub assignee',selectPerson:'(Select a person)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add Subtask',help:'Help',helpTitle:'What You Can Do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open Topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discForum:'Forum to Pull From',discForumSet:'Settings',adminOnly:'Only holders of the admin role can change this setting',createTopic:'Create Topic',topicTitle:'Thread title',topicImage:'Image (optional)',createTopicBtn:'Create thread',openInDiscord:'Open in Discord',loginRequired:'Open this from the Discord Activity to use this feature (you are authenticated automatically)',orgChart:'Organization Chart',role:'Role',roleUnset:'No role yet',editRole:'Set role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear role',section:'Section',leader:'Leader',leaderUnset:'No leader yet',addSection:'Add Section',editSection:'Edit Section',sectionName:'Section name',sectionPlaceholder:'e.g. Script section',noSection:'(No section)',unassignedSection:'No section',deleteSection:'Delete section',confirmDeleteSection:'Delete this section? Its members become unassigned.',editMemberOrg:'Set section & role',roleInSection:'Role in section',managerOnly:'Only people with the Manager role can create or edit sections',ownOnly:'You can only set your own assignments',mySection:'My section',allSections:'All sections',sectionUnset:'(Not set)',sectionNote:'The section this work belongs to (only in this app, not sent to Bnder). Filtering by a section shows only that section\'s work.',inTaskFilter:'Show in board filter (work section)',adoptSections:'Move under this section (make it an intermediate section)',moveLeft:'Move left',moveRight:'Move right',addMilestone:'Add Milestone',editMilestone:'Edit Milestone',milestoneName:'Name',date:'Date',askedOf:'Who',actions:'Actions',rolesOf:'Roles',seeBoard:'See on board',stepDown:'Step down as leader',representative:'Representative',representativeUnset:'No representative yet',subsection:'Subsection',addSubsection:'Add Subsection',parentSection:'Parent section',noParent:'(No parent = section)',dropBetween:'Drop here (under %s)',dropTop:'Drop here (top level)',currentHere:'already here'}};
 // Bnder task number in front of the title, Lychee Redmine style:
@@ -272,6 +272,27 @@ async function dropOn(ev,targetId){
   try{await apiPost('/api/tickets/'+id+'/update',{parent_id:targetId});
     await reloadData();}
   catch(e){alert(T[LANG].failed+': '+e.message);}
+}
+// Dropping a card on a board column moves it there: the Done
+// column completes it (status done, reflected to Bnder like a
+// popup save); dropping a done card on any other column brings
+// it back to todo, and its period column follows its dates.
+// Dropping on a card still makes it that card's child (dropOn
+// stops propagation, so the column never sees that drop).
+async function setTicketStatus(id,status){
+  if(!canEdit()){alert(T[LANG].loginToEdit);return;}
+  try{await apiPost('/api/tickets/'+id+'/update',{status});
+    await reloadData();}
+  catch(e){alert(T[LANG].failed+': '+e.message);}
+}
+async function dropOnColumn(ev,key){
+  ev.preventDefault();ev.currentTarget.classList.remove('drop-target');
+  const id=DRAG_ID||Number(ev.dataTransfer.getData('text/plain'));DRAG_ID=null;
+  if(!id) return;
+  const t=ticketById(id);
+  if(!t) return;
+  if(key==='done'&&t.status!=='done') await setTicketStatus(id,'done');
+  else if(key!=='done'&&t.status==='done') await setTicketStatus(id,'todo');
 }
 const dragAttrs=id=>canEdit()
   ? ` draggable="true" ondragstart="dragStart(event,${id})" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropOn(event,${id})"`
@@ -410,15 +431,16 @@ function ticketRow(t){
     <div class="right">${dateLabel(t)}<br><span class="muted">${esc(statusLabel(t.status))}</span></div></div>`;
 }
 function board(list){
-  const cols=[['overdue',T[LANG].colOverdue],['now',T[LANG].colNow],['later',T[LANG].colLater],['nodate',T[LANG].colNoDate]];
+  const cols=[['overdue',T[LANG].colOverdue],['now',T[LANG].colNow],['later',T[LANG].colLater],['nodate',T[LANG].colNoDate],['done',T[LANG].colDone]];
   return `<div class="board-scroll"><div class="board">`+cols.map(([key,label])=>{
     const cards=treeOrder(list.filter(t=>periodState(t)===key));
-    return `<div class="col"><h4>${label} <span class="n">${cards.length}</span></h4>`+
+    return `<div class="col"${canEdit()?` ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropOnColumn(event,'${key}')"` :''}><h4>${label} <span class="n">${cards.length}</span></h4>`+
       cards.map(t=>{const depth=depthOf(t);
         return `<div class="kcard" role="button" tabindex="0" onclick="openDetail(${t.id})" onkeydown="if(event.key==='Enter')openDetail(${t.id})" style="margin-left:${depth*14}px"${dragAttrs(t.id)}><span class="t">${depth?'↳ ':''}${esc(titleOf(t))}</span>
         <span class="meta">${people(t)}${childrenLabel(t)?' ・ '+childrenLabel(t):''}</span>
         ${parentLabel(t)?`<span class="meta">${parentLabel(t)}</span>`:''}
-        <span class="meta">${dateLabel(t)}</span></div>`;}).join('')+'</div>';
+        <span class="meta">${dateLabel(t)}</span>
+        ${editBtn(`<button type="button" class="btn-small" onclick="event.stopPropagation();setTicketStatus(${t.id},'${key==='done'?'todo':'done'}')">${key==='done'?T[LANG].reopen:T[LANG].complete}</button>`)}</div>`;}).join('')+'</div>';
   }).join('')+'</div></div>';
 }
 // Assignment Pending: its own page, same level as the board.
@@ -912,10 +934,10 @@ function openNewChild(parentId){
 const helpBtn=page=>`<button type="button" class="page-help" onclick="openHelp('${page}')" aria-label="${esc(T[LANG].help)}"><span class="help-q" aria-hidden="true">?</span>${T[LANG].help}</button>`;
 const PAGE_HELP={
  board:{
-  ja:{body:'遅れあり／TODO／今後のタスク／期限不明の列で、いまの立ち位置が見えます。「自分の作業」では自分の担当だけが出ます。',
-      steps:['カードをクリックすると、ポップアップでチケットを見て編集できます。','セクション名をクリックすると、そのセクションの作業だけが出ます。チケットのセクションはポップアップで設定します。','タスクを別のタスクに重ねると子タスクになります（このアプリ上だけの設定です）。']},
-  en:{body:'Overdue / TODO / Upcoming Tasks / No Due Date columns show where things stand. My Work shows only your tickets.',
-      steps:['Click a card to view and edit the ticket in a popup.','Click a section name to see only that section\'s work. A ticket\'s section is set in its popup.','Drop a task onto another task to make it a child (only in this app).']}},
+  ja:{body:'遅れあり／TODO／今後のタスク／期限不明／完了の列で、いまの立ち位置が見えます。「自分の作業」では自分の担当だけが出ます。',
+      steps:['カードをクリックすると、ポップアップでチケットを見て編集できます。','セクション名をクリックすると、そのセクションの作業だけが出ます。チケットのセクションはポップアップで設定します。','カードを完了の列へドラッグするか「完了」を押すと完了になります。完了のカードを他の列へドラッグするか「戻す」を押すと未着手に戻ります。','タスクを別のタスクに重ねると子タスクになります（このアプリ上だけの設定です）。']},
+  en:{body:'Overdue / TODO / Upcoming Tasks / No Due Date / Done columns show where things stand. My Work shows only your tickets.',
+      steps:['Click a card to view and edit the ticket in a popup.','Click a section name to see only that section\'s work. A ticket\'s section is set in its popup.','Drag a card to the Done column (or press Done) to complete it. Drag a done card to another column (or press Reopen) to bring it back.','Drop a task onto another task to make it a child (only in this app).']}},
  waiting:{
   ja:{body:'誰かに担当をお願いしていて、返事を待っていることが並びます。ボードの状態ではなく、独立した項目です。合意が取れるまでは、その人の担当や遅れにはなりません。「自分の作業」では自分宛ての分だけが出ます。',
       steps:['「完了」で消せます。チケットを作るまでもないものはこれで終わらせます。','「チケット作成」でチケットにできます。対応するチケットが作られると自動で完了になります。']},
@@ -949,9 +971,9 @@ function openHelp(page){
   let c=h[LANG];
   if(page==='board'&&NO_WAITING){
     c=LANG==='ja'
-      ? {body:'遅れあり／TODO／今後のタスク／期限不明の列で、いまの立ち位置が見えます。「自分の作業」では自分の担当だけが出ます。',
+      ? {body:'遅れあり／TODO／今後のタスク／期限不明／完了の列で、いまの立ち位置が見えます。「自分の作業」では自分の担当だけが出ます。',
          steps:c.steps.slice(0,2)}
-      : {body:'Overdue / TODO / Upcoming Tasks / No Due Date columns show where things stand. My Work shows only your tickets.',
+      : {body:'Overdue / TODO / Upcoming Tasks / No Due Date / Done columns show where things stand. My Work shows only your tickets.',
          steps:c.steps.slice(0,2)};
   }
   openModal(`<div class="detail-head"><h2>${esc(label)} — ${T[LANG].help}</h2></div>
