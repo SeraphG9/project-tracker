@@ -365,16 +365,18 @@ function workload(){
     const nameHtml=e.name===t.unassigned
       ? `<button class="linklike muted" onclick="clearMember();setFilter('unassigned');goPage('board')">${esc(e.name)}</button>`
       : personLink(e.name||e.id,e.id);
-    const notes=[e.late?`<span class="overdue">${t.overdue} ${e.late}${t.items}</span>`:'',
-      e.nodate?`${t.colNoDate} ${e.nodate}${t.items}`:''].filter(Boolean).join('・');
-    const label=`${t.assigned} ${e.assigned}${t.items}`
-      +(notes?` (${notes})`:'')
-      +(e.pending?` +${t.pendingPlus} ${e.pending}${t.items}`
-        +(e.nodatePending?` (${t.colNoDate} ${e.nodatePending}${t.items})`:''):'');
+    // Counts are not printed beside the bar: their text length
+    // varied per person and broke the row layout. They show in a
+    // tooltip on hover / tap / focus instead (担当：2件 ...).
+    const notes=[e.late?`${t.overdue}：${e.late}${t.items}`:'',
+      e.nodate?`${t.colNoDate}：${e.nodate}${t.items}`:''].filter(Boolean).join('・');
+    const label=`${t.assigned}：${e.assigned}${t.items}`
+      +(notes?`（${notes}）`:'')
+      +(e.pending?`　${t.pendingPlus}：${e.pending}${t.items}`
+        +(e.nodatePending?`（${t.colNoDate}：${e.nodatePending}${t.items}）`:''):'');
     const dated=Math.max(e.assigned-e.late-e.nodate,0);
     return `<div class="load-row"><div>${nameHtml}</div>
-    <div class="load-track"><div class="load-bar" style="width:${dated/max*100}%"></div>${e.late?`<div class="load-late" style="left:${dated/max*100}%;width:${e.late/max*100}%"></div>`:''}${e.nodate?`<div class="load-nodate" style="left:${(dated+e.late)/max*100}%;width:${e.nodate/max*100}%"></div>`:''}${e.pending?`<div class="load-pending" style="left:${e.assigned/max*100}%;width:${e.pending/max*100}%"></div>`:''}</div>
-    <div>${label}</div></div>`;
+    <div class="load-track" tabindex="0" role="button" aria-label="${esc(label)}" data-tip="${esc(label)}" onclick="toggleTip(event,this)"><div class="load-bar" style="width:${dated/max*100}%"></div>${e.late?`<div class="load-late" style="left:${dated/max*100}%;width:${e.late/max*100}%"></div>`:''}${e.nodate?`<div class="load-nodate" style="left:${(dated+e.late)/max*100}%;width:${e.nodate/max*100}%"></div>`:''}${e.pending?`<div class="load-pending" style="left:${e.assigned/max*100}%;width:${e.pending/max*100}%"></div>`:''}</div></div>`;
   }).join('');
 }
 function timeline(list,showMilestones){
