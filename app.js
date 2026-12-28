@@ -1378,18 +1378,41 @@ async function apiPost(path,payload){
   }
   return data;
 }
-async function reloadData(){
+// Dashboard fetches can finish out of order (a background
+// refresh started before a save may return after it): only the
+// newest fetch may replace DATA, so a stale copy never makes a
+// just-saved edit look reverted.
+let _dataSeq=0,_dataApplied=0;
+function applyDashboard(data,seq){
+  if(seq<_dataApplied) return false;
+  _dataApplied=seq; DATA=data;
+  // A dashboard fetched just before Activity auth landed must
+  // not flip the page back to unauthenticated.
+  if(DATA.auth&&(DATA.auth.authenticated||!(AUTH&&AUTH.authenticated)))
+    AUTH=DATA.auth;
+  return true;
+}
+// True while a re-render would destroy something in progress:
+// typing in the page, an unsubmitted personal task, or a drag.
+// (The ticket popup is a <dialog> outside #app, so rendering
+// behind it never touches its inputs.)
+function pageBusy(){
+  const ae=document.activeElement;
+  if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)
+     &&ae.closest&&ae.closest('#app')) return true;
+  const personal=document.querySelector('#personal input[name="task"]');
+  if(personal&&personal.value) return true;
+  return !!(typeof DRAG_ID!=='undefined'&&DRAG_ID)
+    ||!!(typeof ORG_DRAG!=='undefined'&&ORG_DRAG);
+}
+async function reloadData(keepBusy){
   // Fast dashboard: DB + caches only, no Bnder/Discord fetches
   // on the server, so edits and first paint never wait on them.
-  const circle=CIRCLE;
+  const circle=CIRCLE, seq=++_dataSeq;
   const res=await fetch(API_BASE+'/api/dashboard?fast=1&circle='+encodeURIComponent(circle),
     {credentials:'include'});
-  if(res.ok){DATA=await res.json();
-    // A dashboard fetched just before Activity auth landed must
-    // not flip the page back to unauthenticated.
-    if(DATA.auth&&(DATA.auth.authenticated||!(AUTH&&AUTH.authenticated)))
-      AUTH=DATA.auth;}
-  render();
+  if(res.ok) applyDashboard(await res.json(),seq);
+  if(!(keepBusy&&pageBusy())) render();
 }
 // Behind the first paint: Bnder pull + Discord roster/threads/
 // roles refresh on the server, then swap in the fresh dashboard.
@@ -1403,16 +1426,11 @@ function backgroundRefresh(force){
     try{
       await fetch(API_BASE+'/api/refresh?circle='+encodeURIComponent(CIRCLE)
         +(force?'&force=1':''),{method:'POST',credentials:'include'});
-      const y=window.scrollY;
-      const ae=document.activeElement;
-      const typing=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)
-        &&ae.closest&&ae.closest('#app');
+      const y=window.scrollY, seq=++_dataSeq;
       const res=await fetch(API_BASE+'/api/dashboard?fast=1&circle='
         +encodeURIComponent(CIRCLE),{credentials:'include'});
-      if(res.ok){DATA=await res.json();
-        if(DATA.auth&&(DATA.auth.authenticated||!(AUTH&&AUTH.authenticated)))
-          AUTH=DATA.auth;}
-      if(!typing){render();window.scrollTo(0,y);}
+      if(res.ok) applyDashboard(await res.json(),seq);
+      if(!pageBusy()){render();window.scrollTo(0,y);}
     }catch(e){/* first paint already usable; next reload retries */}
     finally{_bgRefresh=null;}
   })();
@@ -1987,7 +2005,9 @@ async function deleteComment(n){
     renderComments(data);
   }catch(e){alert(T[LANG].failed+': '+e.message);}
 }
+let _savingTicket=false;
 async function saveTicket(id,f){
+  if(_savingTicket) return; // double submit would create twice
   const out0=$('#formResult');
   if(!validateRequired(f)){
     if(out0)out0.textContent=T[LANG].requiredMissing;return;
@@ -2010,11 +2030,13 @@ async function saveTicket(id,f){
     sub_assignee_ids:[...new Set(fd.getAll('sub_assignees').filter(Boolean))].filter(id=>id!==fd.get('main_assignee'))};
   if(f.dataset.waiting) payload.waiting_id=Number(f.dataset.waiting);
   const out=$('#formResult');
+  _savingTicket=true;
   try{
     if(id==null) await apiPost('/api/tickets',payload);
     else await apiPost('/api/tickets/'+id+'/update',payload);
     closeDetail(true);await reloadData();
   }catch(e){if(out)out.textContent=T[LANG].failed+': '+e.message;}
+  finally{_savingTicket=false;}
 }
 async function deleteTicket(id){
   if(!await showConfirm(bnderOn()?T[LANG].confirmDelete:T[LANG].confirmDeletePlain,T[LANG].del,true)) return;
@@ -2094,7 +2116,7 @@ async function activityAuth(){
 }
 async function retryActivityAuth(){
   if(await activityAuth()){
-    await reloadData();
+    await reloadData(true);
     if(IN_DISCORD&&!(AUTH&&AUTH.authenticated)){
       ACTIVITY_AUTH_STATE='failed';
       ACTIVITY_AUTH_DETAIL='session-cookie: not retained';
@@ -4232,7 +4254,7 @@ async function consumeLaunchDestination(apply){
     const jobs=[backgroundRefresh(false)];
     if(needsAuth) jobs.push((async()=>{
       if(await activityAuth()){
-        await reloadData();
+        await reloadData(true);
         if(!(AUTH&&AUTH.authenticated)){
           ACTIVITY_AUTH_STATE='failed';
           ACTIVITY_AUTH_DETAIL='session-cookie: not retained';
