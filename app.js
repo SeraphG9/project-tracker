@@ -61,12 +61,12 @@ const T={
      topics:'次の作業',board:'ボード',load:'タスクの割り当て状況',loadLegend:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明　書類＝担当依頼中',loadLegendNoWaiting:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明',filteredBy:'で絞り込み中',
      colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
-     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discForum:'拾うフォーラム',discForumSet:'設定',adminOnly:'この設定は管理者ロールを持つ人だけが変更できます',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能を利用するにはDiscordでログインする必要があります',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',dragOrgHint:'メンバーをセクションへドラッグで移動、リーダー枠へドラッグでリーダー交代、代表者枠へドラッグで代表者交代。セクション名の⠿をドラッグすると、別のセクションの枝のどこへ落としてもその下へ入り、上下のセクションの間に出る帯へ落とすとその階層へ入ります。最上位へ戻すときは一番上の帯へ落としてください。新しいセクションは「セクションを追加」ボタンで作ります。リーダーがいないセクションは、セクション編集でリーダーをつけるまでリーダーを表示しません。',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）',dropBetween:'ここに入れる（%sの下）',dropTop:'ここに入れる（最上位）'},
+     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discForum:'拾うフォーラム',discForumSet:'設定',adminOnly:'この設定は管理者ロールを持つ人だけが変更できます',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能を利用するにはDiscordでログインする必要があります',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）',dropBetween:'ここに入れる（%sの下）',dropTop:'ここに入れる（最上位）',currentHere:'現在ここ'},
  en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a Circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could Not Load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone (dashed line = its date)',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal Tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Task Assignments',loadLegend:'Ticket = assigned, circled ! = overdue, circled ? = no due date, document = assignment pending',loadLegendNoWaiting:'Ticket = assigned, circled ! = overdue, circled ? = no due date',filteredBy:'Showing only ',
      colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
-     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New Ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees',addSubAssignee:'Add sub assignee',removeSubAssignee:'Remove this sub assignee',selectPerson:'(Select a person)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add Subtask',help:'Help',helpTitle:'What You Can Do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open Topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discForum:'Forum to Pull From',discForumSet:'Settings',adminOnly:'Only holders of the admin role can change this setting',createTopic:'Create Topic',topicTitle:'Thread title',topicImage:'Image (optional)',createTopicBtn:'Create thread',openInDiscord:'Open in Discord',loginRequired:'You need to log in with Discord to use this feature',orgChart:'Organization Chart',role:'Role',roleUnset:'No role yet',editRole:'Set role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear role',section:'Section',leader:'Leader',leaderUnset:'No leader yet',addSection:'Add Section',editSection:'Edit Section',sectionName:'Section name',sectionPlaceholder:'e.g. Script section',noSection:'(No section)',unassignedSection:'No section',deleteSection:'Delete section',confirmDeleteSection:'Delete this section? Its members become unassigned.',editMemberOrg:'Set section & role',roleInSection:'Role in section',managerOnly:'Only people with the Manager role can create or edit sections',ownOnly:'You can only set your own assignments',mySection:'My section',allSections:'All sections',addMilestone:'Add Milestone',editMilestone:'Edit Milestone',milestoneName:'Name',date:'Date',askedOf:'Who',actions:'Actions',rolesOf:'Roles',seeBoard:'See on board',dragOrgHint:'Drag a member onto a section to move them, onto the leader slot to change the leader, onto the representative slot to change representative. Drag the ⠿ by a section name: dropping anywhere on the branch of another section nests it under that section, and the band that appears between an upper and a lower section takes it into that level. Use the top band to bring it back to the top level. Create a new section with the Add Section button. A section with no leader shows no leader row until one is set in the section editor.',stepDown:'Step down as leader',representative:'Representative',representativeUnset:'No representative yet',subsection:'Subsection',addSubsection:'Add Subsection',parentSection:'Parent section',noParent:'(No parent = section)',dropBetween:'Drop here (under %s)',dropTop:'Drop here (top level)'}};
+     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New Ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees',addSubAssignee:'Add sub assignee',removeSubAssignee:'Remove this sub assignee',selectPerson:'(Select a person)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add Subtask',help:'Help',helpTitle:'What You Can Do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open Topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discForum:'Forum to Pull From',discForumSet:'Settings',adminOnly:'Only holders of the admin role can change this setting',createTopic:'Create Topic',topicTitle:'Thread title',topicImage:'Image (optional)',createTopicBtn:'Create thread',openInDiscord:'Open in Discord',loginRequired:'You need to log in with Discord to use this feature',orgChart:'Organization Chart',role:'Role',roleUnset:'No role yet',editRole:'Set role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear role',section:'Section',leader:'Leader',leaderUnset:'No leader yet',addSection:'Add Section',editSection:'Edit Section',sectionName:'Section name',sectionPlaceholder:'e.g. Script section',noSection:'(No section)',unassignedSection:'No section',deleteSection:'Delete section',confirmDeleteSection:'Delete this section? Its members become unassigned.',editMemberOrg:'Set section & role',roleInSection:'Role in section',managerOnly:'Only people with the Manager role can create or edit sections',ownOnly:'You can only set your own assignments',mySection:'My section',allSections:'All sections',addMilestone:'Add Milestone',editMilestone:'Edit Milestone',milestoneName:'Name',date:'Date',askedOf:'Who',actions:'Actions',rolesOf:'Roles',seeBoard:'See on board',stepDown:'Step down as leader',representative:'Representative',representativeUnset:'No representative yet',subsection:'Subsection',addSubsection:'Add Subsection',parentSection:'Parent section',noParent:'(No parent = section)',dropBetween:'Drop here (under %s)',dropTop:'Drop here (top level)',currentHere:'already here'}};
 // Bnder task number in front of the title, Lychee Redmine style:
 // "#29 第1話の脚本製作". Unlinked tickets have no number yet.
 const num=t=>t&&t.bnder_task_id?'#'+t.bnder_task_id+' ':'';
@@ -442,8 +442,8 @@ function timeline(list,showMilestones){
   const msMark=(m,i)=>{
     const p=pos(m.date), flip=p>68;
     const md=m.date.slice(5).replace('-','/');
-    return `<button type="button" class="g-ms clickable" aria-label="${esc(m.name)} ${esc(m.date)}" data-tip="${esc(m.name)} ${esc(m.date)}" onclick="event.stopPropagation();openMilestoneEditor(${m.id})" style="left:${p}%"></button>`
-      +`<button type="button" class="g-ms-chip${flip?' flip':''}${i%2?' low':''}" onclick="event.stopPropagation();openMilestoneEditor(${m.id})" style="left:${p}%">${esc(md)} ${esc(m.name)}</button>`;
+    return `<button type="button" class="g-ms clickable" aria-label="${esc(m.name)} ${esc(m.date)}" data-tip="${esc(m.name)} ${esc(m.date)}" onclick="event.stopPropagation();openMilestoneEditor(${m.id},null,null,event)" style="left:${p}%"></button>`
+      +`<button type="button" class="g-ms-chip${flip?' flip':''}${i%2?' low':''}" onclick="event.stopPropagation();openMilestoneEditor(${m.id},null,null,event)" style="left:${p}%">${esc(md)} ${esc(m.name)}</button>`;
   };
   const msRow=proj=>{
     const own=milestones.filter(m=>m.project_id===proj.id);
@@ -474,32 +474,64 @@ function milestoneLineClick(ev,projectId,min,max){
   const rect=ev.currentTarget.getBoundingClientRect();
   const f=Math.min(1,Math.max(0,(ev.clientX-rect.left)/rect.width));
   const d=new Date(new Date(min).getTime()+f*(new Date(max)-new Date(min)));
-  openMilestoneEditor(null,projectId,d.toLocaleDateString('sv-SE'));
+  openMilestoneEditor(null,projectId,d.toLocaleDateString('sv-SE'),ev);
 }
-function openMilestoneEditor(id,projectId,date){
+// Milestone add/edit is a small chip that pops up above the
+// clicked line / diamond, not a modal popup (2026-12-28 user
+// instruction). Name and date are edited and saved in the chip;
+// saving writes through to Bnder as before.
+let MS_CHIP=null;
+function closeMilestoneChip(){
+  if(MS_CHIP){MS_CHIP.remove();MS_CHIP=null;}
+  document.removeEventListener('mousedown',msChipOutside,true);
+  document.removeEventListener('keydown',msChipKey,true);
+}
+function msChipOutside(ev){
+  if(MS_CHIP&&!MS_CHIP.contains(ev.target)) closeMilestoneChip();
+}
+function msChipKey(ev){ if(ev.key==='Escape') closeMilestoneChip(); }
+function openMilestoneEditor(id,projectId,date,ev){
   const t=T[LANG];
   const m=id?(DATA.milestones||[]).find(x=>x.id===id):null;
   if(id&&!m) return;
   if(!canEdit()){alert(t.loginToEdit);return;}
-  openModal(`<div class="detail-head"><h2>◆ ${m?t.editMilestone:t.addMilestone}</h2></div>
-  <form id="milestoneForm" class="tform">
+  closeMilestoneChip(); hideTip();
+  const chip=document.createElement('div');
+  chip.className='ms-edit-chip';
+  chip.innerHTML=`<form id="milestoneForm">
+    <div class="ms-edit-head"><span>◆ ${m?t.editMilestone:t.addMilestone}</span>
+      <button type="button" class="ms-edit-close" aria-label="${esc(t.close)}">×</button></div>
     <label>${t.milestoneName}<input name="name" maxlength="32" required
       value="${esc(m?m.name:'')}"></label>
     <label>${t.date}<input name="date" type="date" required
       value="${esc(m?m.date:(date||today()))}"></label>
     <div class="tform-actions">
       <button type="submit" class="primary">${t.savePlain}</button>
-      <button type="button" onclick="closeDetail()">${t.close}</button></div>
+      <button type="button" class="ms-edit-cancel">${t.close}</button></div>
     <p id="milestoneResult" class="muted"></p>
-  </form>`);
-  $('#milestoneForm').onsubmit=async ev=>{
-    ev.preventDefault();
-    const out=$('#milestoneResult'), f=ev.target;
+  </form>`;
+  document.body.appendChild(chip);
+  MS_CHIP=chip;
+  // Above the clicked point, clamped into the viewport; below it
+  // only when there is no room above.
+  const cx=ev?ev.clientX:innerWidth/2, cy=ev?ev.clientY:innerHeight/2;
+  const w=chip.offsetWidth, h=chip.offsetHeight;
+  chip.style.left=Math.max(8,Math.min(cx-w/2,innerWidth-w-8))+'px';
+  chip.style.top=(cy-h-12>=8?cy-h-12:Math.min(cy+14,innerHeight-h-8))+'px';
+  chip.querySelector('.ms-edit-close').onclick=closeMilestoneChip;
+  chip.querySelector('.ms-edit-cancel').onclick=closeMilestoneChip;
+  document.addEventListener('mousedown',msChipOutside,true);
+  document.addEventListener('keydown',msChipKey,true);
+  const nameInput=chip.querySelector('input[name="name"]');
+  if(nameInput) nameInput.focus({preventScroll:true});
+  chip.querySelector('#milestoneForm').onsubmit=async e2=>{
+    e2.preventDefault();
+    const out=chip.querySelector('#milestoneResult'), f=e2.target;
     try{
       await apiPost(m?'/api/milestones/'+m.id:'/api/milestones',
         {name:f.name.value.trim(),date:f.date.value,
          project_id:m?m.project_id:projectId});
-      closeDetail(); await reloadData();
+      closeMilestoneChip(); await reloadData();
     }catch(e){ if(out) out.textContent=t.failed+': '+e.message; }
   };
 }
@@ -663,9 +695,15 @@ function subtasksHtml(t){
 }
 function openModal(html){
   const d=$('#detail');
+  // Opening a popup must not move the page: remember the scroll
+  // position and put it back if showing the dialog shifts it
+  // (2026-12-28 user report: member/section editors jumped to
+  // the page top).
+  const sx=scrollX, sy=scrollY;
   if(!d.open) LAST_FOCUS=document.activeElement;
   d.innerHTML=`<button class="drawer-close" onclick="closeDetail()" aria-label="${T[LANG].close}">×</button>`+html;
   if(!d.open) d.showModal();
+  if(scrollX!==sx||scrollY!==sy) scrollTo(sx,sy);
   bindAssigneePickers(d.querySelector('#ticketForm'));
   d.scrollTop=0;
   d.onclick=ev=>{ // click on the backdrop closes the popup
@@ -720,7 +758,7 @@ function openNewChild(parentId){
   const f=$('#ticketForm');
   f.onsubmit=async ev=>{ev.preventDefault();await saveTicket(null,f);};
   const titleInput=f.querySelector('input[name="title"]');
-  if(titleInput) titleInput.focus();
+  if(titleInput) titleInput.focus({preventScroll:true});
 }
 // Help is per page, not one big list (2026-12-28 user
 // instruction): each page heading carries its own ? ヘルプ button,
@@ -741,9 +779,9 @@ const PAGE_HELP={
       steps:['Done clears an item that does not need a ticket.','Make ticket turns it into a ticket; once a corresponding ticket exists, the item completes itself.']}},
  timeline:{
   ja:{body:'ガントチャートで各作業の期間が見えます。マイルストーンはプロジェクトごとに1列で横並びです（◆、日付と名前のラベル付き、破線がその日付。チームの状態のみ）。期限不明の作業は下に並びます。',
-      steps:['バーをクリックすると、ポップアップでチケットを見て編集できます。','マイルストーンの線をクリックすると、その日付でマイルストーンを追加できます。◆をクリックすると名前と日付を編集できます。どちらもBnderへ反映されます。','「前へ」「次へ」で表示する期間をずらせます。「今日へ」で戻ります。']},
+      steps:['バーをクリックすると、ポップアップでチケットを見て編集できます。','マイルストーンの線をクリックすると、その上に出る小さなチップでその日付のマイルストーンを追加できます。◆をクリックすると、チップで名前と日付を編集できます。どちらもBnderへ反映されます。','「前へ」「次へ」で表示する期間をずらせます。「今日へ」で戻ります。']},
   en:{body:'A Gantt chart of each period. Milestones sit one row per project, side by side (◆ with a date-and-name label, dashed line at its date; Team Status only). Tasks with no due date are listed below.',
-      steps:['Click a bar to view and edit the ticket in a popup.','Click a milestone line to add a milestone at that date; click a ◆ to edit its name and date. Both write through to Bnder.','Earlier / Later shift the visible window; Today brings it back.']}},
+      steps:['Click a bar to view and edit the ticket in a popup.','Click a milestone line to add a milestone at that date in the small chip that pops up above it; click a ◆ to edit its name and date in the chip. Both write through to Bnder.','Earlier / Later shift the visible window; Today brings it back.']}},
  work:{
   ja:{body:'プロジェクトごとに作業が並び、親チケットの下に子チケットが字下げして続きます。完了済みは畳んであります。',
       steps:['タイトルをクリックすると、ポップアップでチケットを見て編集できます。','子チケットの追加は、親チケットのポップアップからできます。']},
@@ -781,7 +819,7 @@ function openHelp(page){
 function closeDetail(){
   closeModal();
   if(OPEN_TICKET){OPEN_TICKET=null;OPEN_COMMENT=null;setHash();}
-  if(LAST_FOCUS&&LAST_FOCUS.focus)LAST_FOCUS.focus();
+  if(LAST_FOCUS&&LAST_FOCUS.focus)LAST_FOCUS.focus({preventScroll:true});
 }
 async function copyText(text,btn){
   try{await navigator.clipboard.writeText(text);}
@@ -951,7 +989,7 @@ function orgChartCard(){
     const subs=sections.filter(x=>x.parent_id===sec.id);
     return `<div class="org-branch${sec.parent_id?' org-subbranch':''}"${orgDropAttrs(sec.id,'branch')}>
       <div class="org-section${sec.parent_id?' org-subsection':''}"${orgDropAttrs(sec.id,'member')}>`
-      +(isManager()?`<span class="org-drag" title="${esc(t.dragOrgHint)}" draggable="true" data-drag-section="${esc(sec.id)}" ondragstart="orgSectionDragStart(event,this)" ondragend="orgSectionDragEnd(event)">⠿</span>`:'')
+      +(isManager()?`<span class="org-drag" draggable="true" data-drag-section="${esc(sec.id)}" ondragstart="orgSectionDragStart(event,this)" ondragend="orgSectionDragEnd(event)">⠿</span>`:'')
       +`<span>${esc(sec.name)}</span>`
       +managerBtn(`<button type="button" class="org-edit" data-id="${esc(sec.id)}" onclick="openSectionEditor(this)">${t.editSection}</button>`)
       +managerBtn(`<button type="button" class="org-edit" data-parent="${esc(sec.id)}" onclick="openSectionEditor(null,null,{parentId:Number(this.dataset.parent)})">+ ${t.subsection}</button>`)
@@ -962,9 +1000,9 @@ function orgChartCard(){
                // without it, someone whose only section is the one
                // they lead had nowhere to set their role.
                +orgEditBtn(leader,`<button type="button" class="org-edit" data-name="${esc(leader.name)}" data-id="${esc(leader.discord_id||'')}" onclick="openMemberOrgEditor(this)">${t.editMemberOrg}</button>`)
-               +`<span class="org-drag" title="${esc(t.dragOrgHint)}"${orgDragAttrs(leader,sec.id,true)}>⠿</span></div></div>`:'')
+               +`<span class="org-drag"${orgDragAttrs(leader,sec.id,true)}>⠿</span></div></div>`:'')
       +`<div class="org-members"${orgDropAttrs(sec.id,'member')}>${rest.map(e=>memberBox(e,sec.id)).join('')}</div>`
-      +`<div class="org-insert-zone"${orgDropAttrs(sec.id,'member')}>${esc(t.dropBetween.replace('%s',sec.name))}</div>`
+      +`<div class="org-insert-zone" data-band-parent="${esc(sec.id)}" data-current-label="${esc(t.currentHere)}"${orgDropAttrs(sec.id,'member')}>${esc(t.dropBetween.replace('%s',sec.name))}</div>`
       +(subs.length?`<div class="org-subbranches">${subs.map(branch).join('')}</div>`:'')
       +`</div>`;
   };
@@ -987,14 +1025,13 @@ function orgChartCard(){
     +`<span class="org-leader-label">${t.representative}</span>`
     +(rep0?memberHead(rep0,null)
            +orgEditBtn(rep0,`<button type="button" class="org-edit" data-name="${esc(rep0.name)}" data-id="${esc(rep0.discord_id||'')}" onclick="openMemberOrgEditor(this)">${t.editMemberOrg}</button>`)
-           +(isManager()?`<span class="org-drag" title="${esc(t.dragOrgHint)}"${orgDragAttrs(rep0,null,false,true)}>⠿</span>`:'')
+           +(isManager()?`<span class="org-drag"${orgDragAttrs(rep0,null,false,true)}>⠿</span>`:'')
          :`<span class="muted">${t.representativeUnset}</span>`)
     +'</div>';
   return `<section class="card" id="members"><h2>${t.orgChart} ${helpBtn('people')}</h2>
-    <p class="sub">${t.dragOrgHint}</p>
     <div class="org"><div class="org-tree"><div class="org-root"${orgDropAttrs(-1,'section-root')}>${esc((DATA.circle_name&&(LANG==='en'?(DATA.circle_name.name_en||DATA.circle_name.name):DATA.circle_name.name))||t.members)}</div>
     ${repBox}
-    <div class="org-insert-zone org-insert-root"${orgDropAttrs(-1,'section-root')}>${t.dropTop}</div>
+    <div class="org-insert-zone org-insert-root" data-band-parent="" data-current-label="${esc(t.currentHere)}"${orgDropAttrs(-1,'section-root')}>${t.dropTop}</div>
     <div class="org-branches"${orgDropAttrs(-1,'section-root')}>${sections.filter(x=>!x.parent_id).map(branch).join('')}${unassignedBranch}</div></div></div></section>`;
 }
 
@@ -1019,7 +1056,7 @@ function orgDragAttrs(e,secId,leader,representative){
     +` data-drag-representative="${representative?'1':''}"`;
 }
 function orgDropAttrs(secId,kind){
-  return ` ondragover="orgDragOver(event,${secId},'${kind}')" ondragleave="dragLeave(event)"`
+  return ` ondragenter="orgDragOver(event,${secId},'${kind}')" ondragover="orgDragOver(event,${secId},'${kind}')" ondragleave="dragLeave(event)"`
     +` ondrop="orgDrop(event,${secId},'${kind}')"`;
 }
 // Sections themselves drag too (manager-only handle in the
@@ -1028,9 +1065,22 @@ function orgDropAttrs(secId,kind){
 // back to the top level. A section cannot go under itself or
 // under one of its own subsections (no cycles; the backend
 // rejects those too).
+let ORG_LAST_DROP=null;
 function orgSectionDragStart(ev,el){
   ORG_DRAG={section:Number(el.dataset.dragSection)};
+  ORG_LAST_DROP=null;
   document.body.classList.add('org-dragging-section');
+  // The band of the section's current parent is where it already
+  // sits: dropping there changes nothing, so say so on the band
+  // instead of silently doing nothing (2026-12-28 user report).
+  const sec=(DATA.sections||[]).find(x=>x.id===ORG_DRAG.section);
+  const cur=sec?(sec.parent_id||null):null;
+  document.querySelectorAll('.org-insert-zone').forEach(z=>{
+    const bp=z.dataset.bandParent?Number(z.dataset.bandParent):null;
+    if(bp===cur){z.classList.add('org-insert-current');
+      z.dataset.origText=z.textContent;
+      z.textContent=z.textContent+'（'+z.dataset.currentLabel+'）';}
+  });
   ev.dataTransfer.effectAllowed='move';
   try{ev.dataTransfer.setData('text/plain','section:'+ORG_DRAG.section);}catch(e){}
 }
@@ -1038,7 +1088,34 @@ function orgSectionDragEnd(ev){
   document.body.classList.remove('org-dragging-section');
   document.querySelectorAll('.drop-target,.drop-target-branch')
     .forEach(el=>el.classList.remove('drop-target','drop-target-branch'));
-  ORG_DRAG=null;
+  document.querySelectorAll('.org-insert-current').forEach(z=>{
+    z.classList.remove('org-insert-current');
+    if(z.dataset.origText)z.textContent=z.dataset.origText;});
+  // If the browser accepted the drop (dropEffect 'move') but the
+  // drop handler never ran, finish the move from the last valid
+  // dragover target instead of silently doing nothing.
+  const d=ORG_DRAG, last=ORG_LAST_DROP;
+  ORG_DRAG=null; ORG_LAST_DROP=null;
+  if(d&&d.section&&last&&Date.now()-last.at<1000
+     &&ev.dataTransfer&&ev.dataTransfer.dropEffect==='move')
+    moveSectionTo(d.section,last.secId,last.kind);
+}
+async function moveSectionTo(sectionId,secId,kind){
+  const t=T[LANG];
+  if(!isManager()){alert(t.managerOnly);return;}
+  if(!orgSectionDropValid(secId,kind,sectionId)) return;
+  const sec=(DATA.sections||[]).find(x=>x.id===sectionId);
+  if(!sec) return;
+  const parent=orgSectionDropParent(secId,kind);
+  if((sec.parent_id||null)===parent) return;
+  const leader=sec.leader||(sec.leaders&&sec.leaders[0])||null;
+  try{
+    await apiPost('/api/sections/'+sec.id,
+      {name:sec.name,parent_id:parent,
+       leader_discord_id:leader?(leader.discord_id||''):'',
+       leader_name:leader?(leader.name||''):''});
+    await reloadData();
+  }catch(e){alert(t.failed+': '+e.message);}
 }
 const orgSectionDropParent=(secId,kind)=>
   (kind==='section-root'||kind==='representative'||secId===0)?null:secId;
@@ -1062,7 +1139,14 @@ function orgDragOver(ev,secId,kind){
   // and no preventDefault, so the browser shows them as refused.
   if(ORG_DRAG&&ORG_DRAG.section&&!orgSectionDropValid(secId,kind)) return;
   if(kind==='section-root'&&!(ORG_DRAG&&ORG_DRAG.section)) return;
-  ev.preventDefault();ev.stopPropagation();ev.dataTransfer.dropEffect='move';
+  ev.preventDefault();ev.stopPropagation();
+  if(ORG_DRAG&&ORG_DRAG.section
+     &&ev.currentTarget.classList.contains('org-insert-current')){
+    ev.dataTransfer.dropEffect='none'; ORG_LAST_DROP=null; return;
+  }
+  ev.dataTransfer.dropEffect='move';
+  if(ORG_DRAG&&ORG_DRAG.section)
+    ORG_LAST_DROP={secId,kind,at:Date.now()};
   document.querySelectorAll('.drop-target,.drop-target-branch')
     .forEach(el=>{if(el!==ev.currentTarget)
       el.classList.remove('drop-target','drop-target-branch');});
@@ -1071,26 +1155,10 @@ async function orgDrop(ev,secId,kind){
   ev.preventDefault();ev.stopPropagation();
   ev.currentTarget.classList.remove('drop-target','drop-target-branch');
   document.body.classList.remove('org-dragging-section');
-  const d=ORG_DRAG;ORG_DRAG=null;
+  const d=ORG_DRAG;ORG_DRAG=null;ORG_LAST_DROP=null;
   if(!d) return;
   const t=T[LANG];
-  if(d.section){
-    if(!isManager()){alert(t.managerOnly);return;}
-    if(!orgSectionDropValid(secId,kind,d.section)) return;
-    const sec=(DATA.sections||[]).find(s=>s.id===d.section);
-    if(!sec) return;
-    const parent=orgSectionDropParent(secId,kind);
-    if((sec.parent_id||null)===parent) return;
-    const leader=sec.leader||(sec.leaders&&sec.leaders[0])||null;
-    try{
-      await apiPost('/api/sections/'+sec.id,
-        {name:sec.name,parent_id:parent,
-         leader_discord_id:leader?(leader.discord_id||''):'',
-         leader_name:leader?(leader.name||''):''});
-      await reloadData();
-    }catch(e){alert(t.failed+': '+e.message);}
-    return;
-  }
+  if(d.section){ await moveSectionTo(d.section,secId,kind); return; }
   if(kind==='section-root') return;
   if((kind==='leader'||kind==='representative')&&!isManager()){
     alert(t.managerOnly);return;}
