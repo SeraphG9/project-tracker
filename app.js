@@ -22,19 +22,19 @@ const API_BASE = window.PROJECT_TRACKER_API_BASE ??
   (['localhost','127.0.0.1'].includes(location.hostname) ? '' : 'https://sitenkessya.com/api/project-tracker');
 const params = new URLSearchParams(location.search);
 const $=s=>document.querySelector(s);
-let DATA=null, LANG=params.get('lang')==='en'?'en':'ja', FILTER='all', AUTH=null, VIEW='all';
+let DATA=null, LANG=params.get('lang')==='en'?'en':'ja', FILTER='all', AUTH=null, VIEW='all', MEMBER='';
 const T={
- ja:{tickets:'期間作業',overdue:'期限超過',waiting:'返事・意見待ち',decisions:'共同決定',reminders:'リマインド',next:'次の一歩',timeline:'見通し',work:'作業一覧',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'担当者を選ぶと、その人の次の一歩がここに出ます。',none:'なし',milestone:'マイルストーン',all:'全員',member:'担当者',signalSent:'送信しました',
-     topics:'今日のトピック',topicsSub:'期限超過を最優先に、遅れ・未定・未取得が重なる順。赤＝既に遅れている、黄＝まだ遅れていないが準備が整っていない。',
+ ja:{tickets:'期間作業',overdue:'期限超過',waiting:'返事待ち',decisions:'共同決定',reminders:'リマインド',next:'次の一歩',timeline:'タイムライン',work:'作業',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の一歩が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',all:'全員',member:'担当者',signalSent:'送信しました',
+     topics:'優先',topicsSub:'期限超過を最優先に、遅れ・未定・未取得が重なる順。赤＝既に遅れている、黄＝まだ遅れていないが準備が整っていない。',
      board:'ボード',boardSub:'進捗率のデータが無いため、状態ではなく「今日に対して期間がどこにあるか」で分けています。',
-     load:'担当者別の負荷',loadSub:'件数のみ（工数データが無いため時間換算はしません）。赤い部分は期限超過。',
+     load:'負荷',loadSub:'件数のみ（工数データが無いため時間換算はしません）。赤い部分は期限超過。',
      colOverdue:'期限超過',colNow:'期間中',colLater:'これから',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'期限超過',fUnassigned:'担当未定',fNoDate:'期限不明',fNoAgree:'合意未取得',fSoon:'7日以内',
      dueSoon:'期限間近',noAgree:'合意未取得',related:'関連候補',elapsed:'バーの濃い部分＝期間の経過分（進捗ではない）',items:'件',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインするとあなた専用のダッシュボードが表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',myWaiting:'あなたへの返事・意見待ち',notMember:'このサーバーの参加者として確認できませんでした（全体表示）',unmapped:'メンバー名との対応付けが未設定です（全体表示）',sync:'Bnderと同期',syncing:'同期中…',synced:'Bnder同期済み',newTicket:'チケットを作成',edit:'開く・編集',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者（複数選択可）',agreement:'合意状態（ダッシュボード側のみ）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',saved:'保存しました',failed:'失敗しました'},
- en:{tickets:'Period work',overdue:'Past target date',waiting:'Waiting for replies',decisions:'Joint decisions',reminders:'Reminders',next:'My next steps',timeline:'Outlook',work:'Work by project',unassigned:'Unassigned',unknown:'No date yet',today:'Today',pick:'Pick a person above to see their next steps here.',none:'None',milestone:'Milestones',all:'Everyone',member:'Person',signalSent:'Sent',
-     topics:"Today's topics",topicsSub:'Past-date items first, then items where lateness, unassigned and missing agreement overlap. Red = already late, yellow = not late yet but not ready.',
+ en:{tickets:'Period work',overdue:'Past target date',waiting:'Waiting',decisions:'Joint decisions',reminders:'Reminders',next:'My next steps',timeline:'Outlook',work:'Work',unassigned:'Unassigned',unknown:'No date yet',today:'Today',pick:'Click a name to see their next steps here.',clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',all:'Everyone',member:'Person',signalSent:'Sent',
+     topics:'Priority',topicsSub:'Past-date items first, then items where lateness, unassigned and missing agreement overlap. Red = already late, yellow = not late yet but not ready.',
      board:'Board',boardSub:'No progress data exists, so cards are grouped by where the period sits relative to today, not by status.',
-     load:'Load by person',loadSub:'Counts only (no effort data, so no hour conversion). Red part = past target date.',
+     load:'Load',loadSub:'Counts only (no effort data, so no hour conversion). Red part = past target date.',
      colOverdue:'Past date',colNow:'In period',colLater:'Upcoming',colNoDate:'No date yet',
      fAll:'All',fOverdue:'Past date',fUnassigned:'Unassigned',fNoDate:'No date',fNoAgree:'No agreement yet',fSoon:'Within 7 days',
      dueSoon:'Due soon',noAgree:'No agreement yet',related:'Possibly related',elapsed:'Dark part of bar = elapsed calendar time (not progress)',items:'items',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see your personal dashboard',loginPending:'(login setup pending)',members:'Members',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',myWaiting:'Waiting on you',notMember:'Could not confirm you are in this server (showing everyone)',unmapped:'Your member name is not mapped yet (showing everyone)',sync:'Sync with Bnder',syncing:'Syncing…',synced:'Synced with Bnder',newTicket:'New ticket',edit:'Open / edit',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees (multiple)',agreement:'Agreement (dashboard only)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',saved:'Saved',failed:'Failed'}};
@@ -43,7 +43,6 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const today=()=>new Date().toLocaleDateString('sv-SE');
 const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
 const badge=a=>{const x=AGREE[a]||[a,''];return `<span class="badge ${x[1]}">${esc(x[0])}</span>`};
-const initial=name=>{const m=String(name).match(/[A-Za-z]+/);return m?m[0].slice(0,2).toUpperCase():String(name).slice(0,1)};
 const personLink=name=>`<button class="linklike" title="${esc(name)}" onclick="event.stopPropagation();goMember(this.dataset.name)" data-name="${esc(name)}">${esc(name)}</button>`;
 const people=t=>t.assignees.length
   ? t.assignees.map(a=>personLink(a.member)).join(' ')
@@ -53,7 +52,7 @@ const dateLabel=t=>{
   const late=t.end_date<today();
   return `${esc(t.start_date||'')}〜<span class="${late?'overdue':''}">${esc(t.end_date)}</span>`;
 };
-const member=()=>$('#memberFilter').value;
+const member=()=>MEMBER;
 
 // Lychee dashboard 今日のトピック: rank by severity, red/yellow tags.
 function risks(t){
@@ -91,16 +90,13 @@ function goSection(id){flash(document.getElementById(id));}
 function goTicket(id){
   // If current member/filter hides the ticket, clear them so it can be shown.
   const t=DATA.tickets.find(x=>x.id===id);
-  if(t&&!visibleTickets().some(x=>x.id===id)){FILTER='all';$('#memberFilter').value='';render();}
+  if(t&&!visibleTickets().some(x=>x.id===id)){FILTER='all';MEMBER='';render();}
   flash(document.getElementById('ticket-'+id));
 }
-function goMember(name){
-  const mf=$('#memberFilter');
-  if([...mf.options].some(o=>o.value===name)){mf.value=name;render();}
-  goSection('next');
-}
+function goMember(name){MEMBER=name;render();goSection('next');}
+function clearMember(){MEMBER='';VIEW='all';render();}
 function goProject(pid){
-  if(!visibleTickets().some(x=>x.project_id===pid)){FILTER='all';$('#memberFilter').value='';render();}
+  if(!visibleTickets().some(x=>x.project_id===pid)){FILTER='all';MEMBER='';render();}
   flash(document.getElementById('project-'+pid));
 }
 // Reminders/decisions have no stored ticket link; show keyword-overlap
@@ -146,7 +142,7 @@ function board(list){
     return `<div class="col"><h4>${label} <span class="n">${cards.length}</span></h4>`+
       cards.map(t=>`<div class="kcard" onclick="goTicket(${t.id})" title="${esc(t.title)}"><div class="t">${esc(t.title)}</div>
         <div class="meta">${people(t)}</div>
-        <div class="meta">${dateLabel(t)} ${badge(t.agreement)}</div></div>`).join('')+'</div>';
+        <div class="meta">${dateLabel(t)} ${badge(t.agreement)} <span class="badge">${esc(statusLabel(t.status))}</span></div></div>`).join('')+'</div>';
   }).join('')+'</div>';
 }
 function workload(){
@@ -167,26 +163,47 @@ function workload(){
     <div>${c.n}${T[LANG].items}${c.late?` <span class="overdue">/${c.late}</span>`:''}</div></div>`).join('');
 }
 function timeline(list){
-  const dated=list.filter(t=>t.end_date&&t.status!=='done');
-  const dates=[...dated.flatMap(t=>[t.start_date,t.end_date]),...DATA.milestones.map(m=>m.date),today()].filter(Boolean).sort();
+  // Bnder Gantt opens on the current period: a window around today, so
+  // each bar shows its full start-to-finish span instead of a point on a
+  // multi-year axis. Work outside the window is clipped at the edge and
+  // its real dates stay in the date column.
+  const dated=list.filter(t=>t.end_date&&t.status!=='done')
+    .sort((a,b)=>a.end_date<b.end_date?-1:1);
   if(!dated.length&&!DATA.milestones.length) return `<p class="muted">${T[LANG].none}</p>`;
-  const min=dates[0],max=dates[dates.length-1];
-  const pos=d=>Math.min(100,Math.max(0,(new Date(d)-new Date(min))/(new Date(max)-new Date(min)||1)*100));
+  const shift=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toLocaleDateString('sv-SE');};
+  const min=shift(today(),-7), max=shift(today(),45);
+  const pos=d=>Math.min(100,Math.max(0,(new Date(d)-new Date(min))/(new Date(max)-new Date(min))*100));
   const todayLine=`<div class="g-today" style="left:${pos(today())}%"></div>`;
   const ticks=[0,.25,.5,.75,1].map(f=>{
     const d=new Date(new Date(min).getTime()+f*(new Date(max)-new Date(min)));
     return `<span style="left:${f*100}%">${d.toLocaleDateString('sv-SE').slice(5)}</span>`;
   }).join('');
-  return `<div class="gantt"><p class="sub">${esc(min)} 〜 ${esc(max)}（赤線=${T[LANG].today}、◆=${T[LANG].milestone}、${T[LANG].elapsed}）</p>
-   <div class="axis"><div></div><div class="ticks">${ticks}</div></div>`+
-   dated.map(t=>{
-     const s=t.start_date||t.end_date;
-     const elapsed=Math.min(Math.max(pos(today())-pos(s),0),pos(t.end_date)-pos(s));
-     return `<div class="g-row"><div><button class="linklike" onclick="goTicket(${t.id})">${esc(t.title)}</button></div>
-     <div class="g-track">${todayLine}<div class="g-bar ${t.end_date<today()?'late':''}" title="${esc(t.title)} ${esc(s)}〜${esc(t.end_date)}" onclick="goTicket(${t.id})" style="left:${pos(s)}%;width:${Math.max(pos(t.end_date)-pos(s),1)}%"><div class="g-elapsed" style="width:${elapsed?elapsed/Math.max(pos(t.end_date)-pos(s),1)*100:0}%"></div></div></div></div>`;
-   }).join('')+
-   DATA.milestones.map(m=>`<div class="g-row"><div><button class="linklike" onclick="goProject('${esc(m.project_id)}')">◆ ${esc(m.name)} ${esc(m.date)}</button></div>
-     <div class="g-track">${todayLine}<div class="g-ms clickable" title="${esc(m.name)}" onclick="goProject('${esc(m.project_id)}')" style="left:${pos(m.date)}%"></div></div></div>`).join('')+'</div>';
+  const bar=t=>{
+    const end=t.end_date, start=t.start_date;
+    const late=end<today();
+    const label=start?`${esc(start.slice(5))}〜${esc(end.slice(5))}`:`${T[LANG].noStart} 〜${esc(end.slice(5))}`;
+    let style,cls='g-bar'+(late?' late':'');
+    if(start){
+      const l=pos(start),w=Math.max(pos(end)-l,0);
+      style=`left:${l}%;width:max(${w}%,14px)`;
+      if(end<min) style=`left:0;width:14px`;
+      if(start>max) style=`left:calc(100% - 14px);width:14px`;
+    }else{
+      // Deadline only: faded span up to the deadline, no invented start.
+      cls+=' open';
+      style=`left:0;width:max(${pos(end)}%,14px)`;
+      if(end<min) style=`left:0;width:14px`;
+    }
+    return `<div class="g-row"><div><button class="linklike" onclick="goTicket(${t.id})">${esc(t.title)}</button></div>
+     <div class="g-track">${todayLine}<div class="${cls}" title="${esc(t.title)} ${label}" onclick="goTicket(${t.id})" style="${style}"></div></div>
+     <div class="g-dates ${late?'overdue':''}">${label}</div></div>`;
+  };
+  return `<div class="gantt"><p class="sub">${esc(min)} 〜 ${esc(max)}（${T[LANG].today}＝赤線、◆＝${T[LANG].milestone}）</p>
+   <div class="axis"><div></div><div class="ticks">${ticks}</div><div></div></div>`+
+   dated.map(bar).join('')+
+   DATA.milestones.filter(m=>m.date>=min&&m.date<=max).map(m=>`<div class="g-row"><div><button class="linklike" onclick="goProject('${esc(m.project_id)}')">◆ ${esc(m.name)}</button></div>
+     <div class="g-track">${todayLine}<div class="g-ms clickable" title="${esc(m.name)} ${esc(m.date)}" onclick="goProject('${esc(m.project_id)}')" style="left:${pos(m.date)}%"></div></div>
+     <div class="g-dates">${esc(m.date.slice(5))}</div></div>`).join('')+'</div>';
 }
 
 
@@ -212,10 +229,7 @@ async function reloadData(){
   const circle=params.get('circle');
   const res=await fetch(API_BASE+'/api/dashboard?circle='+encodeURIComponent(circle),
     {credentials:'include'});
-  if(res.ok){DATA=await res.json();AUTH=DATA.auth||AUTH;
-    const mf=$('#memberFilter');const cur=mf.value;
-    mf.innerHTML=`<option value="">${T[LANG].all}</option>`+DATA.members.map(x=>`<option>${esc(x)}</option>`).join('');
-    mf.value=[...mf.options].some(o=>o.value===cur)?cur:'';}
+  if(res.ok){DATA=await res.json();AUTH=DATA.auth||AUTH;}
   render();
 }
 async function syncBnder(btn){
@@ -330,8 +344,7 @@ async function logout(){
 }
 function setView(v){
   VIEW=v;
-  const mf=$('#memberFilter');
-  mf.value=(v==='mine'&&AUTH&&AUTH.member_name)?AUTH.member_name:'';
+  MEMBER=(v==='mine'&&AUTH&&AUTH.member_name)?AUTH.member_name:'';
   render();
 }
 
@@ -382,6 +395,7 @@ function render(){
   const mine=m?DATA.tickets.filter(x=>x.assignees.some(a=>a.member===m))
     .sort((a,b)=>(a.end_date||'9999')<(b.end_date||'9999')?-1:1).slice(0,3):[];
   const filters=[['all',t.fAll],['overdue',t.fOverdue],['soon',t.fSoon],['unassigned',t.fUnassigned],['nodate',t.fNoDate],['noagree',t.fNoAgree]];
+  $('#langLabel').textContent=LANG==='ja'?'English':'日本語';
   $('#circleName').textContent=LANG==='en'?(DATA.circle_name.name_en||DATA.circle_name.name):DATA.circle_name.name;
   renderAuth();
   $('#app').innerHTML=`${loginBanner()}${personalCard()}
@@ -395,12 +409,12 @@ function render(){
     <button class="stat" onclick="goSection('waiting')"><b>${waiting.length}</b><span>${t.waiting}</span></button>
     <button class="stat" onclick="goSection('decisions')"><b>${DATA.decisions.length}</b><span>${t.decisions}</span></button>
   </section>
-  <section class="card" id="topics"><h2>${t.topics}</h2><p class="sub">${t.topicsSub}</p>${topics()}</section>
+  <section class="card" id="topics"><h2>${t.topics}</h2>${topics()}</section>
   <div class="chips">${filters.map(([f,label])=>`<button class="chip ${FILTER===f?'on':''}" onclick="setFilter('${f}')">${label}</button>`).join('')}</div>
   <div class="grid">
    <div>
     <section class="card" id="timeline"><h2>${t.timeline}</h2>${timeline(list)}</section>
-    <section class="card" id="board"><h2>${t.board}</h2><p class="sub">${t.boardSub}</p>${board(list)}</section>
+    <section class="card" id="board"><h2>${t.board}</h2>${board(list)}</section>
     <section class="card" id="work"><h2>${t.work}</h2>
     ${DATA.projects.map(p=>{
       const ts=list.filter(x=>x.project_id===p.id);
@@ -411,7 +425,7 @@ function render(){
    </div>
    <div>
     <section class="card next" id="next"><h2>${t.next}</h2>
-      ${m?`<p class="sub">${esc(m)}</p>`+mine.map(x=>ticketRow(x,false)).join('')+
+      ${m?`<p class="sub">${esc(m)} <button class="linklike" onclick="clearMember()">× ${t.clear}</button></p>`+mine.map(x=>ticketRow(x,false)).join('')+
         `<div class="signal">
            <button onclick="signal('Going fine')">Going fine</button>
            <button onclick="signal('Might be late')">Might be late</button>
@@ -419,13 +433,12 @@ function render(){
          </div><p id="signalResultNext" class="muted"></p>`
         :`<p class="muted">${t.pick}</p>`}
     </section>
-    <section class="card" id="load"><h2>${t.load}</h2><p class="sub">${t.loadSub}</p>${workload()}</section>
+    <section class="card" id="load"><h2>${t.load}</h2>${workload()}</section>
     ${membersCard()}
     <section class="card" id="waiting"><h2>${t.waiting}（${waiting.length}）</h2>
       ${waiting.map(r=>`<div class="row"><div><div class="t">${esc(r.title)}</div><div class="meta">${esc(r.note||'')}</div>${relatedLinks(r.title+' '+(r.note||''))}</div><div class="right">${badge(r.state)}</div></div>`).join('')||`<p class="muted">${t.none}</p>`}
     </section>
     <section class="card" id="decisions"><h2>${t.decisions}（${DATA.decisions.length}）</h2>
-      <p class="sub">共同決定は誰か個人の未完了タスクにしない。</p>
       ${DATA.decisions.map(d=>`<div class="row"><div><div class="t">${esc(d.title)}</div>${relatedLinks(d.title)}</div></div>`).join('')||`<p class="muted">${t.none}</p>`}
     </section>
     <section class="card"><h2>${t.reminders}（${DATA.reminders.length}）</h2>
@@ -442,7 +455,6 @@ async function signal(s){
   document.querySelectorAll('#signalResult,#signalResultNext').forEach(el=>el.textContent=T[LANG].signalSent+': '+s);
 }
 (async()=>{
-  $('#lang').value=LANG;
   const circle=params.get('circle');
   if(!circle){$('#app').innerHTML='<div class="card"><h2>サークルを指定してください</h2><p class="muted">URLに ?circle=&lt;数字ID&gt; を付けて開いてください。</p></div>';return;}
   try{
@@ -452,16 +464,13 @@ async function signal(s){
   }catch(e){
     $('#app').innerHTML='<div class="card"><h2>読み込めませんでした</h2><p class="muted">サークルIDと通信を確認してください。</p></div>';return;
   }
-  const mf=$('#memberFilter');
-  mf.innerHTML=`<option value="">${T[LANG].all}</option>`+DATA.members.map(x=>`<option>${esc(x)}</option>`).join('');
   AUTH=DATA.auth||null;
-  mf.onchange=()=>{VIEW=(AUTH&&AUTH.member_name&&mf.value===AUTH.member_name)?'mine':'all';render();};
   $('#viewMine').onclick=()=>setView('mine');
   $('#viewAll').onclick=()=>setView('all');
   if(AUTH&&AUTH.authenticated&&AUTH.member_name&&AUTH.is_member_of_circle){
-    VIEW='mine'; mf.value=AUTH.member_name;
+    VIEW='mine'; MEMBER=AUTH.member_name;
   }
-  $('#lang').onchange=e=>{LANG=e.target.value;
+  $('#langBtn').onclick=()=>{LANG=LANG==='ja'?'en':'ja';
     const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u);render();};
   render();
 })();

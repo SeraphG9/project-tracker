@@ -62,18 +62,23 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
   font-family:var(--mono);color:var(--muted)}
 .row .right .badge{font-family:var(--sans)}
 .gantt{overflow-x:auto;padding-bottom:6px}
-.g-row{display:grid;grid-template-columns:210px minmax(300px,1fr);gap:12px;
-  align-items:center;margin:3px 0;font-size:13px}
-.g-track{position:relative;height:14px;border-bottom:1px solid #ece5d8}
-.g-bar{position:absolute;height:9px;top:2px;background:var(--indigo);
-  min-width:5px;cursor:pointer}
+.g-row{display:grid;grid-template-columns:210px minmax(260px,1fr) 128px;gap:12px;
+  align-items:center;margin:5px 0;font-size:13px}
+.g-track{position:relative;height:18px;border-bottom:1px solid #ece5d8}
+.g-bar{position:absolute;height:12px;top:3px;background:var(--indigo);cursor:pointer}
+.g-bar::before,.g-bar::after{content:"";position:absolute;top:-2px;width:2px;height:16px;background:inherit}
+.g-bar::before{left:0}.g-bar::after{right:0}
+.g-bar.open{background:linear-gradient(to right,transparent,var(--indigo))}
+.g-bar.open.late{background:linear-gradient(to right,transparent,var(--accent))}
+.g-bar.open::before{display:none}
+.g-dates{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
 .g-bar:hover{background:var(--ink)}
 .g-bar.late{background:var(--accent)}
 .g-elapsed{position:absolute;height:9px;background:rgba(0,0,0,.3)}
-.g-ms{position:absolute;width:8px;height:8px;background:var(--paper);
+.g-ms{position:absolute;width:9px;height:9px;background:var(--paper);
   border:1.5px solid var(--ink);transform:rotate(45deg);top:2px;cursor:pointer}
 .g-today{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:var(--accent)}
-.axis{display:grid;grid-template-columns:210px minmax(300px,1fr);gap:12px;
+.axis{display:grid;grid-template-columns:210px minmax(260px,1fr) 128px;gap:12px;
   font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:4px}
 .axis .ticks{position:relative;height:14px}
 .axis .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
@@ -118,9 +123,14 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .row .meta .linklike,.rel .linklike{color:var(--indigo)}
 .flash{animation:flash 1.6s ease-out}
 @keyframes flash{0%{background:#f3e2b8}100%{background:transparent}}
-.nav{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 0;font-size:12.5px}
-.nav button{font:inherit;background:none;border:none;padding:0;cursor:pointer;color:var(--muted)}
-.nav button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.nav button{font:inherit;font-size:13.5px;font-weight:600;background:transparent;
+  border:1px solid var(--ink);border-radius:0;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.nav button:hover{background:var(--ink);color:var(--paper)}
+#langBtn{font:inherit;font-size:13.5px;font-weight:600;display:inline-flex;gap:7px;
+  align-items:center;background:transparent;border:1px solid var(--ink);
+  border-radius:0;padding:6px 12px;cursor:pointer;color:var(--ink)}
+#langBtn:hover{background:var(--ink);color:var(--paper)}
 section.card{scroll-margin-top:76px}h3[id]{scroll-margin-top:76px}.row[id]{scroll-margin-top:76px}
 .rel{font-size:12px;margin-top:3px;color:var(--muted)}
 details{margin-top:8px}summary{cursor:pointer;font-weight:600;font-size:13.5px}
@@ -162,8 +172,7 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
 .tform-actions button:hover{background:var(--ink);color:var(--paper)}
 </style></head><body>
 <header><h1>project-tracker</h1><span class="circle" id="circleName"></span>
-<label>担当者 <select id="memberFilter"><option value="">全員</option></select></label>
-<label>言語 <select id="lang"><option value="ja">日本語</option><option value="en">English</option></select></label>
+<button id="langBtn" type="button" title="Language / 言語" aria-label="Language / 言語"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg><span id="langLabel">English</span></button>
 <span id="viewToggle" style="display:none">
 <button id="viewMine" type="button">本人</button><button id="viewAll" type="button">全体</button>
 </span>
