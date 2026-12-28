@@ -109,6 +109,10 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .axis .ticks{position:relative;height:14px}
 .axis .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .next .row .t{font-size:16px}
+.filter-selects{display:flex;gap:28px;flex-wrap:wrap;margin:14px 0 0;
+  align-items:baseline}
+.filter-selects label{font-size:12px;color:var(--muted)}
+.filter-selects select{margin-left:8px;max-width:320px}
 .chips{display:flex;gap:20px;flex-wrap:wrap;margin:14px 0 0;
   border-bottom:1px solid var(--rule)}
 .chip{font:inherit;font-size:13.5px;background:none;border:none;cursor:pointer;
@@ -454,7 +458,7 @@ body.org-dragging-section .org-insert-root{width:min(560px,92%)}
   // Activity cannot be reloaded, so an unversioned app.js kept
   // serving the previous build. Ask version.json without cache
   // and load exactly that app.js; bump version.json on deploy.
-  var BUILD='202612281731';
+  var BUILD='202612281736';
   window.PROJECT_TRACKER_BUILD=BUILD;
   var done=false;
   function load(v){
