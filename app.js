@@ -11,7 +11,8 @@
 //   timeline — Gantt only
 //   work     — ticket list by project only
 //   people   — next steps, load, members
-//   decisions— team discussion, reminders
+//   decisions— team discussion only (reminders are the bot's job,
+//              not this page's; assignment-pending lives on the board)
 // Assignment Pending belongs on the board (2026-12-28 user
 // instruction), not on its own page: work waiting on someone's
 // answer is part of the board's picture, seen first.
@@ -22,7 +23,7 @@ const API_BASE = window.PROJECT_TRACKER_API_BASE ??
   (['localhost','127.0.0.1'].includes(location.hostname) ? '' : 'https://sitenkessya.com/api/project-tracker');
 const params = new URLSearchParams(location.search);
 const $=s=>document.querySelector(s);
-let DATA=null, LANG=params.get('lang')==='en'?'en':'ja', FILTER='all', AUTH=null, VIEW='all', MEMBER='';
+let DATA=null, LANG=params.get('lang')==='en'?'en':'ja', FILTER='all', AUTH=null, MEMBER='', MEMBER_ID='', TL_OFFSET=0, LAST_FOCUS=null;
 const PAGES=['board','timeline','work','people','decisions','mine'];
 // Legacy #waiting links land on the board, where Assignment
 // Pending now lives as a column.
@@ -30,41 +31,53 @@ const pageFromHash=()=>{const p=(location.hash||'#board').slice(1);
   return p==='waiting'?'board':(PAGES.includes(p)?p:'board');};
 let PAGE=pageFromHash();
 const T={
- ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',reminders:'リマインド',next:'次の作業',timeline:'タイムライン',work:'作業一覧',people:'メンバー',minePage:'個人',myBoard:'あなたのボード',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
+ ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',filtering:'絞り込み中',clearFilter:'解除',prev:'前へ',nextWin:'次へ',backToday:'今日へ',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',minePage:'個人',myBoard:'あなたのボード',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
      topics:'次の作業',board:'ボード',load:'負荷',
      colOverdue:'遅れあり',colNow:'期間中',colLater:'これから',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
-     dueSoon:'期限間近',related:'関連候補',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインするとあなた専用のダッシュボードが表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',myWaiting:'あなたに担当依頼中',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者（複数選択可）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',signalSent:'送信しました'},
- en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',reminders:'Reminders',next:"What's Next",timeline:'Timeline',work:'All Tasks',people:'People',minePage:'Mine',myBoard:'Your board',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:'items',
+     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインするとあなた専用のダッシュボードが表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者（複数選択可）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',signalSent:'送信しました'},
+ en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',filtering:'Filtered',clearFilter:'Clear',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',minePage:'Mine',myBoard:'Your board',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:'items',
      topics:"What's Next",board:'Board',load:'Load',
      colOverdue:'Overdue',colNow:'In period',colLater:'Upcoming',colNoDate:'No Due Date',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
-     dueSoon:'Due soon',related:'Possibly related',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see your personal dashboard',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',myWaiting:'Assignment pending with you',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees (multiple)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',signalSent:'Sent'}};
+     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see your personal dashboard',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees (multiple)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',signalSent:'Sent'}};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>new Date().toLocaleDateString('sv-SE');
 const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
-const personLink=name=>`<button class="linklike" title="${esc(name)}" onclick="event.stopPropagation();goMember(this.dataset.name)" data-name="${esc(name)}">${esc(name)}</button>`;
+const personLink=(name,id)=>`<button class="linklike" title="${esc(name)}" onclick="event.stopPropagation();goMember(this.dataset.name,this.dataset.id)" data-name="${esc(name)}" data-id="${esc(id||'')}">${esc(name)}</button>`;
+// Pending assignees are marked with the plain words 担当依頼中, nothing mechanical.
 const people=t=>t.assignees.length
-  ? t.assignees.map(a=>personLink(a.member)).join(' ')
+  ? t.assignees.map(a=>personLink(a.member,a.discord_id)+(a.pending?` <span class="muted">(${T[LANG].waiting})</span>`:'')).join(' ')
   : `<button class="linklike muted" onclick="event.stopPropagation();setFilter('unassigned');goPage('board')">${T[LANG].unassigned}</button>`;
+// A person is their Discord user ID. Name matching is only a fallback
+// for roster entries that have no ID yet (never for the logged-in user).
+const isPerson=(a,id,name)=>id?String(a.discord_id||'')===String(id):(!a.discord_id&&a.member===name);
+const ticketFor=(t,id,name)=>t.assignees.some(a=>isPerson(a,id,name));
+const agreedFor=(t,id,name)=>t.assignees.some(a=>isPerson(a,id,name)&&!a.pending);
+const pendingFor=(t,id,name)=>t.assignees.some(a=>isPerson(a,id,name)&&a.pending);
 const dateLabel=t=>{
   if(!t.end_date) return `<span class="muted">${T[LANG].unknown}</span>`;
   const late=t.end_date<today()&&t.status!=='done';
   return `${esc(t.start_date||'')}〜<span class="${late?'overdue':''}">${esc(t.end_date)}</span>`;
 };
 const member=()=>MEMBER;
+const meId=()=>(AUTH&&AUTH.authenticated&&AUTH.discord_id)?String(AUTH.discord_id):'';
+const meName=()=>(AUTH&&(AUTH.member_name||(AUTH.user&&(AUTH.user.global_name||AUTH.user.username))))||'';
 const statusLabel=s=>({todo:T[LANG].stTodo,open:T[LANG].stTodo,
   in_progress:T[LANG].stDoing,done:T[LANG].stDone}[s]||s||'');
 
-function risks(t){
-  const out=[]; let score=0;
-  if(t.status==='done') return {score:0,tags:out};
-  if(t.end_date&&t.end_date<today()){score+=100+Math.min(daysBetween(t.end_date,today()),60);out.push(['red',`${T[LANG].overdue} ${daysBetween(t.end_date,today())}${LANG==='ja'?'日':'d'}`]);}
-  else if(t.end_date&&daysBetween(today(),t.end_date)<=7){score+=70-daysBetween(today(),t.end_date);out.push(['',`${T[LANG].dueSoon} ${esc(t.end_date)}`]);}
-  if(!t.assignees.length){score+=30;out.push(['',T[LANG].unassigned]);}
-  if(!t.end_date){score+=25;out.push(['',T[LANG].unknown]);}
-  if(t.request_now){score+=15;}
-  return {score,tags:out};
+// Next tasks: agreed assignments only, overdue first, then by due
+// date, no-date last. A rule anyone can explain; no hidden score.
+function nextTasks(id,name){
+  return DATA.tickets.filter(t=>t.status!=='done'&&agreedFor(t,id,name))
+    .sort((a,b)=>(a.end_date||'9999')<(b.end_date||'9999')?-1:1).slice(0,3);
+}
+function nextTags(t){
+  const tags=[];
+  if(t.end_date&&t.end_date<today()) tags.push(['red',`${T[LANG].overdue} ${daysBetween(t.end_date,today())}${LANG==='ja'?'日':'d'}`]);
+  else if(t.end_date&&daysBetween(today(),t.end_date)<=7) tags.push(['',`${T[LANG].dueSoon} ${esc(t.end_date)}`]);
+  if(!t.end_date) tags.push(['',T[LANG].unknown]);
+  return tags;
 }
 const periodState=t=>{
   if(t.status==='done') return 'done';
@@ -82,101 +95,117 @@ function passesFilter(t){
     default: return true;
   }
 }
-const visibleTickets=()=>{const m=member();return DATA.tickets.filter(t=>(!m||t.assignees.some(a=>a.member===m))&&passesFilter(t))};
+const visibleTickets=()=>DATA.tickets.filter(t=>(!MEMBER&&!MEMBER_ID||ticketFor(t,MEMBER_ID,MEMBER))&&passesFilter(t));
 function setFilter(f){FILTER=f;render();}
 function flash(el){if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}
 function goPage(p){PAGE=p;history.replaceState(null,'','#'+p);render();window.scrollTo(0,0);}
-function goMember(name){MEMBER=name;PAGE='people';history.replaceState(null,'','#people');render();}
-function clearMember(){MEMBER='';VIEW='all';render();}
+function goMember(name,id){MEMBER=name;MEMBER_ID=id||'';PAGE='people';history.replaceState(null,'','#people');render();}
+function clearMember(){MEMBER='';MEMBER_ID='';render();}
+function clearFilter(){FILTER='all';MEMBER='';MEMBER_ID='';render();}
 function goProject(pid){PAGE='work';history.replaceState(null,'','#work');
-  if(!visibleTickets().some(x=>x.project_id===pid)){FILTER='all';MEMBER='';}
+  if(!visibleTickets().some(x=>x.project_id===pid)){FILTER='all';MEMBER='';MEMBER_ID='';}
   render();flash(document.getElementById('project-'+pid));}
-function relatedTickets(text){
-  const grams=str=>{const set=new Set();const clean=String(str||'').replace(/[\s、。・「」（）()\/\-〜~:：]/g,'');
-    for(let i=0;i<clean.length-1;i++)set.add(clean.slice(i,i+2));return set;};
-  const a=grams(text);
-  return DATA.tickets.map(t=>{
-    const b=grams(t.title+' '+(t.area||'')+' '+(t.deliverable||''));
-    let hit=0; for(const g of a) if(b.has(g)) hit++;
-    return {t,hit};
-  }).filter(x=>x.hit>=4).sort((x,y)=>y.hit-x.hit).slice(0,2);
-}
-const relatedLinks=text=>{
-  const rel=relatedTickets(text);
-  if(!rel.length) return '';
-  return `<div class="rel muted">${T[LANG].related}: `+
-    rel.map(({t})=>`<button class="linklike" onclick="openDetail(${t.id})">${esc(t.title)}</button>`).join(' / ')+'</div>';
-};
-
 function ticketRow(t){
   const proj=DATA.projects.find(p=>p.id===t.project_id);
   return `<div class="row" id="ticket-${t.id}"><div><div class="t"><button class="linklike" onclick="openDetail(${t.id})">${esc(t.title)}</button></div>
     <div class="meta">${proj?`<button class="linklike" onclick="goProject('${esc(proj.id)}')">${esc(proj.name)}</button> ・ `:''}${esc(t.area||'')}${t.deliverable?' / '+esc(t.deliverable):''} ・ ${people(t)}</div></div>
     <div class="right">${dateLabel(t)}<br><span class="muted">${esc(statusLabel(t.status))}</span></div></div>`;
 }
-// Priority: compact strip only. The board is what you see first.
+// Priority sidebar: your own next tasks only. When we do not know who
+// is looking, no overall ranking is shown -- just the login hint.
 function topics(){
-  // Priority sidebar: own tasks only when we know who is looking
-  // (logged-in member, or a person picked in the people page).
-  const me=(AUTH&&AUTH.member_name)||MEMBER||'';
-  const pool=me?DATA.tickets.filter(t=>t.assignees.some(a=>a.member===me)):DATA.tickets;
-  const ranked=pool.map(t=>({t,...risks(t)})).filter(x=>x.score>0)
-    .sort((a,b)=>b.score-a.score).slice(0,3);
-  if(!ranked.length) return `<aside class="priority"><h2>${T[LANG].topics}</h2><p class="muted">${T[LANG].none}</p></aside>`;
-  return `<aside class="priority"><h2>${T[LANG].topics}${me?'（'+esc(me)+'）':''}</h2><ul>`+
-    ranked.map(({t,tags})=>{
-      const red=tags.some(([c])=>c==='red');
-      return `<li class="${red?'red':''}"><button class="linklike" onclick="openDetail(${t.id})">${esc(t.title)}</button>
-        <span class="meta">${people(t)} ・ ${dateLabel(t)}${tags.length?' ・ '+tags.map(([c,l])=>`<span class="tag ${c}">${esc(l)}</span>`).join(''):''}</span></li>`;
-    }).join('')+'</ul></aside>';
+  const t=T[LANG], id=meId();
+  if(!id) return `<aside class="priority"><h2>${t.topics}</h2>${loginBanner()}</aside>`;
+  const ranked=nextTasks(id,meName());
+  const pending=DATA.tickets.filter(x=>x.status!=='done'&&pendingFor(x,id,meName())).length
+    +(DATA.waiting||[]).filter(w=>String(w.discord_id||'')===id).length;
+  return `<aside class="priority"><h2>${t.topics}（${esc(meName())}）</h2>`+
+    (ranked.length?'<ul>'+ranked.map(x=>{
+      const tags=nextTags(x), red=tags.some(([c])=>c==='red');
+      return `<li class="${red?'red':''}"><button class="linklike" onclick="openDetail(${x.id})">${esc(x.title)}</button>
+        <span class="meta">${dateLabel(x)}${tags.length?' ・ '+tags.map(([c,l])=>`<span class="tag ${c}">${esc(l)}</span>`).join(''):''}</span></li>`;
+    }).join('')+'</ul>':`<p class="muted">${t.none}</p>`)+
+    (pending?`<p class="sub">＋${t.waiting} ${pending}${t.items}</p>`:'')+'</aside>';
 }
 function board(list,withWaiting){
   const cols=[['overdue',T[LANG].colOverdue],['now',T[LANG].colNow],['later',T[LANG].colLater],['nodate',T[LANG].colNoDate]];
-  // Assignment Pending is the board's first column: work that is
-  // waiting on someone's answer, before it is anyone's period work.
-  // These are not tickets, so the cards do not open the sidebar;
-  // a related ticket, when there is one, links from the card.
-  const me=member();
+  // Assignment Pending is the board's first column. Enumeration only:
+  // title and who it is with. Every card has a 完了 button (for items
+  // too small for a ticket); when a corresponding ticket is created
+  // the item completes itself. Making a ticket from the card links it
+  // explicitly, so completion is certain.
   const waiting=withWaiting
-    ? waitingList().filter(r=>!me||((r.note||'')+(r.title||'')).includes(me))
+    ? (DATA.waiting||[]).filter(w=>!MEMBER&&!MEMBER_ID
+        ||(MEMBER_ID&&String(w.discord_id||'')===String(MEMBER_ID))
+        ||(MEMBER&&(w.member||'').includes(MEMBER)))
     : [];
   const waitingCol=waiting.length
-    ? `<div class="col"><h4>${T[LANG].waiting} <span class="n">${waiting.length}</span></h4>`+
-      waiting.map(r=>`<div class="kcard waiting"><div class="t">${esc(r.title)}</div>
-        ${r.note?`<div class="meta">${esc(r.note)}</div>`:''}
-        ${relatedLinks(r.title+' '+(r.note||''))}</div>`).join('')+'</div>'
+    ? `<div class="col waiting-col"><h4>${T[LANG].waiting} <span class="n">${waiting.length}</span></h4>`+
+      waiting.map(w=>`<div class="kcard waiting"><div class="t">${esc(w.title)}</div>
+        ${w.member?`<div class="meta">${esc(w.member)}</div>`:''}
+        <div class="waiting-actions">
+          <button type="button" onclick="completeWaiting(${w.id})">${T[LANG].complete}</button>
+          <button type="button" onclick="openNew(${w.id},this.dataset.title)" data-title="${esc(w.title)}">${T[LANG].makeTicket}</button>
+        </div></div>`).join('')+'</div>'
     : '';
   return `<div class="board${waiting.length?' with-waiting':''}">`+waitingCol+cols.map(([key,label])=>{
     const cards=list.filter(t=>periodState(t)===key);
     return `<div class="col"><h4>${label} <span class="n">${cards.length}</span></h4>`+
-      cards.map(t=>`<div class="kcard" onclick="openDetail(${t.id})" title="${esc(t.title)}"><div class="t">${esc(t.title)}</div>
-        <div class="meta">${people(t)}</div>
-        <div class="meta">${dateLabel(t)}</div></div>`).join('')+'</div>';
+      cards.map(t=>`<button type="button" class="kcard" onclick="openDetail(${t.id})" title="${esc(t.title)}"><span class="t">${esc(t.title)}</span>
+        <span class="meta">${people(t)}</span>
+        <span class="meta">${dateLabel(t)}</span></button>`).join('')+'</div>';
   }).join('')+'</div>';
 }
+async function completeWaiting(id){
+  if(!canEdit()){alert(T[LANG].loginToEdit);return;}
+  try{await apiPost('/api/waiting/'+id+'/complete',{});await reloadData();}
+  catch(e){alert(T[LANG].failed+': '+e.message);}
+}
 function workload(){
-  const counts=new Map();
-  for(const t of DATA.tickets.filter(x=>x.status!=='done')){
-    const names=t.assignees.length?t.assignees.map(a=>a.member):[T[LANG].unassigned];
-    for(const n of names){
-      const c=counts.get(n)||{n:0,late:0}; c.n++;
-      if(periodState(t)==='overdue') c.late++;
-      counts.set(n,c);
+  // Assigned (agreed) and assignment-pending are separate numbers, so
+  // "N assigned, M of them overdue, and K more being asked of them"
+  // is visible at a glance. Pending includes pending assignments and
+  // assignment-pending items addressed to that person.
+  const t=T[LANG], rows=new Map();
+  const entry=(key,name,id)=>{if(!rows.has(key))rows.set(key,{name,id,assigned:0,late:0,pending:0});return rows.get(key);};
+  for(const x of DATA.tickets.filter(v=>v.status!=='done')){
+    if(!x.assignees.length){
+      const e=entry('unassigned',t.unassigned,''); e.assigned++;
+      if(periodState(x)==='overdue') e.late++;
+      continue;
+    }
+    for(const a of x.assignees){
+      const e=entry(a.discord_id?String(a.discord_id):'name:'+a.member,a.member,a.discord_id||'');
+      if(a.pending) e.pending++;
+      else {e.assigned++; if(periodState(x)==='overdue') e.late++;}
     }
   }
-  const rows=[...counts.entries()].sort((a,b)=>b[1].n-a[1].n);
-  if(!rows.length) return `<p class="muted">${T[LANG].none}</p>`;
-  const max=Math.max(...rows.map(([,c])=>c.n));
-  return rows.map(([name,c])=>`<div class="load-row"><div>${name===T[LANG].unassigned?`<button class="linklike muted" onclick="setFilter('unassigned');goPage('board')">${esc(name)}</button>`:personLink(name)}</div>
-    <div class="load-track"><div class="load-bar" style="width:${c.n/max*100}%"></div>${c.late?`<div class="load-late" style="left:${(c.n-c.late)/max*100}%;width:${c.late/max*100}%"></div>`:''}</div>
-    <div>${c.n}${T[LANG].items}${c.late?` <span class="overdue">/${c.late}</span>`:''}</div></div>`).join('');
+  for(const w of DATA.waiting||[]){
+    if(w.discord_id) entry(String(w.discord_id),w.member||'',String(w.discord_id)).pending++;
+    else if(w.member&&!w.member.includes(' / ')) entry('name:'+w.member,w.member,'').pending++;
+  }
+  const list=[...rows.values()].filter(e=>e.assigned||e.pending)
+    .sort((a,b)=>(b.assigned+b.pending)-(a.assigned+a.pending)||b.late-a.late);
+  if(!list.length) return `<p class="muted">${t.none}</p>`;
+  const max=Math.max(...list.map(e=>e.assigned+e.pending),1);
+  return list.map(e=>{
+    const nameHtml=e.name===t.unassigned
+      ? `<button class="linklike muted" onclick="setFilter('unassigned');goPage('board')">${esc(e.name)}</button>`
+      : personLink(e.name,e.id);
+    const label=`${t.assigned} ${e.assigned}${t.items}`
+      +(e.late?` <span class="overdue">(${t.overdue} ${e.late}${t.items})</span>`:'')
+      +(e.pending?` ＋${t.pendingPlus} ${e.pending}${t.items}`:'');
+    return `<div class="load-row"><div>${nameHtml}</div>
+    <div class="load-track"><div class="load-bar" style="width:${(e.assigned-e.late)/max*100}%"></div>${e.late?`<div class="load-late" style="left:${(e.assigned-e.late)/max*100}%;width:${e.late/max*100}%"></div>`:''}${e.pending?`<div class="load-pending" style="left:${e.assigned/max*100}%;width:${e.pending/max*100}%"></div>`:''}</div>
+    <div>${label}</div></div>`;
+  }).join('');
 }
 function timeline(list){
   const dated=list.filter(t=>t.end_date&&t.status!=='done')
     .sort((a,b)=>a.end_date<b.end_date?-1:1);
   if(!dated.length&&!DATA.milestones.length) return `<p class="muted">${T[LANG].none}</p>`;
   const shift=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toLocaleDateString('sv-SE');};
-  const min=shift(today(),-7), max=shift(today(),45);
+  const min=shift(today(),-7+TL_OFFSET), max=shift(today(),45+TL_OFFSET);
   const pos=d=>Math.min(100,Math.max(0,(new Date(d)-new Date(min))/(new Date(max)-new Date(min))*100));
   const todayLine=`<div class="g-today" style="left:${pos(today())}%"></div>`;
   const ticks=[0,.25,.5,.75,1].map(f=>{
@@ -199,15 +228,22 @@ function timeline(list){
       if(end<min) style=`left:0;width:14px`;
     }
     return `<div class="g-row"><div><button class="linklike" onclick="openDetail(${t.id})">${esc(t.title)}</button></div>
-     <div class="g-track">${todayLine}<div class="${cls}" title="${esc(t.title)} ${label}" onclick="openDetail(${t.id})" style="${style}"></div></div>
+     <div class="g-track">${todayLine}<button type="button" class="${cls}" title="${esc(t.title)} ${label}" onclick="openDetail(${t.id})" style="${style}"></button></div>
      <div class="g-dates ${late?'overdue':''}">${label}</div></div>`;
   };
-  return `<div class="gantt"><p class="sub">${esc(min)} 〜 ${esc(max)}（${T[LANG].today}＝赤線、◆＝${T[LANG].milestone}）</p>
+  const nodate=list.filter(t=>!t.end_date&&t.status!=='done');
+  return `<div class="gantt"><p class="sub">${esc(min)} 〜 ${esc(max)}（${T[LANG].today}＝赤線、◆＝${T[LANG].milestone}）
+   <button class="linklike" onclick="TL_OFFSET-=30;render()">← ${T[LANG].prev}</button>
+   <button class="linklike" onclick="TL_OFFSET=0;render()">${T[LANG].backToday}</button>
+   <button class="linklike" onclick="TL_OFFSET+=30;render()">${T[LANG].nextWin} →</button></p>
    <div class="axis"><div></div><div class="ticks">${ticks}</div><div></div></div>`+
    dated.map(bar).join('')+
    DATA.milestones.filter(m=>m.date>=min&&m.date<=max).map(m=>`<div class="g-row"><div><button class="linklike" onclick="goProject('${esc(m.project_id)}')">◆ ${esc(m.name)}</button></div>
-     <div class="g-track">${todayLine}<div class="g-ms clickable" title="${esc(m.name)} ${esc(m.date)}" onclick="goProject('${esc(m.project_id)}')" style="left:${pos(m.date)}%"></div></div>
-     <div class="g-dates">${esc(m.date.slice(5))}</div></div>`).join('')+'</div>';
+     <div class="g-track">${todayLine}<button type="button" class="g-ms clickable" title="${esc(m.name)} ${esc(m.date)}" onclick="goProject('${esc(m.project_id)}')" style="left:${pos(m.date)}%"></button></div>
+     <div class="g-dates">${esc(m.date.slice(5))}</div></div>`).join('')
+   +(nodate.length?`<h3>${T[LANG].unknown} <span class="muted">${nodate.length}${T[LANG].items}</span></h3>`
+     +nodate.map(ticketRow).join(''):'')
+   +'</div>';
 }
 
 // ---- Sidebar: ticket detail / edit ----
@@ -234,14 +270,18 @@ async function reloadData(){
   render();
 }
 function assigneeOptions(selectedIds){
-  const roster=(DATA.member_roster||[]).filter(e=>e.discord_id);
+  const seen=new Set(), roster=[];
+  for(const e of DATA.member_roster||[]){
+    if(!e.discord_id||seen.has(String(e.discord_id))) continue;
+    seen.add(String(e.discord_id)); roster.push(e);
+  }
   return roster.map(e=>`<option value="${esc(e.discord_id)}"${selectedIds.includes(String(e.discord_id))?' selected':''}>${esc(e.name)}</option>`).join('');
 }
-function ticketForm(t){
+function ticketForm(t,waitingId){
   const x=T[LANG], isNew=!t;
   t=t||{title:'',start_date:today(),end_date:'',status:'todo',description:'',assignees:[]};
   const sel=(t.assignees||[]).map(a=>String(a.discord_id||'')).filter(Boolean);
-  return `<form id="ticketForm" class="tform">
+  return `<form id="ticketForm" class="tform" data-waiting="${waitingId||''}">
     <label>${x.title}<input name="title" required maxlength="1250" value="${esc(t.title)}"></label>
     <label>${x.status}<select name="status">
       ${[['todo',x.stTodo],['in_progress',x.stDoing],['done',x.stDone]]
@@ -264,8 +304,10 @@ function ticketForm(t){
 }
 function openDrawer(html){
   const d=$('#drawer');
+  LAST_FOCUS=document.activeElement;
   d.innerHTML=`<button class="drawer-close" onclick="closeDetail()" aria-label="${T[LANG].close}">×</button>`+html;
   d.classList.add('open'); $('#scrim').classList.add('open');
+  const close=d.querySelector('.drawer-close'); if(close) close.focus();
 }
 function openDetail(id){
   const t=DATA.tickets.find(x=>x.id===id);
@@ -278,18 +320,20 @@ function openDetail(id){
   const f=$('#ticketForm');
   f.onsubmit=async ev=>{ev.preventDefault();await saveTicket(id,f);};
 }
-function openNew(){
-  openDrawer(`<div class="detail-head"><h2>${T[LANG].newTicket}</h2></div>`+ticketForm(null));
+function openNew(waitingId,title){
+  openDrawer(`<div class="detail-head"><h2>${T[LANG].newTicket}</h2></div>`
+    +ticketForm(title?{title,start_date:today(),end_date:'',status:'todo',description:'',assignees:[]}:null,waitingId));
   const f=$('#ticketForm');
   f.onsubmit=async ev=>{ev.preventDefault();await saveTicket(null,f);};
 }
-function closeDetail(){$('#drawer').classList.remove('open');$('#scrim').classList.remove('open');}
+function closeDetail(){$('#drawer').classList.remove('open');$('#scrim').classList.remove('open');if(LAST_FOCUS&&LAST_FOCUS.focus)LAST_FOCUS.focus();}
 async function saveTicket(id,f){
   const fd=new FormData(f);
   const payload={title:fd.get('title'),status:fd.get('status'),
     start_date:fd.get('start_date')||null,end_date:fd.get('end_date')||null,
     description:fd.get('description')||'',
     assignee_ids:fd.getAll('assignees')};
+  if(f.dataset.waiting) payload.waiting_id=Number(f.dataset.waiting);
   const out=$('#formResult');
   try{
     if(id==null) await apiPost('/api/tickets',payload);
@@ -308,12 +352,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail();});
 
 // Discord login: API identifies the visitor from the session cookie.
 function renderAuth(){
-  const t=T[LANG], box=$('#authBox'), vt=$('#viewToggle');
-  $('#viewMine').textContent=t.mine; $('#viewAll').textContent=t.allView;
-  $('#viewMine').className=VIEW==='mine'?'on':''; $('#viewAll').className=VIEW==='all'?'on':'';
-  if(!AUTH||!AUTH.login_enabled){box.innerHTML='';vt.style.display='none';return;}
+  const t=T[LANG], box=$('#authBox');
+  if(!AUTH||!AUTH.login_enabled){box.innerHTML='';return;}
   if(!AUTH.authenticated){
-    vt.style.display='none';
     const circle=params.get('circle');
     const url=API_BASE+'/auth/login?circle='+encodeURIComponent(circle||'')
       +'&return_to='+encodeURIComponent(location.href);
@@ -321,19 +362,12 @@ function renderAuth(){
     return;
   }
   const u=AUTH.user||{};
-  const name=AUTH.member_name||u.global_name||u.username||'';
-  box.innerHTML=`${u.avatar_url?`<img src="${esc(u.avatar_url)}" alt="">`:''}<span>${esc(name)}</span>`
+  box.innerHTML=`${u.avatar_url?`<img src="${esc(u.avatar_url)}" alt="">`:''}<span>${esc(meName())}</span>`
     +`<button class="logout" onclick="logout()">${t.logout}</button>`;
-  vt.style.display='none';
 }
 async function logout(){
   try{await fetch(API_BASE+'/auth/logout',{method:'POST',credentials:'include'});}catch(e){}
   location.reload();
-}
-function setView(v){
-  VIEW=v;
-  MEMBER=(v==='mine'&&AUTH&&AUTH.member_name)?AUTH.member_name:'';
-  render();
 }
 function loginBanner(){
   if(AUTH&&AUTH.authenticated) return '';
@@ -344,34 +378,23 @@ function loginBanner(){
   return `<section class="loginbar"><span>${t.loginHint}</span> ${btn}</section>`;
 }
 function membersCard(){
-  const t=T[LANG], roster=DATA.member_roster||DATA.members.map(n=>({name:n}));
+  const t=T[LANG], roster=DATA.member_roster||[];
   if(!roster.length) return '';
-  const me=AUTH&&AUTH.member_name;
+  const active=new Set(), activeNames=new Set();
+  for(const x of DATA.tickets.filter(v=>v.status!=='done'))
+    for(const a of x.assignees){
+      if(a.discord_id) active.add(String(a.discord_id)); else activeNames.add(a.member);
+    }
+  const isActive=e=>(e.discord_id&&active.has(String(e.discord_id)))||activeNames.has(e.name);
+  const main=roster.filter(isActive), rest=roster.filter(e=>!isActive(e));
+  const line=list=>'<p class="memberline">'
+    +list.map(e=>personLink(e.name,e.discord_id)
+      +(meId()&&String(e.discord_id||'')===meId()?` <span class="muted">(${t.you})</span>`:''))
+      .join('<span class="sep">/</span>')+'</p>';
   return `<section class="card" id="members"><h2>${t.members}</h2>`
-    +'<p class="memberline">'
-    +roster.map(e=>personLink(e.name)+(me&&e.name===me?` <span class="muted">(${t.you})</span>`:'')).join('<span class="sep">/</span>')
-    +'</p></section>';
-}
-const waitingList=()=>DATA.reminders.filter(r=>['request_unanswered','opinion_not_obtained'].includes(r.state));
-function personalCard(){
-  if(VIEW!=='mine'||!AUTH||!AUTH.member_name) return '';
-  const t=T[LANG], me=AUTH.member_name;
-  const myTickets=DATA.tickets.filter(x=>x.assignees.some(a=>a.member===me))
-    .sort((a,b)=>(a.end_date||'9999')<(b.end_date||'9999')?-1:1);
-  const next=myTickets.slice(0,3);
-  const waitingMe=waitingList().filter(r=>((r.note||'')+(r.title||'')).includes(me));
-  return `<section class="card personal" id="personal"><h2>${t.myDash}（${esc(me)}）</h2>
-    <h3>${t.next}</h3>${next.map(ticketRow).join('')||`<p class="muted">${t.none}</p>`}
-    <div class="signal">
-      <button onclick="signal('Going fine')">Going fine</button>
-      <button onclick="signal('Might be late')">Might be late</button>
-      <button onclick="signal('Stuck, need help')">Stuck, need help</button>
-    </div><p id="signalResult" class="muted"></p>
-    <h3>${t.myTickets}</h3>
-    ${myTickets.map(ticketRow).join('')||`<p class="muted">${t.none}</p>`}
-    <h3>${t.myWaiting}</h3>
-    ${waitingMe.map(r=>`<div class="row"><div><div class="t">${esc(r.title)}</div><div class="meta">${esc(r.note||'')}</div>${relatedLinks(r.title+' '+(r.note||''))}</div></div>`).join('')||`<p class="muted">${t.none}</p>`}
-  </section>`;
+    +(main.length?line(main):'')
+    +(rest.length?`<details><summary>${t.otherMembers} ${rest.length}${t.items}</summary>${line(rest)}</details>`:'')
+    +'</section>';
 }
 function filterChips(){
   const t=T[LANG];
@@ -392,26 +415,23 @@ function pageTimeline(list){
 }
 function pageWork(list){
   const t=T[LANG];
+  const open=list.filter(x=>x.status!=='done'), done=list.filter(x=>x.status==='done');
   return `${filterChips()}<section class="card" id="work"><h2>${t.work}</h2>
     ${DATA.projects.map(p=>{
-      const ts=list.filter(x=>x.project_id===p.id);
+      const ts=open.filter(x=>x.project_id===p.id);
       if(!ts.length) return '';
       return `<h3 id="project-${esc(p.id)}">${esc(p.name)} <span class="muted">${ts.length}${t.items}</span></h3>`+ts.map(ticketRow).join('');
     }).join('')||`<p class="muted">${t.none}</p>`}
+    ${done.length?`<details><summary>${t.doneFold} ${done.length}${t.items}</summary>${done.map(ticketRow).join('')}</details>`:''}
     </section>`;
 }
 function pagePeople(){
   const t=T[LANG], m=member();
-  const mine=m?DATA.tickets.filter(x=>x.assignees.some(a=>a.member===m))
-    .sort((a,b)=>(a.end_date||'9999')<(b.end_date||'9999')?-1:1).slice(0,3):[];
+  const mine=(m||MEMBER_ID)?nextTasks(MEMBER_ID,m):[];
   return `
     <section class="card next" id="next"><h2>${t.next}</h2>
-      ${m?`<p class="sub">${esc(m)} <button class="linklike" onclick="clearMember()">× ${t.clear}</button></p>`+mine.map(ticketRow).join('')+
-        `<div class="signal">
-           <button onclick="signal('Going fine')">Going fine</button>
-           <button onclick="signal('Might be late')">Might be late</button>
-           <button onclick="signal('Stuck, need help')">Stuck, need help</button>
-         </div><p id="signalResultNext" class="muted"></p>`
+      ${m||MEMBER_ID?`<p class="sub">${esc(m)} <button class="linklike" onclick="clearMember()">× ${t.clear}</button></p>`
+        +(mine.map(ticketRow).join('')||`<p class="muted">${t.none}</p>`)
         :`<p class="muted">${t.pick}</p>`}
     </section>
     <section class="card" id="load"><h2>${t.load}</h2>${workload()}</section>
@@ -420,19 +440,14 @@ function pagePeople(){
 function pageDecisions(){
   const t=T[LANG];
   return `<section class="card" id="decisions"><h2>${t.decisions}</h2>
-      ${DATA.decisions.map(d=>`<div class="row"><div><div class="t">${esc(d.title)}</div>${relatedLinks(d.title)}</div></div>`).join('')||`<p class="muted">${t.none}</p>`}
-    </section>
-    <section class="card"><h2>${t.reminders}</h2>
-      <details><summary>一覧を開く</summary>
-      ${DATA.reminders.map(r=>`<div class="row"><div><div class="t">${esc(r.title)}</div><div class="meta">${esc(r.note||'')}</div>${relatedLinks(r.title+' '+(r.note||''))}</div></div>`).join('')}
-      </details>
+      ${DATA.decisions.map(d=>`<div class="row"><div><div class="t">${esc(d.title)}</div></div></div>`).join('')||`<p class="muted">${t.none}</p>`}
     </section>`;
 }
 
 // Personal page: organise your own work. Your board (tickets assigned
 // to you, editable in the sidebar, synced with Bnder) plus personal
 // tasks kept on this device only. Separate from the circle pages.
-const personalKey=()=>'pt-personal-'+(params.get('circle')||'')+'-'+((AUTH&&AUTH.member_name)||'anon');
+const personalKey=()=>'pt-personal-'+(params.get('circle')||'')+'-'+(meId()||'anon');
 const personalTasks=()=>{try{return JSON.parse(localStorage.getItem(personalKey())||'[]')}catch(e){return[]}};
 function savePersonal(list){localStorage.setItem(personalKey(),JSON.stringify(list));render();}
 function addPersonal(ev){ev.preventDefault();const v=ev.target.task.value.trim();if(!v)return;
@@ -441,16 +456,16 @@ function togglePersonal(id){savePersonal(personalTasks().map(x=>x.id===id?{...x,
 function deletePersonal(id){savePersonal(personalTasks().filter(x=>x.id!==id));}
 function pageMine(){
   const t=T[LANG];
-  if(!AUTH||!AUTH.authenticated) return loginBanner();
-  if(!AUTH.member_name) return `<section class="card"><h2>${t.minePage}</h2><p class="muted">${t.loginHint}</p></section>`;
-  const me=AUTH.member_name;
-  const own=DATA.tickets.filter(x=>x.assignees.some(a=>a.member===me));
-  const next=own.filter(x=>x.status!=='done')
-    .sort((a,b)=>(a.end_date||'9999')<(b.end_date||'9999')?-1:1).slice(0,3);
-  const waitingMe=waitingList().filter(r=>((r.note||'')+(r.title||'')).includes(me));
+  if(!AUTH||!AUTH.authenticated||!meId()) return loginBanner();
+  const id=meId(), me=meName();
+  const own=DATA.tickets.filter(x=>ticketFor(x,id,me));
+  const next=nextTasks(id,me);
+  const pending=own.filter(x=>x.status!=='done'&&pendingFor(x,id,me)).length
+    +(DATA.waiting||[]).filter(w=>String(w.discord_id||'')===id).length;
   const mine=personalTasks();
   return `<section class="card personal"><h2>${t.myDash}（${esc(me)}）</h2>
     <h3>${t.next}</h3>${next.map(ticketRow).join('')||`<p class="muted">${t.none}</p>`}
+    ${pending?`<p class="sub">＋${t.waiting} ${pending}${t.items}</p>`:''}
     <div class="signal">
       <button onclick="signal('Going fine')">Going fine</button>
       <button onclick="signal('Might be late')">Might be late</button>
@@ -477,14 +492,18 @@ function render(){
   renderAuth();
   const pages=[['board',t.board],['timeline',t.timeline],['work',t.work],['people',t.people],['decisions',t.decisions],['mine',t.minePage]];
   const body={board:pageBoard,timeline:pageTimeline,work:pageWork,people:pagePeople,decisions:pageDecisions,mine:pageMine}[PAGE](list);
+  const filtering=(FILTER!=='all'||MEMBER||MEMBER_ID)
+    ? `<p class="filterbar">${t.filtering}: ${esc([FILTER!=='all'?FILTER:'',MEMBER].filter(Boolean).join(' / '))}
+       <button class="linklike" onclick="clearFilter()">× ${t.clearFilter}</button></p>` : '';
   $('#app').innerHTML=`
   <nav class="pagenav">${pages.map(([id,label])=>`<button class="${PAGE===id?'on':''}" onclick="goPage('${id}')">${label}</button>`).join('')}
   ${canEdit()?`<button class="newticket" onclick="openNew()">＋ ${t.newTicket}</button>`:''}</nav>
+  ${filtering}
   ${body}`;
 }
 async function signal(s){
   const circle=params.get('circle');
-  await fetch(API_BASE+'/api/signal?circle='+encodeURIComponent(circle),{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({member:member()||(AUTH&&AUTH.member_name)||'',signal:s})});
+  await fetch(API_BASE+'/api/signal?circle='+encodeURIComponent(circle),{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({signal:s})});
   document.querySelectorAll('#signalResult,#signalResultNext').forEach(el=>el.textContent=T[LANG].signalSent+': '+s);
 }
 window.addEventListener('hashchange',()=>{
@@ -504,8 +523,6 @@ window.addEventListener('hashchange',()=>{
     $('#app').innerHTML='<div class="card"><h2>読み込めませんでした</h2><p class="muted">サークルIDと通信を確認してください。</p></div>';return;
   }
   AUTH=DATA.auth||null;
-  $('#viewMine').onclick=()=>setView('mine');
-  $('#viewAll').onclick=()=>setView('all');
   // Board (whole circle) is what you see first; personal page is separate.
   $('#langBtn').onclick=()=>{LANG=LANG==='ja'?'en':'ja';
     const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u);render();};

@@ -10,7 +10,7 @@
    Serif display for headings, grotesque sans for UI, monospace for
    dates and counts. Colour means something or it is not used. */
 :root{
-  --paper:#faf8f3; --ink:#1b1815; --muted:#7a7268; --rule:#ddd5c7;
+  --paper:#faf8f3; --ink:#1b1815; --muted:#655c4f; --rule:#ddd5c7;
   --accent:#bc3a24; --indigo:#2e4057;
   --serif:"Hiragino Mincho ProN","Yu Mincho",YuMincho,Georgia,serif;
   --sans:"Avenir Next","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
@@ -65,7 +65,7 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .g-row{display:grid;grid-template-columns:210px minmax(260px,1fr) 128px;gap:12px;
   align-items:center;margin:5px 0;font-size:13px}
 .g-track{position:relative;height:18px;border-bottom:1px solid #ece5d8}
-.g-bar{position:absolute;height:12px;top:3px;background:var(--indigo);cursor:pointer}
+.g-bar{position:absolute;height:12px;top:3px;background:var(--indigo);cursor:pointer;border:none;padding:0}
 .g-bar::before,.g-bar::after{content:"";position:absolute;top:-2px;width:2px;height:16px;background:inherit}
 .g-bar::before{left:0}.g-bar::after{right:0}
 .g-bar.open{background:linear-gradient(to right,transparent,var(--indigo))}
@@ -75,7 +75,7 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .g-bar:hover{background:var(--ink)}
 .g-bar.late{background:var(--accent)}
 .g-elapsed{position:absolute;height:9px;background:rgba(0,0,0,.3)}
-.g-ms{position:absolute;width:9px;height:9px;background:var(--paper);
+.g-ms{position:absolute;width:9px;height:9px;background:var(--paper);padding:0;
   border:1.5px solid var(--ink);transform:rotate(45deg);top:2px;cursor:pointer}
 .g-today{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:var(--accent)}
 .axis{display:grid;grid-template-columns:210px minmax(260px,1fr) 128px;gap:12px;
@@ -107,18 +107,28 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .col h4{margin:0 0 4px;font-size:12px;letter-spacing:.08em;
   border-bottom:2px solid var(--ink);padding-bottom:6px}
 .col h4 .n{font-family:var(--mono);font-weight:400;color:var(--muted)}
-.kcard{border-bottom:1px solid #ece5d8;padding:8px 0;cursor:pointer;font-size:13px}
+.kcard{display:block;width:100%;text-align:left;font:inherit;background:none;border:none;
+  border-bottom:1px solid #ece5d8;padding:8px 0;cursor:pointer;font-size:13px;color:var(--ink)}
 .kcard:hover{background:#f3eee3}
-.kcard.waiting{cursor:default}
+.kcard .t{font-weight:600;display:block}
+.kcard .meta{color:var(--muted);font-size:12px;margin-top:2px;display:block}
+.col.waiting-col h4{border-bottom-style:dashed}
+.kcard.waiting{cursor:default;border-left:3px dashed #c98a1b;padding-left:10px}
 .kcard.waiting:hover{background:none}
-.kcard .t{font-weight:600}
-.kcard .meta{color:var(--muted);font-size:12px;margin-top:2px}
-.load-row{display:grid;grid-template-columns:104px 1fr 52px;gap:10px;
+.waiting-actions{display:flex;gap:8px;margin-top:7px}
+.waiting-actions button{font:inherit;font-size:12.5px;background:transparent;color:var(--ink);
+  border:1px solid var(--ink);border-radius:0;padding:4px 10px;cursor:pointer}
+.waiting-actions button:hover{background:var(--ink);color:var(--paper)}
+.filterbar{font-size:13px;color:var(--muted);margin:10px 0 0}
+.filterbar .linklike{color:var(--accent);font-weight:700}
+.load-row{display:grid;grid-template-columns:104px 1fr minmax(180px,auto);gap:10px;
   align-items:center;margin:7px 0;font-size:13px}
 .load-row>div:last-child{font-family:var(--mono);font-size:12px;text-align:right}
 .load-track{height:6px;background:#ece5d8;position:relative}
 .load-bar{position:absolute;left:0;top:0;bottom:0;background:var(--indigo)}
 .load-late{position:absolute;top:0;bottom:0;background:var(--accent)}
+.load-pending{position:absolute;top:0;bottom:0;
+  background:repeating-linear-gradient(45deg,#c98a1b 0 3px,transparent 3px 7px)}
 .clickable{cursor:pointer}
 .linklike{background:none;border:none;padding:0;font:inherit;color:inherit;
   cursor:pointer;text-align:left}
@@ -145,10 +155,6 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600;font-size:13.5px}
 #authBox button.logout{font:inherit;background:none;border:none;cursor:pointer;
   color:var(--muted);padding:0}
 #authBox button.logout:hover{color:var(--ink);text-decoration:underline}
-#viewToggle button{font:inherit;font-size:13px;background:none;border:none;
-  cursor:pointer;color:var(--muted);padding:0 0 3px;margin-right:14px;
-  border-bottom:2px solid transparent}
-#viewToggle button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
 a.loginbtn{display:inline-block;color:var(--paper);background:var(--indigo);
   padding:9px 18px;text-decoration:none;font-weight:600}
 a.loginbtn:hover{background:var(--ink)}
@@ -210,15 +216,20 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
 .personal-add button:hover{background:var(--ink);color:var(--paper)}
 .priority li.done-task label{color:var(--muted);text-decoration:line-through}
 .pagenav button:last-child{margin-left:auto}
+@media(max-width:640px){
+  .board,.board.with-waiting{grid-template-columns:1fr;gap:18px;overflow-x:visible}
+  .g-row,.axis{grid-template-columns:104px minmax(120px,1fr) 76px;gap:8px}
+  .load-row{grid-template-columns:84px 1fr;grid-template-rows:auto auto}
+  .load-row>div:last-child{grid-column:2;text-align:left}
+  header{padding:12px 14px 8px} main{padding:8px 14px 48px}
+  .priority{position:static}
+}
 </style></head><body>
 <header><h1>project-tracker</h1><span class="circle" id="circleName"></span>
 <button id="langBtn" type="button" title="Language / 言語" aria-label="Language / 言語"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg><span id="langLabel">English</span></button>
-<span id="viewToggle" style="display:none">
-<button id="viewMine" type="button">本人</button><button id="viewAll" type="button">全体</button>
-</span>
 <span id="authBox"></span>
 </header>
 <main id="app">読み込み中…</main>
-<div id="scrim" onclick="closeDetail()"></div><aside id="drawer" aria-label="ticket"></aside>
+<div id="scrim" onclick="closeDetail()"></div><aside id="drawer" role="dialog" aria-modal="true" aria-label="ticket"></aside>
 <script src="app.js"></script>
 </body></html>
