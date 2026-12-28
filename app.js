@@ -69,7 +69,7 @@ const $=s=>document.querySelector(s);
 // is allowed; handler code keeps its `this` and `event`, and
 // returning false still prevents the default action.
 const INLINE_EVENTS=['click','keydown','change','input','submit','pointerdown',
-  'dragstart','dragover','dragleave','drop','dragend','dragenter'];
+  'dragstart','dragover','dragleave','drop','dragend','dragenter','scroll'];
 function convertInlineHandlers(root){
   if(!root||root.nodeType!==1) return;
   for(const el of [root,...root.querySelectorAll('*')]){
@@ -96,7 +96,7 @@ new MutationObserver(muts=>{
 let DATA=null, LANG=params.get('lang')==='en'?'en':'ja', FILTER='all', SECTION_FILTER='', PROJECT_FILTER='', AUTH=null, MEMBER='', MEMBER_ID='', LAST_FOCUS=null;
 // Timeline scale: unit (all/year/month/week/day) and the
 // window's first day (null = the unit's default around today).
-let TL_UNIT='week', TL_START=null, TL_VIEW=null;
+let TL_UNIT='week', TL_START=null, TL_VIEW=null, TL_SCROLL_LEFT=0;
 const TEAM_PAGES=['board','waiting','timeline','work','people','decisions'];
 const MINE_PAGES=['board','waiting','timeline','work'];
 // Legacy hashes (#board, #mine, #waiting, ...) land on the
@@ -747,13 +747,14 @@ function tlSetUnit(unit){
   if(unit!=='all'&&TL_VIEW)
     TL_START=dstr(Math.round(TL_VIEW.min+TL_VIEW.days/2
       -TL_UNITS[unit].days/2));
-  TL_UNIT=unit; render();
+  TL_UNIT=unit; TL_SCROLL_LEFT=0; render();
 }
 function tlShift(dir){
   if(TL_UNIT==='all'||!TL_VIEW) return;
-  TL_START=dstr(TL_VIEW.min+dir*TL_UNITS[TL_UNIT].step); render();
+  TL_START=dstr(TL_VIEW.min+dir*TL_UNITS[TL_UNIT].step);
+  TL_SCROLL_LEFT=0; render();
 }
-function tlToday(){TL_START=null;render();}
+function tlToday(){TL_START=null;TL_SCROLL_LEFT=0;render();}
 // Axis ticks at the unit's grain: days, Mondays, month starts,
 // or year starts when the whole span is years long.
 function tlTicks(min,days){
@@ -912,6 +913,50 @@ function tlMsDown(ev,id){
     await reloadData();
   });
 }
+// Horizontal scrolling: the chart canvas is wider than the
+// viewport (except 全体, which fits the whole span), so it
+// scrolls sideways with the scrollbar / trackpad / shift+wheel.
+// Dragging an empty part of the chart pans that scroll position
+// (mouse/pen; touch keeps the native scroll gesture). Bars,
+// milestones and buttons keep their own drag/click, and a pan
+// that travelled suppresses the click it ends on (e.g. adding a
+// milestone on its line).
+function tlScrollSave(el){TL_SCROLL_LEFT=el.scrollLeft;}
+function tlPanDown(ev){
+  if(ev.button!==undefined&&ev.button>0) return;
+  if(ev.pointerType==='touch') return;
+  if(ev.target.closest('button,a,input,select,textarea')) return;
+  const sc=ev.currentTarget;
+  if(sc.scrollWidth<=sc.clientWidth) return;
+  const x0=ev.clientX, left0=sc.scrollLeft;
+  let panning=false;
+  const rows=[...sc.querySelectorAll('.g-row[draggable="true"]')];
+  rows.forEach(r=>{r.draggable=false;});
+  const move=e2=>{
+    const dx=e2.clientX-x0;
+    if(!panning&&Math.abs(dx)<4) return;
+    if(!panning){panning=true;hideTip();
+      sc.classList.add('tl-panning');
+      document.body.classList.add('tl-dragging-body');}
+    sc.scrollLeft=left0-dx;
+  };
+  const finish=()=>{
+    removeEventListener('pointermove',move);
+    removeEventListener('pointerup',finish);
+    removeEventListener('pointercancel',finish);
+    rows.forEach(r=>{r.draggable=true;});
+    sc.classList.remove('tl-panning');
+    document.body.classList.remove('tl-dragging-body');
+    TL_SCROLL_LEFT=sc.scrollLeft;
+    if(panning){
+      TL_SUPPRESS=true;
+      setTimeout(()=>{TL_SUPPRESS=false;},350);
+    }
+  };
+  addEventListener('pointermove',move);
+  addEventListener('pointerup',finish);
+  addEventListener('pointercancel',finish);
+}
 function timeline(list,showMilestones){
   const t=T[LANG];
   const dated=treeOrder(list.filter(x=>x.end_date&&x.status!=='done')
@@ -945,7 +990,7 @@ function timeline(list,showMilestones){
         +'<span class="g-handle g-handle-r" data-edge="end"></span>'
       :'';
     const depth=depthOf(x);
-    return `<div class="g-row"${dragAttrs(x.id)}><div style="padding-left:${depth*16}px">${depth?'↳ ':''}<button class="linklike" onclick="openDetail(${x.id})">${esc(titleOf(x))}</button>${childrenLabel(x)?' '+childrenLabel(x):''}</div>
+    return `<div class="g-row"${dragAttrs(x.id)}><div class="g-name" style="padding-left:${depth*16}px">${depth?'↳ ':''}<button class="linklike" onclick="openDetail(${x.id})">${esc(titleOf(x))}</button>${childrenLabel(x)?' '+childrenLabel(x):''}</div>
      <div class="g-track">${todayLine}<button type="button" class="${cls}" aria-label="${esc(titleOf(x))} ${label}" data-tip="${esc(titleOf(x))} ${label}" onpointerdown="tlBarDown(event,${x.id})" onclick="tlBarClick(event,${x.id})" style="${tlBarStyle(start,end)}">${handles}</button></div>
      <div class="g-dates ${late?'overdue':''}">${label}</div></div>`;
   };
@@ -979,15 +1024,19 @@ function timeline(list,showMilestones){
     `<span class="g-ms-guide" data-guide="${m.id}" style="left:${gridLeft(posN(dnum(m.date)))}"></span>`).join('');
   const unitBtn=(u,label)=>`<button type="button" class="btn-small${TL_UNIT===u?' on':''}" aria-pressed="${TL_UNIT===u}" onclick="tlSetUnit('${u}')">${label}</button>`;
   const navDis=TL_UNIT==='all'?' disabled':'';
+  // Canvas wider than the viewport so the chart scrolls
+  // sideways; 全体 fits the whole span, so it stays 100%.
+  const tlW={all:100,year:160,month:180,week:200,day:220}[TL_UNIT];
   return `<div class="gantt"><div class="tl-head"><span class="tl-range">${dstr(min)} 〜 ${dstr(max-1)}</span>
    <span class="tl-units" role="group" aria-label="${esc(t.timeline)}">${unitBtn('all',t.tlAll)}${unitBtn('year',t.tlYear)}${unitBtn('month',t.tlMonth)}${unitBtn('week',t.tlWeek)}${unitBtn('day',t.tlDay)}</span>
    <span class="tl-nav"><button type="button" class="btn-small" onclick="tlShift(-1)"${navDis}>← ${t.prev}</button>
    <button type="button" class="btn-small" onclick="tlToday()"${navDis}>${t.backToday}</button>
    <button type="button" class="btn-small" onclick="tlShift(1)"${navDis}>${t.nextWin} →</button></span></div>
-   <div class="axis"><div></div><div class="ticks${ticks.length>10?' ticks-dense':''}">${ticks.map(tk=>`<span style="left:${posN(tk.n)}%">${esc(tk.label)}</span>`).join('')}</div><div></div></div>
+   <div class="tl-scroll" onpointerdown="tlPanDown(event)" onscroll="tlScrollSave(this)"><div class="tl-canvas" style="width:${tlW}%">
+   <div class="axis"><div class="g-name"></div><div class="ticks${ticks.length>10?' ticks-dense':''}">${ticks.map(tk=>`<span style="left:${posN(tk.n)}%">${esc(tk.label)}</span>`).join('')}</div><div class="g-dates"></div></div>
    <div class="g-body">${grid}${guides}`+
    msRows+
-   dated.map(bar).join('')+'</div>'
+   dated.map(bar).join('')+'</div></div></div>'
    +(nodate.length?`<h3>${t.unknown} <span class="muted">${nodate.length}${t.items}</span></h3>`
      +nodate.map(ticketRow).join(''):'')
    +'</div>';
@@ -1101,6 +1150,7 @@ async function confirmDiscard(){
 // Clicking a project's milestone line: the date at the click
 // position becomes the new milestone's initial date.
 function milestoneLineClick(ev,projectId,min,max){
+  if(TL_SUPPRESS){TL_SUPPRESS=false;return;}
   if(!canEdit()){alert(T[LANG].loginToEdit);return;}
   const rect=ev.currentTarget.getBoundingClientRect();
   const f=Math.min(1,Math.max(0,(ev.clientX-rect.left)/rect.width));
@@ -1531,54 +1581,116 @@ async function openNewChild(parentId){
   const titleInput=f.querySelector('input[name="title"]');
   if(titleInput) titleInput.focus({preventScroll:true});
 }
-// Help is per page, not one big list (2026-12-28 user
-// instruction): each page heading carries its own ? ヘルプ button,
-// opening that page's explanation with a GIF of the operation.
-// The GIFs live in help/<page>.gif next to this file and load
+// Help is per menu (2026-12-28 user instruction): each menu
+// heading carries its own ? ヘルプ button, opening that menu's
+// explanation with one operation GIF per thing you can do
+// (help/<item>.gif, generated by deploy/make-help-gifs.py,
+// which also generates the PAGE_HELP table below). GIFs load
 // only when the popup opens.
 const helpBtn=page=>`<button type="button" class="page-help" onclick="openHelp('${page}')" aria-label="${esc(T[LANG].help)}"><span class="help-q" aria-hidden="true">?</span>${T[LANG].help}</button>`;
 const PAGE_HELP={
- board:{
-  ja:{body:'未着手／進行中／完了のステータス列で、いまの立ち位置が見えます。遅れや期限不明はカードの表示と絞り込みで分かります。「自分の作業」では自分の担当だけが出ます。',
-      steps:['カードをクリックすると、ポップアップでチケットを見て編集できます。','プロジェクトのドロップダウンで、そのプロジェクトの作業だけに絞れます（チームの状態・自分の作業とも）。','セクションのドロップダウンで、そのセクションの作業だけに絞れます。チケットのセクションはポップアップで設定します。','メンバーのドロップダウンで、その人の担当だけに絞れます。担当者の名前をクリックしても、同じドロップダウンが設定されるだけです。','「フィルタをクリア」で、プロジェクト・セクション・メンバーと期間の絞り込みをまとめて解除できます。','カードの「完了」ボタンでその場で完了にできます。他のステータス変更はポップアップか列へのドラッグでできます。','チケットのプロジェクトはポップアップで設定します。プロジェクトの追加・編集もポップアップからできます。','タスクを別のタスクに重ねると子タスクになります（このアプリ上だけの設定です）。']},
-  en:{body:'To do / In progress / Done status columns show where things stand. Overdue and no due date show as card tags and filters. My Work shows only your tickets.',
-      steps:['Click a card to view and edit the ticket in a popup.','The Project dropdown narrows to that project\'s work (both Team Status and My Work).','The Section dropdown narrows to that section\'s work. A ticket\'s section is set in its popup.','The Member dropdown narrows to that person\'s assignments. Clicking an assignee\'s name only sets the same dropdown.','Clear Filters removes the project, section, member and period filters all at once.','A card\'s Done button completes it on the spot. Other status changes happen in the popup or by dragging between columns.','A ticket\'s project is set in its popup, where projects can also be added and edited.','Drop a task onto another task to make it a child (only in this app).']}},
- waiting:{
-  ja:{body:'誰かに担当をお願いしていて、返事を待っていることが並びます。ボードの状態ではなく、独立した項目です。合意が取れるまでは、その人の担当や遅れにはなりません。「自分の作業」では自分宛ての分だけが出ます。',
-      steps:['「タスクを引き受ける」で、自分が主担当になった状態でチケット作成画面が開きます。チケットが作られると、この項目は自動で完了になります。','「完了」で消せます。チケットを作るまでもないものはこれで終わらせます。']},
-  en:{body:'Things someone has been asked to take on, still awaiting their answer. This is its own item, not a board status. Until they agree, it is not their assignment or their delay. My Work shows only items addressed to you.',
-      steps:['Take This Task opens the ticket creation form with you already set as the main assignee; once the ticket is created, the item completes itself.','Done clears an item that does not need a ticket.']}},
- timeline:{
-  ja:{body:'ガントチャートで各作業の期間が見えます。マイルストーンはプロジェクトごとに1列で横並びです（◆、日付と名前のラベル付き、破線がその日付。チームの状態のみ）。期限不明の作業は下に並びます。',
-      steps:['バーをクリックすると、ポップアップでチケットを見て編集できます。バーをドラッグすると期間全体が動き、バーの左端・右端をドラッグすると開始日・終了日だけが変わります。どちらもBnderへ反映されます。','「全体」「年」「月」「週」「日」のボタンで、日付を見る単位を切り替えられます。細かく調整したいときは「日」にしてください。','マイルストーンの線をクリックすると、その上に出る小さなチップでその日付のマイルストーンを追加できます。◆をクリックすると、チップで名前と日付を編集でき、◆やそのラベルをドラッグすると日付だけが動きます。どちらもBnderへ反映されます。','「前へ」「次へ」で表示する期間をずらせます。「今日へ」で戻ります。「全体」では期間全体が常に出ます。']},
-  en:{body:'A Gantt chart of each period. Milestones sit one row per project, side by side (◆ with a date-and-name label, dashed line at its date; Team Status only). Tasks with no due date are listed below.',
-      steps:['Click a bar to view and edit the ticket in a popup. Dragging a bar moves the whole period; dragging its left or right edge changes only the start or end date. Both write through to Bnder.','The All / Year / Month / Week / Day buttons switch the scale dates are viewed at. Use Day for fine adjustments.','Click a milestone line to add a milestone at that date in the small chip that pops up above it; click a ◆ to edit its name and date in the chip, or drag the ◆ or its label to move just the date. Both write through to Bnder.','Earlier / Later shift the visible window; Today brings it back. All always shows the whole span.']}},
- work:{
-  ja:{body:'プロジェクトごとに作業が並び、親チケットの下に子チケットが字下げして続きます。完了済みは畳んであります。',
-      steps:['タイトルをクリックすると、ポップアップでチケットを見て編集できます。','子チケットの追加は、親チケットのポップアップからできます。']},
-  en:{body:'Tasks are grouped by project, with children indented under their parent. Done items are folded away.',
-      steps:['Click a title to view and edit the ticket in a popup.','Add a subtask from the parent ticket\'s popup.']}},
- people:{
-  ja:{body:'組織図はサークル名の下に代表者、その下にセクションごとにリーダーとメンバーが並びます。リーダーは1人で、複数人を上に置きたい場合はサブセクションを重ねて上下関係を作ります。リーダーがいないセクションは、セクション編集でリーダーをつけるまでリーダーを表示しません。代表者もリーダーもドラッグで交代できます。セクションの作成・編集はマネージャーロールを持つ人だけが行えます（マネージャーロールが無いサーバーではサーバー管理者が行えます）。他の人は自分の所属（複数セクション可）とセクション内での役割を設定できます。タスクの割り当て状況は、名前の横にチケットのアイコン＝担当数、丸で囲まれた！＝遅れ件数、丸で囲まれた？＝期限不明の件数、書類のアイコン＝担当依頼中の件数をそれぞれの色で出し、その横にバーを出します。期限不明は担当・担当依頼中の両方を含みます。',
-      steps:['タスクの割り当て状況の名前をクリックすると、ボード等のメンバーのドロップダウンがその人に設定されます。組織図の名前は役割の一覧を開き、そこの「ボードで見る」でその人のボードへ移ります。','組織図の欄外（図の下）の「セクションを追加」でセクションとリーダーを作れます（マネージャーのみ。マネージャーロールが無いサーバーではサーバー管理者）。セクションの箱をドラッグして動かせます。別のセクションの箱や枝へ落とすとその下に入り、セクションとその下のセクションの間に現れる帯へ落とすと真ん中に入って中間セクションになります（例：アドバイザーをBlenderとモデリング・アニメーションの間へ）。箱の左右の端へ落とすと同じ階層で並び替わります。代表者の枠やその下の帯へ落とすと代表者の直下に入り、他の最上位セクションはその下へ移ります（例：マネジメントを代表者の直下へ）。サークル名へ落とすと最上位に戻ります。','管理者向けの設定（メンバーとして数えるロール、ロールからインポート、同一人物のアカウント、共有ドライブ設定、拾うフォーラム）は「ファイル」の横の「管理者設定」タブに集まっています（管理者だけに出ます）。','「所属・役割を設定」で自分のセクションと役割を付け替えられます。','ボード等のセクションのドロップダウンで、そのセクションの作業だけに絞れます（担当者の所属ではなく、チケットに付けたセクションで判定します。チケットのポップアップで設定できます）。「自分のセクション」は自分の所属セクションの作業だけに絞ります。','ボード等の「フィルタをクリア」で、プロジェクト・セクション・メンバーと期間の絞り込みをまとめて解除できます。']},
-  en:{body:"The organization chart shows the representative under the circle name, then each section with its leader and members. A section has one leader; to put several people over a section, nest subsections so the hierarchy shows. A section with no leader shows no leader row until one is set in the section editor. Representative and leader can be changed by dragging. Only people with the Manager role create or edit sections (in a server with no Manager role, server administrators do). Everyone else sets their own membership (several sections allowed) and role in each. The Task Assignments section shows, next to each name and each in its own colour, a ticket icon with the assigned count, a circled ! with the overdue count, a circled ? with the no-due-date count, and a document icon with the assignment-pending count, with the bar beside them. No-due-date counts both assigned and assignment-pending tickets.",
-      steps:['Clicking a name in Task Assignments sets the Member dropdown on the board (and timeline / work list) to that person. A name in the organization chart opens their roles; See on board there goes to their board.','Add Section, below and outside the chart, creates a section and its leader (managers only; server administrators where there is no Manager role). Drag a section box to move it: onto another section\'s box or branch to nest under it, onto the band between a section and the sections under it to go in the middle as an intermediate section (e.g. Advisors between Blender and Modeling/Animation), onto the left or right edge of a box to reorder beside it, onto the representative box or the band under it to go directly under the representative (the other top-level sections move under it), or onto the circle name to bring it back to the top level.','Admin settings (role counted as members, import from roles, same-person accounts, shared drive settings, forum to pull from) live in the Admin Settings tab next to Files, shown to admins only.','Set section & role changes your own sections and roles.','The Section dropdown on the board filters to that section\'s work (judged by the section set on each ticket in its popup, not by assignees\' memberships). My section filters to your own sections\' work.','Clear Filters on the board removes the project, section, member and period filters all at once.']}},
- decisions:{
-  ja:{body:'設定されたフォーラムのスレッドだけが議題として並びます。会話から拾うのではなく、スレッドそのものが基準です。個人の未完了タスクにはしません。どのフォーラムから拾うかは、管理者ロールを持つ人とサーバー管理者が変更できます（管理者ロールが無いサーバーではサーバー管理者だけが変更できます）。',
-      steps:['タイトルをクリックすると、説明と画像がポップアップで出ます。','「議題を作成」でDiscordにスレッドを作れます（ログインが必要）。','「解決」「ボツとしてマーク」で振り分け、「復活させる」で進行中に戻せます。','拾うフォーラムは「ファイル」の横の「管理者設定」タブで変更できます（管理者ロールを持つ人とサーバー管理者。管理者ロールが無いサーバーではサーバー管理者だけ）。']},
-  en:{body:'Only threads from the chosen forum are topics. They are not picked out of conversation, and they are not turned into personal tasks. Holders of the admin role and server administrators can change which forum is pulled from (in a server with no admin role, only server administrators can).',
-      steps:['Click a title to see its description and image in a popup.','Create Topic makes a real Discord thread (login required).','Resolved / Mark as dropped sorts a topic; Revive brings it back to open.','The forum is changed in the Admin Settings tab next to Files (admin-role holders and server administrators; only server administrators where there is no admin role).']}},
+ board:{ja:{body:"未着手／進行中／完了のステータス列で、いまの立ち位置が見えます。遅れ・期限間近・期限不明はカードの表示と絞り込みで分かります。「自分の作業」では自分の担当だけが出ます。チケットの作成・編集はポップアップで行い、Bnderへ反映されます。"},
+  en:{body:"To do / In progress / Done status columns show where things stand. Overdue, due soon and no due date show as card tags and filters. My Work shows only your tickets. Tickets are created and edited in a popup and write through to Bnder."},items:[
+   ["board-open","カードをクリックすると、ポップアップでチケットを見て編集できます。","Click a card to view and edit the ticket in a popup."],
+   ["board-new","「+ チケットを作成」で新しいチケットを作れます。タイトル・開始日・終了日・プロジェクトが必須で、担当は未定のままでも作れます。","New Ticket creates a ticket. Title, start date, end date and project are required; the assignee may stay unassigned."],
+   ["board-complete","カードの「完了」ボタンでその場で完了にできます。","A card's Done button completes it on the spot."],
+   ["board-drag-column","カードを別の列へドラッグするとステータスが変わります。","Drag a card to another column to change its status."],
+   ["board-drag-child","タスクを別のタスクに重ねると子チケットになります（このアプリ上だけの設定です）。","Drop a task onto another task to make it a child (only in this app)."],
+   ["board-filter-dropdown","プロジェクト・セクション・メンバーのドロップダウンで絞り込めます。セクションは担当者の所属ではなく、チケットに付けたセクションで判定します。","The Project, Section and Member dropdowns narrow the list. Section is judged by the section set on each ticket, not by assignees' memberships."],
+   ["board-filter-period","期間の絞り込み（すべて・遅れあり・期間中・7日以内・期限不明・担当未定）で状態ごとに絞れます。","The period filter (All / Overdue / In period / Within 7 days / No due date / Unassigned) narrows by state."],
+   ["board-clear-filters","「フィルタをクリア」で、プロジェクト・セクション・メンバーと期間の絞り込みをまとめて解除できます。","Clear Filters removes the project, section, member and period filters all at once."],
+   ["ticket-edit-save","ポップアップでタイトル・ステータス・期間・説明を編集して保存すると、Bnderへ反映されます。必須項目が空のまま保存すると、その欄が赤くなってシェイクします。","Edit title, status, period and description in the popup and save to write through to Bnder. Saving with a required field empty turns that field red and shakes it."],
+   ["ticket-assignees","主担当は1人、副担当は「+ 副担当を追加」で複数人設定できます（このアプリ上だけの設定です）。","One main assignee, and several sub assignees via Add sub assignee (only in this app)."],
+   ["ticket-project","チケットのプロジェクトはポップアップで設定します。プロジェクトの追加・編集もポップアップからできます（追加・編集はマネージャーのみ）。","A ticket's project is set in its popup, where projects can also be added and edited (managers only)."],
+   ["ticket-section-parent","セクション（作業の種類）と親チケットもポップアップで設定できます。子チケットはセクション未設定なら親のセクションに従います。","Section and parent ticket are also set in the popup. A child with no section follows its parent's."],
+   ["ticket-subtask","子チケットの追加は、親チケットのポップアップの「+ 子チケットを追加」からできます。子チケットの一覧もそこに出ます。","Add a subtask from the parent ticket's popup, where its children are also listed."],
+   ["ticket-comment","ポップアップの下でコメントを投稿できます。コメント番号をクリックすると、そのコメントへのリンクがコピーされます。","Post comments at the bottom of the popup. Clicking a comment number copies a link to that comment."],
+   ["ticket-copy-link","「リンクをコピー」で、そのチケットを直接開くリンクをコピーできます。","Copy link copies a link that opens that ticket directly."],
+   ["ticket-delete","「削除」でチケットを消せます。確認ポップアップが出て、Bnderとダッシュボードの両方から消えます。","Delete removes the ticket from both Bnder and the dashboard, after a confirmation popup."],
+   ["ticket-unsaved","保存していない変更があるままポップアップを閉じようとすると、確認が出ます。","Closing a popup with unsaved changes asks for confirmation first."],
+  ]},
+ waiting:{ja:{body:"誰かに担当をお願いしていて、返事を待っていることが並びます。ボードの状態ではなく、独立した項目です。合意が取れるまでは、その人の担当や遅れにはなりません。「自分の作業」では自分宛ての分だけが出ます。"},
+  en:{body:"Things someone has been asked to take on, still awaiting their answer. This is its own item, not a board status. Until they agree, it is not their assignment or their delay. My Work shows only items addressed to you."},items:[
+   ["waiting-take","「タスクを引き受ける」で、自分が主担当になった状態でチケット作成画面が開きます。チケットが作られると、この項目は自動で完了になります。","Take This Task opens the ticket creation form with you already set as the main assignee; once the ticket is created, the item completes itself."],
+   ["waiting-complete","「完了」で消せます。チケットを作るまでもないものはこれで終わらせます。","Done clears an item that does not need a ticket."],
+  ]},
+ timeline:{ja:{body:"ガントチャートで各作業の期間が見えます。マイルストーンはプロジェクトごとに1列で横並びです（◆、日付と名前のラベル付き、破線がその日付。チームの状態のみ）。期限不明の作業は下に並びます。"},
+  en:{body:"A Gantt chart of each period. Milestones sit one row per project, side by side (◆ with a date-and-name label, dashed line at its date; Team Status only). Tasks with no due date are listed below."},items:[
+   ["timeline-open","バーをクリックすると、ポップアップでチケットを見て編集できます。","Click a bar to view and edit the ticket in a popup."],
+   ["timeline-drag-bar","バーをドラッグすると期間全体が動きます。Bnderへ反映されます。","Dragging a bar moves the whole period and writes through to Bnder."],
+   ["timeline-drag-edge","バーの左端・右端をドラッグすると、開始日・終了日だけが変わります。","Dragging a bar's left or right edge changes only the start or end date."],
+   ["timeline-unit","「全体」「年」「月」「週」「日」のボタンで、日付を見る単位を切り替えられます。細かく調整したいときは「日」にしてください。","The All / Year / Month / Week / Day buttons switch the scale dates are viewed at. Use Day for fine adjustments."],
+   ["timeline-nav","「前へ」「次へ」で表示する期間をずらせます。「今日へ」で戻ります。「全体」では期間全体が常に出ます。","Earlier / Later shift the visible window; Today brings it back. All always shows the whole span."],
+   ["timeline-scroll","チャートは横方向にスクロールできます（「全体」以外）。名前と日付の列は固定表示です。","The chart scrolls sideways (except in All). The name and date columns stay fixed."],
+   ["timeline-pan","何もないところをドラッグしても、チャートを横に動かせます。","Dragging an empty part of the chart pans it sideways."],
+   ["timeline-milestone-add","マイルストーンの線をクリックすると、その上に出る小さなチップでその日付のマイルストーンを追加できます（チームの状態のみ）。","Click a milestone line to add a milestone at that date in the small chip above it (Team Status only)."],
+   ["timeline-milestone-edit","◆をクリックすると、チップで名前と日付を編集できます。Bnderへ反映されます。","Click a ◆ to edit its name and date in the chip. It writes through to Bnder."],
+   ["timeline-milestone-drag","◆やそのラベルをドラッグすると、マイルストーンの日付だけが動きます。","Drag a ◆ or its label to move just the milestone's date."],
+  ]},
+ work:{ja:{body:"プロジェクトごとに作業が並び、親チケットの下に子チケットが字下げして続きます。完了済みは畳んであります。「自分の作業」では、この端末だけに保存される個人タスクも使えます。"},
+  en:{body:"Tasks are grouped by project, with children indented under their parent. Done items are folded away. In My Work there are also personal tasks saved on this device only."},items:[
+   ["work-open","タイトルをクリックすると、ポップアップでチケットを見て編集できます。親の下に子が字下げして並びます。","Click a title to view and edit the ticket in a popup. Children are indented under their parent."],
+   ["work-done-fold","「完了済み」をクリックすると、完了した作業が開きます。","Click Done to unfold completed work."],
+   ["work-filter","プロジェクト・セクション・メンバーと期間の絞り込みは、ボードと同じものが使えます。","The same project, section, member and period filters as the board apply here."],
+   ["personal-add","「自分の作業」の個人タスクは、書いて「追加」で足せます。この端末だけに保存されます。","In My Work, type a personal task and add it. Personal tasks are saved on this device only."],
+   ["personal-toggle-delete","個人タスクはチェックで完了に、×で削除できます（削除は確認が出ます）。","Check a personal task to complete it, or × to delete it (with confirmation)."],
+  ]},
+ people:{ja:{body:"組織図はサークル名の下に代表者、その下にセクションごとにリーダーとメンバーが並びます。リーダーは1人で、複数人を上に置きたい場合はサブセクションを重ねます。タスクの割り当て状況では、担当数・遅れ・期限不明・担当依頼中の件数が名前の横に出ます。"},
+  en:{body:"The organization chart shows the representative under the circle name, then each section with its leader and members. A section has one leader; nest subsections to put several people over a section. Task Assignments shows assigned, overdue, no-due-date and assignment-pending counts next to each name."},items:[
+   ["people-roles","組織図の名前をクリックすると、その人の所属セクションと役割の一覧が開きます。そこの「ボードで見る」でその人のボードへ移ります。","Clicking a name in the organization chart opens their sections and roles; See on board there goes to their board."],
+   ["people-load-filter","タスクの割り当て状況の名前をクリックすると、ボード等のメンバーのドロップダウンがその人に設定されます。","Clicking a name in Task Assignments sets the Member dropdown on the board (and timeline / work list) to that person."],
+   ["people-add-section","組織図の欄外（図の下）の「セクションを追加」でセクションとリーダーを作れます（マネージャーのみ。マネージャーロールが無いサーバーではサーバー管理者）。","Add Section, below and outside the chart, creates a section and its leader (managers only; server administrators where there is no Manager role)."],
+   ["people-section-nest","セクションの箱を別のセクションの箱や枝へ落とすと、その下に入ります。","Drop a section box onto another section's box or branch to nest it under that section."],
+   ["people-section-middle","セクションとその下のセクションの間に現れる帯へ落とすと、真ん中に入って中間セクションになります（例：アドバイザーをBlenderとモデリング・アニメーションの間へ）。","Drop a section onto the band between a section and the sections under it to go in the middle as an intermediate section (e.g. Advisors between Blender and Modeling/Animation)."],
+   ["people-section-reorder","箱の左右の端へ落とすと、同じ階層で並び替わります。","Drop a section on the left or right edge of a box to reorder it beside that section."],
+   ["people-section-under-rep","代表者の枠やその下の帯へ落とすと、代表者の直下に入り、他の最上位セクションはその下へ移ります（例：マネジメントを代表者の直下へ）。サークル名へ落とすと最上位に戻ります。","Drop a section onto the representative box or the band under it to put it directly under the representative (the other top-level sections move under it). Dropping on the circle name brings it back to the top level."],
+   ["people-member-move","メンバーをセクションへドラッグすると、そのセクションへ移ります。","Drag a member onto a section to move them there."],
+   ["people-leader-rep","メンバーをリーダーの枠や代表者の枠へドラッグすると、リーダー／代表者が交代します。リーダーを別のセクションへ移すとリーダーを降ります。","Drag a member onto the leader or representative slot to change who holds it. Dragging a leader elsewhere steps them down."],
+   ["people-own-org","「所属・役割を設定」で自分のセクション（複数可）とセクション内での役割を付け替えられます。","Set section & role changes your own sections (several allowed) and your role in each."],
+   ["people-edit-section","セクション編集で名前・リーダー・親セクションを変えられます。「ボードの絞り込みに出す」を外すと、組織上のセクションを絞り込み候補から外せます（マネージャーのみ）。","Section editing changes name, leader and parent. Unchecking Show in board filter keeps organizational sections out of the filter candidates (managers only)."],
+  ]},
+ decisions:{ja:{body:"設定されたフォーラムのスレッドだけが議題として並びます。会話から拾うのではなく、スレッドそのものが基準です。個人の未完了タスクにはしません。"},
+  en:{body:"Only threads from the chosen forum are topics. They are not picked out of conversation, and they are not turned into personal tasks."},items:[
+   ["decisions-open","タイトルをクリックすると、説明と画像がポップアップで出ます。","Click a title to see its description and image in a popup."],
+   ["decisions-create","「議題を作成」でDiscordにスレッドを作れます（タイトル・説明が必須。タグ必須のフォーラムではタグも必須。画像は任意）。","Create Topic makes a real Discord thread (title and description required, tag too where the forum requires one; image optional)."],
+   ["decisions-resolve","「解決」「ボツとしてマーク」で議題を振り分けられます。","Resolved / Mark as dropped sorts a topic."],
+   ["decisions-revive","「復活させる」で、解決・ボツになった議題を進行中に戻せます。","Revive brings a resolved or dropped topic back to open."],
+   ["decisions-discord","ポップアップの「Discordで開く」で、そのスレッドをDiscordで開けます。","Open in Discord in the popup opens that thread in Discord."],
+  ]},
+ files:{ja:{body:"そのサーバーに設定した共有ドライブのファイルが見えます。Googleログインは不要で、DiscordのActivityから開くと自動で認証されます。操作できるのはサーバーのメンバーだけです。未設定のサーバーでは「ファイル」ボタンがDisabledになります。"},
+  en:{body:"Files in the shared drive set for this server. No Google login is needed; opening from the Discord Activity authenticates you automatically. Only server members can operate on files. Where no drive is set, the Files button is disabled."},items:[
+   ["files-folder","フォルダ名をクリックすると中へ入ります。上のパンくずで戻れます。","Click a folder name to go inside; the breadcrumb above takes you back."],
+   ["files-open","ファイル名をクリックすると端末でそのまま開きます。実行系のファイルだけは開かずダウンロードになります。Googleドキュメント等はPDF等へ書き出して開きます。","Clicking a file name opens it on your device. Executable files download instead of opening. Google documents are exported (e.g. to PDF) and opened."],
+   ["files-upload","「アップロード」でファイルを追加できます（1ファイル20MBまで、複数可）。","Upload adds files (up to 20MB each, several at once)."],
+   ["files-new-folder","「新規フォルダ」でフォルダを作れます。","New Folder creates a folder."],
+   ["files-rename","「名前変更」でファイル・フォルダの名前を変えられます。","Rename changes a file or folder name."],
+   ["files-move","「移動」で別のフォルダへ移せます。","Move moves a file or folder to another folder."],
+   ["files-replace","「置き換え」でファイルの中身を差し替えられます。","Replace swaps a file's contents."],
+   ["files-trash","削除はGoogle Driveと同じくゴミ箱への移動です。完全削除はしません。","Delete moves to trash, as in Google Drive. Nothing is permanently deleted here."],
+   ["files-reload","「再読み込み」で一覧を最新にできます。","Reload refreshes the list."],
+  ]},
+ admin:{ja:{body:"管理者向けの設定はすべてこのタブに集まっています。タブ自体が管理者（管理者ロール保持者とサーバー管理者。管理者ロールが無いサーバーではサーバー管理者だけ）にだけ出ます。"},
+  en:{body:"Every admin setting lives in this tab. The tab itself shows only to admins (admin-role holders and server administrators; only server administrators where there is no admin role)."},items:[
+   ["admin-member-role","「メンバーとして数えるロール」で、メンバーとして数えるロールを選べます。未設定ではサーバーの全員がメンバーです。","Role Counted as Members chooses which role's holders count as members. Not set means everyone in the server."],
+   ["admin-role-import","「ロールからインポート」で、必要なロールだけ選んでセクションとして取り込めます。ロール名がそのままセクション名になり、保持者がメンバーになります。","Import from Roles turns chosen roles into sections named after the role, with their holders as members."],
+   ["admin-identity","「同一人物のアカウント」で、本アカウント（上）とサブアカウント（下）を手動で紐づけられます。名前では判定しません。サブアカウントで開いても本アカウントと同じ人物として動きます。","Same-Person Accounts links a main account (top) and a subaccount (bottom) by hand, never by name. Opening with the subaccount then behaves exactly as the main account."],
+   ["admin-drive","「共有ドライブ設定」で、そのサーバー専用の共有ドライブとナレッジベースURLを設定できます。空にすると未設定に戻り、ボタンがDisabledになります。","Shared Drive Settings sets this server's shared drive and knowledge-base URL. Empty means unset, and the buttons stay disabled."],
+   ["admin-forum","「拾うフォーラム」で、チームで相談に拾うフォーラムを変更できます。","Forum to Pull From changes which forum Team Discussion topics come from."],
+  ]},
 };
 function openHelp(page){
   const h=PAGE_HELP[page]; if(!h) return;
-  const label={board:T[LANG].board,waiting:T[LANG].waiting,timeline:T[LANG].timeline,work:T[LANG].work,
-    people:T[LANG].people,decisions:T[LANG].decisions}[page];
-  const c=h[LANG];
-  openModal(`<div class="detail-head"><h2>${esc(label)} — ${T[LANG].help}</h2></div>
-    <img class="help-gif" src="help/${page}.gif" alt="${esc(label)}">
-    <p class="help-body">${esc(c.body)}</p>
-    <ol class="help-steps">${c.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
-    <div class="tform-actions"><button type="button" onclick="closeDetail()">${T[LANG].close}</button></div>`);
+  const t=T[LANG];
+  const label={board:t.board,waiting:t.waiting,timeline:t.timeline,work:t.work,
+    people:t.people,decisions:t.decisions,files:t.filesScope,
+    admin:t.adminScope}[page];
+  const items=h.items.map(([gif,ja,en])=>
+    `<li><p>${esc(LANG==='ja'?ja:en)}</p>`
+    +`<img class="help-gif" loading="lazy" src="help/${gif}.gif" alt="${esc(LANG==='ja'?ja:en)}"></li>`).join('');
+  openModal(`<div class="detail-head"><h2>${esc(label)} — ${t.help}</h2></div>
+    <p class="help-body">${esc(h[LANG].body)}</p>
+    <ol class="help-steps">${items}</ol>
+    <div class="tform-actions"><button type="button" onclick="closeDetail()">${t.close}</button></div>`);
 }
 async function closeDetail(force){
   if(!force&&!await confirmDiscard()) return;
@@ -2561,13 +2673,13 @@ function openCreateTopic(){
 // to admins.
 function pageAdmin(){
   const t=T[LANG];
-  if(!isAdmin()) return `<section class="card"><h2>${t.adminScope}</h2>`
+  if(!isAdmin()) return `<section class="card"><h2>${t.adminScope} ${helpBtn('admin')}</h2>`
     +`<p class="muted">${esc(AUTH&&AUTH.authenticated?adminOnlyText():t.loginRequired)}</p></section>`;
   const mr=DATA.member_role_setting, ds=DATA.drive_setting;
   const links=(DATA.identity_links||{}).links||[];
   const section=(title,body)=>`<section class="card"><h2>${title}</h2>${body}</section>`;
   const btn=(onclick,label)=>`<p><button type="button" class="btn-small" onclick="${onclick}">${label}</button></p>`;
-  return `<p class="muted">${esc(adminOnlyText())}</p>`
+  return `<section class="card"><h2>${t.adminScope} ${helpBtn('admin')}</h2><p class="muted">${esc(adminOnlyText())}</p></section>`
     +(mr?section(t.memberRole,
         `<p class="sub">${esc(mr.role_name||mr.role_id||t.memberRoleUnset)}</p>`
         +`<p class="muted">${t.memberRoleNote}</p>`
@@ -2893,9 +3005,9 @@ const fmtModified=iso=>iso?new Date(iso).toLocaleString(
   LANG==='ja'?'ja-JP':'en-US',{dateStyle:'medium',timeStyle:'short'}):'';
 function pageFiles(){
   const t=T[LANG], cfg=DATA.files||{};
-  if(!cfg.enabled) return `<section class="card"><h2>${t.filesTitle}</h2><p class="muted">${t.filesNotConfigured}</p></section>`;
-  if(!canEdit()) return `<section class="card"><h2>${t.filesTitle}</h2><p class="muted">${t.filesLogin}</p></section>`;
-  if(!cfg.configured) return `<section class="card"><h2>${t.filesTitle}</h2><p class="muted">${t.filesNotConfigured}</p><p class="muted">${t.filesNote}</p></section>`;
+  if(!cfg.enabled) return `<section class="card"><h2>${t.filesTitle} ${helpBtn('files')}</h2><p class="muted">${t.filesNotConfigured}</p></section>`;
+  if(!canEdit()) return `<section class="card"><h2>${t.filesTitle} ${helpBtn('files')}</h2><p class="muted">${t.filesLogin}</p></section>`;
+  if(!cfg.configured) return `<section class="card"><h2>${t.filesTitle} ${helpBtn('files')}</h2><p class="muted">${t.filesNotConfigured}</p><p class="muted">${t.filesNote}</p></section>`;
   if(!FILES_DATA&&!FILES_LOADING&&!FILES_ERROR) setTimeout(loadFiles,0);
   const crumbs=[`<button class="linklike" onclick="fileCrumb(-1)">${t.rootFolder}</button>`]
     .concat(FILE_PATH.map((f,i)=>
@@ -2915,7 +3027,7 @@ function pageFiles(){
         <button type="button" class="btn-small" data-id="${esc(f.id)}" data-name="${esc(f.name)}" onclick="trashDriveFile(this)">${t.trashFile}</button>
       </div></div>`;
   }).join('');
-  return `<section class="card"><h2>${t.filesTitle}</h2>
+  return `<section class="card"><h2>${t.filesTitle} ${helpBtn('files')}</h2>
     <p class="muted">${t.filesNote}</p>
     <p>${crumbs}</p>
     <p><button type="button" class="btn-small" onclick="createDriveFolder()">${t.newFolder}</button>
@@ -3055,6 +3167,8 @@ function render(){
   ${SCOPE==='files'||SCOPE==='admin'?'':editBtn(`<button class="newticket" onclick="openNew()">+ ${t.newTicket}</button>`)}</nav>
   <nav class="pagenav">${pages.map(([id,label])=>`<button class="${PAGE===id?'on':''}" onclick="goPage('${id}')">${label}</button>`).join('')}</nav>
   ${body}`;
+  const tlSc=document.querySelector('.tl-scroll');
+  if(tlSc) tlSc.scrollLeft=TL_SCROLL_LEFT;
 }
 window.addEventListener('hashchange',()=>{
   const [scope,page,ticketId,commentNum]=routeFromHash();

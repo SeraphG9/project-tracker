@@ -73,7 +73,15 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .row .right{text-align:right;white-space:nowrap;font-size:12.5px;
   font-family:var(--mono);color:var(--muted)}
 .row .right .badge{font-family:var(--sans)}
-.gantt{overflow-x:auto;padding-bottom:6px;--g-name:210px;--g-dates:128px;--g-gap:12px}
+.gantt{padding-bottom:6px;--g-name:210px;--g-dates:128px;--g-gap:12px}
+/* Timeline horizontal scroll: canvas wider than the viewport,
+   name/dates columns sticky so they stay readable while the
+   chart scrolls. Dragging an empty part pans (tlPanDown). */
+.tl-scroll{overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:thin;padding-bottom:4px}
+.tl-scroll.tl-panning{cursor:grabbing}
+.tl-canvas{min-width:100%}
+.g-row>.g-name,.axis>.g-name{position:sticky;left:0;background:var(--paper);z-index:2}
+.g-row>.g-dates,.axis>.g-dates{position:sticky;right:0;background:var(--paper);z-index:2}
 .g-row{display:grid;grid-template-columns:210px minmax(260px,1fr) 128px;gap:12px;
   align-items:center;margin:5px 0;font-size:13px}
 .g-track{position:relative;height:18px;border-bottom:1px solid #ece5d8}
@@ -232,7 +240,8 @@ body.tl-dragging-body{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .help-gif{display:block;width:100%;height:auto;border:1px solid var(--rule);margin:4px 0 14px}
 .help-body{margin:0 0 10px;line-height:1.65}
 .help-steps{margin:0 0 18px;padding-left:22px;line-height:1.65}
-.help-steps li{margin:4px 0}
+.help-steps li{margin:4px 0 18px}
+.help-steps li p{margin:0 0 4px}
 section.card{scroll-margin-top:76px}h3[id]{scroll-margin-top:76px}.row[id]{scroll-margin-top:76px}
 .rel{font-size:12px;margin-top:3px;color:var(--muted)}
 details{margin-top:8px}summary{cursor:pointer;font-weight:600;font-size:13.5px}
