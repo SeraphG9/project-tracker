@@ -57,12 +57,12 @@ const hashFor=()=>'#'+SCOPE+'/'+PAGE
   +(OPEN_TICKET?'/ticket/'+OPEN_TICKET+(OPEN_COMMENT?'/comment/'+OPEN_COMMENT:''):'');
 const setHash=()=>history.replaceState(null,'',hashFor());
 const T={
- ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',prev:'前へ',nextWin:'次へ',backToday:'今日へ',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン',legendMine:'赤線＝今日',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
+ ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',prev:'前へ',nextWin:'次へ',backToday:'今日へ',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン（破線がその日付）',legendMine:'赤線＝今日',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
      topics:'次の作業',board:'ボード',load:'負荷',
      colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
      dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当（複数選択可）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…'},
- en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could not load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
+ en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could not load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone (dashed line = its date)',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Load',
      colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
@@ -370,15 +370,30 @@ function timeline(list,showMilestones){
      <div class="g-dates ${late?'overdue':''}">${label}</div></div>`;
   };
   const nodate=treeOrder(list.filter(t=>!t.end_date&&t.status!=='done'));
+  // Milestones, after Lychee Redmine's Gantt: a filled diamond on its own
+  // horizontal line above the work, a "date + name" label by the diamond,
+  // and a dashed guide dropping from the diamond through the chart so the
+  // buffer to each bar can be read at a glance.
+  const milestones=(showMilestones?DATA.milestones:[])
+    .filter(m=>m.date>=min&&m.date<=max)
+    .sort((a,b)=>a.date<b.date?-1:1);
+  const msRow=m=>{
+    const p=pos(m.date), flip=p>68;
+    const md=m.date.slice(5).replace('-','/');
+    return `<div class="g-row g-ms-row"><div class="g-ms-name"><button class="linklike" onclick="goProject('${esc(m.project_id)}')">◆ ${esc(m.name)}</button></div>
+     <div class="g-track g-ms-track">${todayLine}<span class="g-ms-line"></span><button type="button" class="g-ms clickable" aria-label="${esc(m.name)} ${esc(m.date)}" data-tip="${esc(m.name)} ${esc(m.date)}" onclick="goProject('${esc(m.project_id)}')" style="left:${p}%"></button><button type="button" class="g-ms-chip${flip?' flip':''}" onclick="goProject('${esc(m.project_id)}')" style="left:${p}%">${esc(md)} ${esc(m.name)}</button></div>
+     <div class="g-dates">${esc(m.date.slice(5))}</div></div>`;
+  };
+  const guides=milestones.map(m=>
+    `<span class="g-ms-guide" style="left:calc(var(--g-name) + var(--g-gap) + (100% - var(--g-name) - var(--g-dates) - 2*var(--g-gap))*${pos(m.date)/100})"></span>`).join('');
   return `<div class="gantt"><p class="sub">${esc(min)} 〜 ${esc(max)} ${tip(showMilestones?T[LANG].legendTeam:T[LANG].legendMine)}
    <button class="linklike" onclick="TL_OFFSET-=30;render()">← ${T[LANG].prev}</button>
    <button class="linklike" onclick="TL_OFFSET=0;render()">${T[LANG].backToday}</button>
    <button class="linklike" onclick="TL_OFFSET+=30;render()">${T[LANG].nextWin} →</button></p>
-   <div class="axis"><div></div><div class="ticks">${ticks}</div><div></div></div>`+
-   dated.map(bar).join('')+
-   (showMilestones?DATA.milestones:[]).filter(m=>m.date>=min&&m.date<=max).map(m=>`<div class="g-row"><div><button class="linklike" onclick="goProject('${esc(m.project_id)}')">◆ ${esc(m.name)}</button></div>
-     <div class="g-track">${todayLine}<button type="button" class="g-ms clickable" data-tip="${esc(m.name)} ${esc(m.date)}" onclick="goProject('${esc(m.project_id)}')" style="left:${pos(m.date)}%"></button></div>
-     <div class="g-dates">${esc(m.date.slice(5))}</div></div>`).join('')
+   <div class="axis"><div></div><div class="ticks">${ticks}</div><div></div></div>
+   <div class="g-body">${guides}`+
+   milestones.map(msRow).join('')+
+   dated.map(bar).join('')+'</div>' 
    +(nodate.length?`<h3>${T[LANG].unknown} <span class="muted">${nodate.length}${T[LANG].items}</span></h3>`
      +nodate.map(ticketRow).join(''):'')
    +'</div>';
@@ -546,9 +561,9 @@ const PAGE_HELP={
   en:{body:'Overdue / TODO / Upcoming Tasks / No Due Date columns show where things stand. Assignment Pending is listed in a single column below the board. My Work shows only your tickets.',
       steps:['Click a card to view and edit the ticket in a popup.','Drop a task onto another task to make it a child (only in this app).','For Assignment Pending, use Done to clear an item, or Make ticket to turn it into a ticket.']}},
  timeline:{
-  ja:{body:'ガントチャートで各作業の期間が見えます。赤線＝今日、◆＝マイルストーン（チームの状態のみ）。期限不明の作業は下に並びます。',
+  ja:{body:'ガントチャートで各作業の期間が見えます。赤線＝今日、◆＝マイルストーン（日付と名前のラベル付き、破線がその日付。チームの状態のみ）。期限不明の作業は下に並びます。',
       steps:['バーをクリックすると、ポップアップでチケットを見て編集できます。','「前へ」「次へ」で表示する期間をずらせます。「今日へ」で戻ります。']},
-  en:{body:'A Gantt chart of each period. Red line = today, ◆ = milestone (Team Status only). Tasks with no due date are listed below.',
+  en:{body:'A Gantt chart of each period. Red line = today, ◆ = milestone with a date-and-name label, dashed line at its date (Team Status only). Tasks with no due date are listed below.',
       steps:['Click a bar to view and edit the ticket in a popup.','Earlier / Later shift the visible window; Today brings it back.']}},
  work:{
   ja:{body:'プロジェクトごとに作業が並び、親チケットの下に子チケットが字下げして続きます。完了済みは畳んであります。',

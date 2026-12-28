@@ -72,7 +72,7 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .row .right{text-align:right;white-space:nowrap;font-size:12.5px;
   font-family:var(--mono);color:var(--muted)}
 .row .right .badge{font-family:var(--sans)}
-.gantt{overflow-x:auto;padding-bottom:6px}
+.gantt{overflow-x:auto;padding-bottom:6px;--g-name:210px;--g-dates:128px;--g-gap:12px}
 .g-row{display:grid;grid-template-columns:210px minmax(260px,1fr) 128px;gap:12px;
   align-items:center;margin:5px 0;font-size:13px}
 .g-track{position:relative;height:18px;border-bottom:1px solid #ece5d8}
@@ -86,8 +86,21 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .g-bar:hover{background:var(--ink)}
 .g-bar.late{background:var(--accent)}
 .g-elapsed{position:absolute;height:9px;background:rgba(0,0,0,.3)}
-.g-ms{position:absolute;width:9px;height:9px;background:var(--paper);padding:0;
-  border:1.5px solid var(--ink);transform:rotate(45deg);top:2px;cursor:pointer}
+.g-body{position:relative}
+.g-ms-guide{position:absolute;top:26px;bottom:0;width:0;pointer-events:none;
+  border-left:1.5px dashed #8a6bb5;opacity:.65}
+.g-ms-row{margin:14px 0 8px}
+.g-ms-name{font-weight:700}
+.g-ms-track{height:26px;border-bottom:none}
+.g-ms-line{position:absolute;left:0;right:0;top:16px;height:2px;background:#9aa3ad}
+.g-ms{position:absolute;width:12px;height:12px;background:var(--indigo);padding:0;
+  border:1.5px solid var(--indigo);transform:translateX(-50%) rotate(45deg);top:11px;cursor:pointer;z-index:2}
+.g-ms:hover{background:var(--ink)}
+.g-ms-chip{position:absolute;top:-8px;transform:translateX(10px);white-space:nowrap;
+  font:inherit;font-size:12px;font-weight:600;color:var(--ink);background:#eceae4;
+  border:none;border-radius:6px;padding:2px 8px;cursor:pointer;z-index:2}
+.g-ms-chip.flip{transform:translateX(calc(-100% - 10px))}
+.g-ms-chip:hover{background:#ddd8cc}
 .g-today{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:var(--accent)}
 .axis{display:grid;grid-template-columns:210px minmax(260px,1fr) 128px;gap:12px;
   font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:4px}
@@ -263,6 +276,7 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
 @media(max-width:640px){
   .board{grid-template-columns:1fr;gap:18px;overflow-x:visible}
   .g-row,.axis{grid-template-columns:104px minmax(120px,1fr) 76px;gap:8px}
+  .gantt{--g-name:104px;--g-dates:76px;--g-gap:8px}
   .load-row{grid-template-columns:84px 1fr;grid-template-rows:auto auto}
   .load-row>div:last-child{grid-column:2;text-align:left}
   header{padding:12px 14px 8px} main{padding:8px 14px 48px}
