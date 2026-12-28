@@ -37,6 +37,43 @@ const API_BASE = window.PROJECT_TRACKER_API_BASE ??
    : ['localhost','127.0.0.1'].includes(location.hostname) ? ''
    : 'https://sitenkessya.com/api/project-tracker');
 const $=s=>document.querySelector(s);
+// Discord Activity CSP (verified 2026-12-28 from the
+// discordsays.com response headers): script-src 'self'
+// 'unsafe-eval' 'nonce-...' with NO 'unsafe-inline'. The proxy
+// nonces inline <script> elements, so the loader in index.html
+// runs, but inline event handler attributes (onclick=... in the
+// templates below and in index.html) are silently blocked --
+// tabs and popups did nothing inside Discord while the same
+// page worked in a browser. Convert every inline handler to a
+// real listener as soon as its element enters the DOM.
+// 'unsafe-eval' is in the policy, so the Function constructor
+// is allowed; handler code keeps its `this` and `event`, and
+// returning false still prevents the default action.
+const INLINE_EVENTS=['click','keydown','change','input','submit',
+  'dragstart','dragover','dragleave','drop','dragend','dragenter'];
+function convertInlineHandlers(root){
+  if(!root||root.nodeType!==1) return;
+  for(const el of [root,...root.querySelectorAll('*')]){
+    for(const ev of INLINE_EVENTS){
+      const code=el.getAttribute('on'+ev);
+      if(code==null) continue;
+      el.removeAttribute('on'+ev);
+      let fn;
+      try{fn=new Function('event',code);}
+      catch(e){console.error('inline handler',ev,code,e);continue;}
+      el.addEventListener(ev,function(event){
+        if(fn.call(this,event)===false){
+          event.preventDefault();event.stopPropagation();
+        }
+      });
+    }
+  }
+}
+convertInlineHandlers(document.body);
+new MutationObserver(muts=>{
+  for(const m of muts)
+    for(const n of m.addedNodes) convertInlineHandlers(n);
+}).observe(document.body,{childList:true,subtree:true});
 let DATA=null, LANG=params.get('lang')==='en'?'en':'ja', FILTER='all', SECTION_FILTER='', AUTH=null, MEMBER='', MEMBER_ID='', TL_OFFSET=0, LAST_FOCUS=null;
 const TEAM_PAGES=['board','waiting','timeline','work','people','decisions'];
 const MINE_PAGES=['board','waiting','timeline','work'];
@@ -68,7 +105,10 @@ const NO_WAITING=CIRCLE==='956173527097172058';
 let OPEN_TICKET=null, OPEN_COMMENT=null;
 const hashFor=()=>'#'+SCOPE+'/'+PAGE
   +(OPEN_TICKET?'/ticket/'+OPEN_TICKET+(OPEN_COMMENT?'/comment/'+OPEN_COMMENT:''):'');
-const setHash=()=>history.replaceState(null,'',hashFor());
+// Hash is a shareable-URL nicety, never a precondition for
+// rendering: if history access throws inside the Activity
+// frame, navigation must still happen.
+const setHash=()=>{try{history.replaceState(null,'',hashFor());}catch(e){}};
 const T={
  ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',prev:'前へ',nextWin:'次へ',backToday:'今日へ',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン（プロジェクトごとに1列、破線がその日付）',legendMine:'赤線＝今日',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
      topics:'次の作業',board:'ボード',load:'タスクの割り当て状況',loadLegend:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明　書類＝担当依頼中',loadLegendNoWaiting:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明',filteredBy:'で絞り込み中',
@@ -1655,7 +1695,7 @@ async function discussionState(id,state){
 // scoped to your tickets.
 const personalKey=()=>'pt-personal-'+(CIRCLE||'')+'-'+(meId()||'anon');
 const personalTasks=()=>{try{return JSON.parse(localStorage.getItem(personalKey())||'[]')}catch(e){return[]}};
-function savePersonal(list){localStorage.setItem(personalKey(),JSON.stringify(list));render();}
+function savePersonal(list){try{localStorage.setItem(personalKey(),JSON.stringify(list));}catch(e){}render();}
 function addPersonal(ev){ev.preventDefault();const v=ev.target.task.value.trim();if(!v)return;
   savePersonal([...personalTasks(),{id:Date.now(),title:v,done:false}]);}
 function togglePersonal(id){savePersonal(personalTasks().map(x=>x.id===id?{...x,done:!x.done}:x));}
@@ -1746,7 +1786,7 @@ $('#langLabel').textContent=LANG==='ja'?'English':'日本語';
   }
   // Team board is what you see first; My Work is its own tab group.
   $('#langBtn').onclick=()=>{LANG=LANG==='ja'?'en':'ja';
-    const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u);render();};
+    const u=new URL(location.href);u.searchParams.set('lang',LANG);try{history.replaceState(null,'',u);}catch(e){}render();};
   render();
   if(HASH_TICKET) openDetail(HASH_TICKET,HASH_COMMENT);
 })();
