@@ -14,9 +14,10 @@
 // One page, one responsibility. Board first; priority tasks sit in
 // the side sidebar, own tasks only. Reminders are the bot's job,
 // not this page's; assignment-pending lives on the board.
-// Assignment Pending belongs on the board (2026-12-28 user
+// Assignment Pending belongs with the board (2026-12-28 user
 // instruction), not on its own page: work waiting on someone's
-// answer is part of the board's picture, seen first.
+// answer is part of the board's picture, listed below the board
+// columns rather than as a column of its own.
 // Clicking a ticket anywhere opens a sidebar with only the fields a
 // person needs: title, status, period, assignees, description.
 // No mechanical system statuses (agreement state etc.) are shown.
@@ -56,14 +57,14 @@ const setHash=()=>history.replaceState(null,'',hashFor());
 const T={
  ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',makeTicket:'チケット作成',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',filtering:'絞り込み中',clearFilter:'解除',prev:'前へ',nextWin:'次へ',backToday:'今日へ',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン',legendMine:'赤線＝今日',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
      topics:'次の作業',board:'ボード',load:'負荷',
-     colOverdue:'遅れあり',colNow:'期間中',colLater:'これから',colNoDate:'期限不明',
+     colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
-     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当（複数選択可）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…'},
+     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインすると「自分の作業」が表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集にはDiscordログイン（このサーバーのメンバー）が必要です',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当（複数選択可）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…'},
  en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',filtering:'Filtered',clearFilter:'Clear',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could not load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Load',
-     colOverdue:'Overdue',colNow:'In period',colLater:'Upcoming',colNoDate:'No Due Date',
+     colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
-     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees (multiple)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…'}};
+     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Log in with Discord to see My Work',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Editing requires Discord login (member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees (multiple)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add subtask',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…'}};
 // Bnder task number in front of the title, Lychee Redmine style:
 // "#29 第1話の脚本製作". Unlinked tickets have no number yet.
 const num=t=>t&&t.bnder_task_id?'#'+t.bnder_task_id+' ':'';
@@ -205,11 +206,12 @@ function ticketRow(t){
 }
 function board(list,waitingMode){
   const cols=[['overdue',T[LANG].colOverdue],['now',T[LANG].colNow],['later',T[LANG].colLater],['nodate',T[LANG].colNoDate]];
-  // Assignment Pending is the board's first column. Enumeration only:
-  // title and who it is with. Every card has a 完了 button (for items
-  // too small for a ticket); when a corresponding ticket is created
-  // the item completes itself. Making a ticket from the card links it
-  // explicitly, so completion is certain.
+  // Assignment Pending is listed below the board, not as a column.
+  // Enumeration only: title and who it is with. Every card has a
+  // 完了 button (for items too small for a ticket); when a
+  // corresponding ticket is created the item completes itself.
+  // Making a ticket from the card links it explicitly, so
+  // completion is certain.
   const waiting=waitingMode==='team'
     ? (DATA.waiting||[]).filter(w=>!MEMBER&&!MEMBER_ID
         ||(MEMBER_ID&&String(w.discord_id||'')===String(MEMBER_ID))
@@ -217,16 +219,16 @@ function board(list,waitingMode){
     : waitingMode==='mine'
       ? (DATA.waiting||[]).filter(w=>meId()&&String(w.discord_id||'')===meId())
       : [];
-  const waitingCol=waiting.length
-    ? `<div class="col waiting-col"><h4>${T[LANG].waiting} <span class="n">${waiting.length}</span></h4>`+
+  const waitingBelow=waiting.length
+    ? `<div class="waiting-below"><h4>${T[LANG].waiting} <span class="n">${waiting.length}</span></h4><div class="waiting-list">`+
       waiting.map(w=>`<div class="kcard waiting"><div class="t">${esc(w.title)}</div>
         ${w.member?`<div class="meta">${esc(w.member)}</div>`:''}
         <div class="waiting-actions">
           <button type="button" onclick="completeWaiting(${w.id})">${T[LANG].complete}</button>
           <button type="button" onclick="openNew(${w.id},this.dataset.title)" data-title="${esc(w.title)}">${T[LANG].makeTicket}</button>
-        </div></div>`).join('')+'</div>'
+        </div></div>`).join('')+'</div></div>'
     : '';
-  return `<div class="board-scroll"><div class="board${waiting.length?' with-waiting':''}">`+waitingCol+cols.map(([key,label])=>{
+  return `<div class="board-scroll"><div class="board">`+cols.map(([key,label])=>{
     const cards=treeOrder(list.filter(t=>periodState(t)===key));
     return `<div class="col"><h4>${label} <span class="n">${cards.length}</span></h4>`+
       cards.map(t=>{const depth=depthOf(t);
@@ -234,7 +236,7 @@ function board(list,waitingMode){
         <span class="meta">${people(t)}${childrenLabel(t)?' ・ '+childrenLabel(t):''}</span>
         ${parentLabel(t)?`<span class="meta">${parentLabel(t)}</span>`:''}
         <span class="meta">${dateLabel(t)}</span></div>`;}).join('')+'</div>';
-  }).join('')+'</div></div>';
+  }).join('')+'</div></div>'+waitingBelow;
 }
 async function completeWaiting(id){
   if(!canEdit()){alert(T[LANG].loginToEdit);return;}
@@ -366,8 +368,8 @@ function parentOptions(t){
   return `<option value=""${cur?'':' selected'}>${T[LANG].parentNone}</option>`
     +candidates.map(x=>`<option value="${x.id}"${String(x.id)===cur?' selected':''}>${'　'.repeat(depthOf(x))}${esc(titleOf(x))}</option>`).join('');
 }
-function ticketForm(t,waitingId){
-  const x=T[LANG], isNew=!t;
+function ticketForm(t,waitingId,forceNew){
+  const x=T[LANG], isNew=forceNew||!t;
   t=t||{title:'',start_date:today(),end_date:'',status:'todo',description:'',assignees:[]};
   const mainSel=String(((t.assignees||[]).find(a=>(a.role||'main')==='main')||{}).discord_id||'');
   const subSel=(t.assignees||[]).filter(a=>a.role==='sub')
@@ -387,7 +389,7 @@ function ticketForm(t,waitingId){
       <label>${x.subAssignees}<select name="sub_assignees" multiple size="7">${assigneeOptions(subSel)}</select>
         <span class="muted">${x.assigneeNote}</span></label>
     </div>
-    <label>${x.parent}<select name="parent_id">${parentOptions(isNew?null:t)}</select>
+    <label>${x.parent}<select name="parent_id">${parentOptions(t)}</select>
       <span class="muted">${x.parentNote}</span></label>
     <label>${x.description}<textarea name="description" rows="4" maxlength="2000">${esc(t.description||'')}</textarea></label>
     ${canEdit()
@@ -400,14 +402,21 @@ function ticketForm(t,waitingId){
   </form>`;
 }
 // Subtasks, Lychee Redmine style: a heading, then one
-// "#number title" line per child.
+// "#number title" line per child. The heading (and the add
+// button) shows even with no children yet, so a first child
+// can be added from here.
 function subtasksHtml(t){
   const kids=treeOrder(DATA.tickets.filter(k=>k.parent_id===t.id));
-  if(!kids.length) return '';
-  return `<section class="subtasks"><h3>${T[LANG].subtasks}</h3><ul>`
-    +kids.map(k=>`<li><button class="linklike" onclick="openDetail(${k.id})">${esc(titleOf(k))}</button>`
-      +(k.status==='done'?` <span class="muted">(${T[LANG].stDone})</span>`:'')+'</li>').join('')
-    +'</ul></section>';
+  return `<section class="subtasks"><div class="subtasks-head"><h3>${T[LANG].subtasks}</h3>`
+    +(canEdit()
+      ? `<button type="button" class="add-subtask" onclick="openNewChild(${t.id})">+ ${T[LANG].addSubtask}</button>`
+      : '')
+    +'</div>'
+    +(kids.length
+      ? '<ul>'+kids.map(k=>`<li><button class="linklike" onclick="openDetail(${k.id})">${esc(titleOf(k))}</button>`
+        +(k.status==='done'?` <span class="muted">(${T[LANG].stDone})</span>`:'')+'</li>').join('')+'</ul>'
+      : '')
+    +'</section>';
 }
 function openModal(html){
   const d=$('#detail');
@@ -452,9 +461,24 @@ function openDetail(id,commentNum){
 function openNew(waitingId,title){
   OPEN_TICKET=null; OPEN_COMMENT=null;
   openModal(`<div class="detail-head"><h2>${T[LANG].newTicket}</h2></div>`
-    +ticketForm(title?{title,start_date:today(),end_date:'',status:'todo',description:'',assignees:[]}:null,waitingId));
+    +ticketForm(title?{title,start_date:today(),end_date:'',status:'todo',description:'',assignees:[]}:null,waitingId,true));
   const f=$('#ticketForm');
   f.onsubmit=async ev=>{ev.preventDefault();await saveTicket(null,f);};
+}
+// New ticket as a child of the given parent: the parent select
+// comes pre-set to that ticket.
+function openNewChild(parentId){
+  const par=ticketById(parentId);
+  if(!par) return;
+  OPEN_TICKET=null; OPEN_COMMENT=null;
+  openModal(`<div class="detail-head"><h2>${T[LANG].addSubtask}</h2>
+    <p class="meta">↳ ${T[LANG].childOf}: ${esc(titleOf(par))}</p></div>`
+    +ticketForm({title:'',start_date:today(),end_date:'',status:'todo',
+      description:'',assignees:[],parent_id:parentId},null,true));
+  const f=$('#ticketForm');
+  f.onsubmit=async ev=>{ev.preventDefault();await saveTicket(null,f);};
+  const titleInput=f.querySelector('input[name="title"]');
+  if(titleInput) titleInput.focus();
 }
 function closeDetail(){
   closeModal();

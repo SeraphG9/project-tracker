@@ -101,7 +101,6 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
   border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
   padding:0 2px}
 .board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:22px}
-.board.with-waiting{grid-template-columns:repeat(5,minmax(140px,1fr));gap:18px}
 .col h4{margin:0 0 4px;font-size:12px;letter-spacing:.08em;
   border-bottom:2px solid var(--ink);padding:8px 0 6px;
   position:sticky;top:0;background:var(--paper);z-index:1}
@@ -113,7 +112,12 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .kcard:hover{background:#f3eee3}
 .kcard .t{font-weight:600;display:block}
 .kcard .meta{color:var(--muted);font-size:12px;margin-top:2px;display:block}
-.col.waiting-col h4{border-bottom-style:dashed}
+.waiting-below{margin-top:18px}
+.waiting-below h4{margin:0 0 4px;font-size:12px;letter-spacing:.08em;
+  border-bottom:2px dashed var(--ink);padding:0 0 6px}
+.waiting-below h4 .n{font-family:var(--mono);font-weight:400;color:var(--muted)}
+.waiting-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:0 22px}
 .kcard.waiting{cursor:default;border-left:3px dashed #c98a1b;padding-left:10px}
 .kcard.waiting:hover{background:none}
 .waiting-actions{display:flex;gap:8px;margin-top:7px}
@@ -213,6 +217,10 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
 .drawer-close:hover{color:var(--ink)}
 .subtasks,.comments{border-top:1px solid var(--rule);margin-top:22px;padding-top:6px}
 .subtasks h3,.comments h3{font-family:var(--serif);font-size:17px;font-weight:600;margin:10px 0 6px}
+.subtasks-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.add-subtask{font:inherit;font-size:12.5px;background:transparent;color:var(--ink);
+  border:1px solid var(--ink);border-radius:0;padding:4px 10px;cursor:pointer}
+.add-subtask:hover{background:var(--ink);color:var(--paper)}
 .subtasks ul{list-style:none;margin:0;padding:0}
 .subtasks li{border-top:1px solid #ece5d8;padding:7px 0;font-size:14.5px}
 .comment{border-top:1px solid #ece5d8;padding:10px 0}
@@ -233,7 +241,8 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
 .personal-add button:hover{background:var(--ink);color:var(--paper)}
 .priority li.done-task label{color:var(--muted);text-decoration:line-through}
 @media(max-width:640px){
-  .board,.board.with-waiting{grid-template-columns:1fr;gap:18px;overflow-x:visible}
+  .board{grid-template-columns:1fr;gap:18px;overflow-x:visible}
+  .waiting-list{grid-template-columns:1fr}
   .g-row,.axis{grid-template-columns:104px minmax(120px,1fr) 76px;gap:8px}
   .load-row{grid-template-columns:84px 1fr;grid-template-rows:auto auto}
   .load-row>div:last-child{grid-column:2;text-align:left}
