@@ -6,11 +6,15 @@
 // The ID is an identifier only, not authentication.
 //
 // One page, one responsibility (2026-12-28 user instruction):
-//   board    — kanban first; priority is a compact strip under it
+//   board    — kanban first, incl. the Assignment Pending column;
+//              priority tasks sit in the side sidebar, own tasks only
 //   timeline — Gantt only
 //   work     — ticket list by project only
 //   people   — next steps, load, members
-//   waiting  — waiting replies, joint decisions, reminders
+//   decisions— team discussion, reminders
+// Assignment Pending belongs on the board (2026-12-28 user
+// instruction), not on its own page: work waiting on someone's
+// answer is part of the board's picture, seen first.
 // Clicking a ticket anywhere opens a sidebar with only the fields a
 // person needs: title, status, period, assignees, description.
 // No mechanical system statuses (agreement state etc.) are shown.
@@ -19,8 +23,12 @@ const API_BASE = window.PROJECT_TRACKER_API_BASE ??
 const params = new URLSearchParams(location.search);
 const $=s=>document.querySelector(s);
 let DATA=null, LANG=params.get('lang')==='en'?'en':'ja', FILTER='all', AUTH=null, VIEW='all', MEMBER='';
-let PAGE=(location.hash||'#board').slice(1);
-if(!['board','timeline','work','people','waiting','mine'].includes(PAGE)) PAGE='board';
+const PAGES=['board','timeline','work','people','decisions','mine'];
+// Legacy #waiting links land on the board, where Assignment
+// Pending now lives as a column.
+const pageFromHash=()=>{const p=(location.hash||'#board').slice(1);
+  return p==='waiting'?'board':(PAGES.includes(p)?p:'board');};
+let PAGE=pageFromHash();
 const T={
  ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',reminders:'リマインド',next:'次の作業',timeline:'タイムライン',work:'作業一覧',people:'メンバー',minePage:'個人',myBoard:'あなたのボード',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
      topics:'次の作業',board:'ボード',load:'負荷',
@@ -122,9 +130,23 @@ function topics(){
         <span class="meta">${people(t)} ・ ${dateLabel(t)}${tags.length?' ・ '+tags.map(([c,l])=>`<span class="tag ${c}">${esc(l)}</span>`).join(''):''}</span></li>`;
     }).join('')+'</ul></aside>';
 }
-function board(list){
+function board(list,withWaiting){
   const cols=[['overdue',T[LANG].colOverdue],['now',T[LANG].colNow],['later',T[LANG].colLater],['nodate',T[LANG].colNoDate]];
-  return `<div class="board">`+cols.map(([key,label])=>{
+  // Assignment Pending is the board's first column: work that is
+  // waiting on someone's answer, before it is anyone's period work.
+  // These are not tickets, so the cards do not open the sidebar;
+  // a related ticket, when there is one, links from the card.
+  const me=member();
+  const waiting=withWaiting
+    ? waitingList().filter(r=>!me||((r.note||'')+(r.title||'')).includes(me))
+    : [];
+  const waitingCol=waiting.length
+    ? `<div class="col"><h4>${T[LANG].waiting} <span class="n">${waiting.length}</span></h4>`+
+      waiting.map(r=>`<div class="kcard waiting"><div class="t">${esc(r.title)}</div>
+        ${r.note?`<div class="meta">${esc(r.note)}</div>`:''}
+        ${relatedLinks(r.title+' '+(r.note||''))}</div>`).join('')+'</div>'
+    : '';
+  return `<div class="board${waiting.length?' with-waiting':''}">`+waitingCol+cols.map(([key,label])=>{
     const cards=list.filter(t=>periodState(t)===key);
     return `<div class="col"><h4>${label} <span class="n">${cards.length}</span></h4>`+
       cards.map(t=>`<div class="kcard" onclick="openDetail(${t.id})" title="${esc(t.title)}"><div class="t">${esc(t.title)}</div>
@@ -358,12 +380,10 @@ function filterChips(){
 }
 function pageBoard(list){
   const t=T[LANG];
-  const overdue=DATA.tickets.filter(x=>periodState(x)==='overdue');
-  const waiting=waitingList();
   return `${loginBanner()}
   ${filterChips()}
   <div class="board-layout">
-    <section class="card" id="board"><h2>${t.board}</h2>${board(list)}</section>
+    <section class="card" id="board"><h2>${t.board}</h2>${board(list,true)}</section>
     ${topics()}
   </div>`;
 }
@@ -397,12 +417,9 @@ function pagePeople(){
     <section class="card" id="load"><h2>${t.load}</h2>${workload()}</section>
     ${membersCard()}`;
 }
-function pageWaiting(){
-  const t=T[LANG], waiting=waitingList();
-  return `<section class="card" id="waiting"><h2>${t.waiting}</h2>
-      ${waiting.map(r=>`<div class="row"><div><div class="t">${esc(r.title)}</div><div class="meta">${esc(r.note||'')}</div>${relatedLinks(r.title+' '+(r.note||''))}</div></div>`).join('')||`<p class="muted">${t.none}</p>`}
-    </section>
-    <section class="card" id="decisions"><h2>${t.decisions}</h2>
+function pageDecisions(){
+  const t=T[LANG];
+  return `<section class="card" id="decisions"><h2>${t.decisions}</h2>
       ${DATA.decisions.map(d=>`<div class="row"><div><div class="t">${esc(d.title)}</div>${relatedLinks(d.title)}</div></div>`).join('')||`<p class="muted">${t.none}</p>`}
     </section>
     <section class="card"><h2>${t.reminders}</h2>
@@ -458,8 +475,8 @@ function render(){
   $('#langLabel').textContent=LANG==='ja'?'English':'日本語';
   $('#circleName').textContent=LANG==='en'?(DATA.circle_name.name_en||DATA.circle_name.name):DATA.circle_name.name;
   renderAuth();
-  const pages=[['board',t.board],['timeline',t.timeline],['work',t.work],['people',t.people],['waiting',t.waiting],['mine',t.minePage]];
-  const body={board:pageBoard,timeline:pageTimeline,work:pageWork,people:pagePeople,waiting:pageWaiting,mine:pageMine}[PAGE](list);
+  const pages=[['board',t.board],['timeline',t.timeline],['work',t.work],['people',t.people],['decisions',t.decisions],['mine',t.minePage]];
+  const body={board:pageBoard,timeline:pageTimeline,work:pageWork,people:pagePeople,decisions:pageDecisions,mine:pageMine}[PAGE](list);
   $('#app').innerHTML=`
   <nav class="pagenav">${pages.map(([id,label])=>`<button class="${PAGE===id?'on':''}" onclick="goPage('${id}')">${label}</button>`).join('')}
   ${canEdit()?`<button class="newticket" onclick="openNew()">＋ ${t.newTicket}</button>`:''}</nav>
@@ -471,8 +488,8 @@ async function signal(s){
   document.querySelectorAll('#signalResult,#signalResultNext').forEach(el=>el.textContent=T[LANG].signalSent+': '+s);
 }
 window.addEventListener('hashchange',()=>{
-  const p=(location.hash||'#board').slice(1);
-  if(['board','timeline','work','people','waiting','mine'].includes(p)&&p!==PAGE){PAGE=p;if(DATA)render();}
+  const p=pageFromHash();
+  if(p!==PAGE){PAGE=p;if(DATA)render();}
 });
 (async()=>{
   const circle=params.get('circle');
