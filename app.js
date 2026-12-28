@@ -3719,10 +3719,14 @@ async function relayUpload(file,sess,row){
       err.status=res.status;
       throw err;
     }
-    failures=0;
     if(data.done) return data.file||{};
-    offset=(typeof data.received==='number'&&data.received>offset)
-      ?data.received:end;
+    // Google's received count is authoritative (also covers
+    // relaying a session the direct route already partly sent).
+    const next=(typeof data.received==='number')?data.received:end;
+    if(next<=offset&&++failures>5)
+      throw new Error('upload stalled');
+    if(next>offset) failures=0;
+    offset=next;
     row.set(offset,via);
     if(file.size===0) return data.file||{};
   }
