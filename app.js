@@ -5,7 +5,9 @@
 //   ?circle=1560603078510780446 (サモナーズカルテット)
 // The ID is an identifier only, not authentication.
 //
-// UI design:
+// UI design (de-slopified 2026-12-28: production call sheet — paper
+// ground, ink, one vermilion accent, hairline rules instead of cards,
+// no pill badges or avatar circles; see index.html for the palette):
 // - Asana Home/My Tasks, ClickUp All Tasks, GitHub Projects: one screen,
 //   summary + timeline + work list + next steps + waiting + decisions.
 // - Lychee Redmine: dashboard "今日のトピック" (auto-pick items needing
@@ -22,16 +24,16 @@ const params = new URLSearchParams(location.search);
 const $=s=>document.querySelector(s);
 let DATA=null, LANG=params.get('lang')==='en'?'en':'ja', FILTER='all', AUTH=null, VIEW='all';
 const T={
- ja:{tickets:'期間作業（チケット）',overdue:'期限超過',waiting:'返事・意見待ち',decisions:'共同決定・意見待ち',reminders:'リマインド（チケット化しない）',next:'次の一歩（最大3件）',timeline:'見通し（タイムライン）',work:'作業一覧（プロジェクト別）',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'担当者を選ぶと、その人の次の一歩がここに出ます。',none:'なし',milestone:'マイルストーン',all:'全員',member:'担当者',signalSent:'送信しました',
-     topics:'今日のトピック（いま手を打つべきもの）',topicsSub:'期限超過を最優先に、遅れ・未定・未取得が重なる順。赤＝既に遅れている、黄＝まだ遅れていないが準備が整っていない。',
-     board:'ボード（期間の位置別）',boardSub:'進捗率のデータが無いため、状態ではなく「今日に対して期間がどこにあるか」で分けています。',
+ ja:{tickets:'期間作業',overdue:'期限超過',waiting:'返事・意見待ち',decisions:'共同決定',reminders:'リマインド',next:'次の一歩',timeline:'見通し',work:'作業一覧',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'担当者を選ぶと、その人の次の一歩がここに出ます。',none:'なし',milestone:'マイルストーン',all:'全員',member:'担当者',signalSent:'送信しました',
+     topics:'今日のトピック',topicsSub:'期限超過を最優先に、遅れ・未定・未取得が重なる順。赤＝既に遅れている、黄＝まだ遅れていないが準備が整っていない。',
+     board:'ボード',boardSub:'進捗率のデータが無いため、状態ではなく「今日に対して期間がどこにあるか」で分けています。',
      load:'担当者別の負荷',loadSub:'件数のみ（工数データが無いため時間換算はしません）。赤い部分は期限超過。',
      colOverdue:'期限超過',colNow:'期間中',colLater:'これから',colNoDate:'期限不明',
      fAll:'すべて',fOverdue:'期限超過',fUnassigned:'担当未定',fNoDate:'期限不明',fNoAgree:'合意未取得',fSoon:'7日以内',
      dueSoon:'期限間近',noAgree:'合意未取得',related:'関連候補',elapsed:'バーの濃い部分＝期間の経過分（進捗ではない）',items:'件',login:'Discordでログイン',logout:'ログアウト',loginHint:'Discordログインするとあなた専用のダッシュボードが表示されます',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',myWaiting:'あなたへの返事・意見待ち',notMember:'このサーバーの参加者として確認できませんでした（全体表示）',unmapped:'メンバー名との対応付けが未設定です（全体表示）'},
- en:{tickets:'Period work (tickets)',overdue:'Past target date',waiting:'Waiting for replies',decisions:'Joint decisions',reminders:'Reminders (not tickets)',next:'My next steps (max 3)',timeline:'Outlook (timeline)',work:'Work by project',unassigned:'Unassigned',unknown:'No date yet',today:'Today',pick:'Pick a person above to see their next steps here.',none:'None',milestone:'Milestones',all:'Everyone',member:'Person',signalSent:'Sent',
-     topics:"Today's topics (act on these first)",topicsSub:'Past-date items first, then items where lateness, unassigned and missing agreement overlap. Red = already late, yellow = not late yet but not ready.',
-     board:'Board (by period position)',boardSub:'No progress data exists, so cards are grouped by where the period sits relative to today, not by status.',
+ en:{tickets:'Period work',overdue:'Past target date',waiting:'Waiting for replies',decisions:'Joint decisions',reminders:'Reminders',next:'My next steps',timeline:'Outlook',work:'Work by project',unassigned:'Unassigned',unknown:'No date yet',today:'Today',pick:'Pick a person above to see their next steps here.',none:'None',milestone:'Milestones',all:'Everyone',member:'Person',signalSent:'Sent',
+     topics:"Today's topics",topicsSub:'Past-date items first, then items where lateness, unassigned and missing agreement overlap. Red = already late, yellow = not late yet but not ready.',
+     board:'Board',boardSub:'No progress data exists, so cards are grouped by where the period sits relative to today, not by status.',
      load:'Load by person',loadSub:'Counts only (no effort data, so no hour conversion). Red part = past target date.',
      colOverdue:'Past date',colNow:'In period',colLater:'Upcoming',colNoDate:'No date yet',
      fAll:'All',fOverdue:'Past date',fUnassigned:'Unassigned',fNoDate:'No date',fNoAgree:'No agreement yet',fSoon:'Within 7 days',
@@ -42,14 +44,14 @@ const today=()=>new Date().toLocaleDateString('sv-SE');
 const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
 const badge=a=>{const x=AGREE[a]||[a,''];return `<span class="badge ${x[1]}">${esc(x[0])}</span>`};
 const initial=name=>{const m=String(name).match(/[A-Za-z]+/);return m?m[0].slice(0,2).toUpperCase():String(name).slice(0,1)};
-const personLink=name=>`<button class="linklike" title="${esc(name)}" onclick="event.stopPropagation();goMember(this.dataset.name)" data-name="${esc(name)}"><span class="avatar">${esc(initial(name))}</span>${esc(name)}</button>`;
+const personLink=name=>`<button class="linklike" title="${esc(name)}" onclick="event.stopPropagation();goMember(this.dataset.name)" data-name="${esc(name)}">${esc(name)}</button>`;
 const people=t=>t.assignees.length
   ? t.assignees.map(a=>personLink(a.member)).join(' ')
   : `<button class="linklike muted" onclick="event.stopPropagation();setFilter('unassigned');goSection('board')">${T[LANG].unassigned}</button>`;
 const dateLabel=t=>{
   if(!t.end_date) return `<span class="muted">${T[LANG].unknown}</span>`;
   const late=t.end_date<today();
-  return `${esc(t.start_date||'')}〜<span class="${late?'overdue':''}">${esc(t.end_date)}</span>${late?' ⚠':''}`;
+  return `${esc(t.start_date||'')}〜<span class="${late?'overdue':''}">${esc(t.end_date)}</span>`;
 };
 const member=()=>$('#memberFilter').value;
 
@@ -130,9 +132,9 @@ function topics(){
   if(!ranked.length) return `<p class="muted">${T[LANG].none}</p>`;
   return ranked.map(({t,tags})=>{
     const red=tags.some(([c])=>c==='red');
-    return `<div class="topic ${red?'red':''}" onclick="goTicket(${t.id})" title="${esc(t.title)}"><div class="t" style="font-weight:600">${esc(t.title)}</div>
-      <div class="meta muted" style="font-size:13px">${people(t)} ・ ${dateLabel(t)}</div>
-      <div style="margin-top:4px">${tags.map(([c,label])=>`<span class="tag ${c}">${esc(label)}</span>`).join('')}${badge(t.agreement)}</div></div>`;
+    return `<div class="topic ${red?'red':''}" onclick="goTicket(${t.id})" title="${esc(t.title)}"><div class="t">${esc(t.title)}</div>
+      <div class="meta">${people(t)} ・ ${dateLabel(t)}</div>
+      <div>${tags.map(([c,label])=>`<span class="tag ${c}">${esc(label)}</span>`).join('')}${badge(t.agreement)}</div></div>`;
   }).join('');
 }
 function board(list){
@@ -160,7 +162,7 @@ function workload(){
   const max=Math.max(...rows.map(([,c])=>c.n));
   return rows.map(([name,c])=>`<div class="load-row"><div>${name===T[LANG].unassigned?`<button class="linklike muted" onclick="setFilter('unassigned');goSection('board')">${esc(name)}</button>`:personLink(name)}</div>
     <div class="load-track"><div class="load-bar" style="width:${c.n/max*100}%"></div>${c.late?`<div class="load-late" style="left:${(c.n-c.late)/max*100}%;width:${c.late/max*100}%"></div>`:''}</div>
-    <div>${c.n}${T[LANG].items}${c.late?` <span class="overdue">⚠${c.late}</span>`:''}</div></div>`).join('');
+    <div>${c.n}${T[LANG].items}${c.late?` <span class="overdue">/${c.late}</span>`:''}</div></div>`).join('');
 }
 function timeline(list){
   const dated=list.filter(t=>t.end_date);
@@ -231,9 +233,9 @@ function membersCard(){
   if(!roster.length) return '';
   const me=AUTH&&AUTH.member_name;
   return `<section class="card" id="members"><h2>${t.members}（${roster.length}）</h2>`
-    +roster.map(e=>`<div class="row"><div>${personLink(e.name)}${me&&e.name===me?` <span class="badge ok">${t.you}</span>`:''}</div>`
-      +`<div class="right muted">${e.source==='bnder'?'Bnder':''}</div></div>`).join('')
-    +'</section>';
+    +'<p class="memberline">'
+    +roster.map(e=>personLink(e.name)+(me&&e.name===me?` <span class="badge ok">${t.you}</span>`:'')).join('<span class="sep">/</span>')
+    +'</p></section>';
 }
 function personalCard(){
   if(VIEW!=='mine'||!AUTH||!AUTH.member_name) return '';
