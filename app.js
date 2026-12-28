@@ -132,12 +132,12 @@ const T={
      topics:'次の作業',board:'ボード',load:'タスクの割り当て状況',loadLegend:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明　書類＝担当依頼中',loadLegendNoWaiting:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明',filteredBy:'で絞り込み中',
      colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',colDone:'完了',reopen:'戻す',
      fAll:'すべて',fOverdue:'遅れあり',fUnassigned:'担当未定',fNoDate:'期限不明',fSoon:'7日以内',
-     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'編集や「自分の作業」は、DiscordのActivityから開くと自動で認証されて使えます。ブラウザでは閲覧のみです。',activityAuthing:'Discordで自動認証しています…',activityAuthFailed:'Discordでの自動認証に失敗しました。閲覧のみになっています。',activityRetry:'再試行',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集はDiscordのActivityから開いてください（このサーバーのメンバーとして自動で認証されます）',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discForum:'拾うフォーラム',discForumSet:'設定',adminOnly:'この設定は管理者ロールを持つ人だけが変更できます',adminOnlyServerAdmin:'管理者ロールが無いため、この設定はサーバー管理者だけが変更できます',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能はDiscordのActivityから開いたときに使えます（自動で認証されます）',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',managerOnlyServerAdmin:'マネージャーロールが無いため、セクションの作成・編集はサーバー管理者だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',allProjects:'全プロジェクト',noProject:'（プロジェクト未設定）',project:'プロジェクト',sectionUnset:'（未設定）',sectionNote:'このチケットの作業のセクションです（このアプリ上だけの設定で、Bnderには送られません）。セクションで絞り込むと、そのセクションの作業だけが出ます。',inTaskFilter:'ボードの絞り込みに出す（作業のセクション）',adoptSections:'このセクションの下に移す（中間セクションにする）',moveLeft:'左へ並び替え',moveRight:'右へ並び替え',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）',dropBetween:'ここに入れる（%sの下）',dropTop:'ここに入れる（最上位）',currentHere:'現在ここ'},
+     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'編集や「自分の作業」は、DiscordのActivityから開くと自動で認証されて使えます。ブラウザでは閲覧のみです。',activityAuthing:'Discordで自動認証しています…',activityAuthFailed:'Discordでの自動認証に失敗しました。閲覧のみになっています。',activityRetry:'再試行',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集はDiscordのActivityから開いてください（このサーバーのメンバーとして自動で認証されます）',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discForum:'拾うフォーラム',discForumSet:'設定',adminOnly:'この設定は管理者ロールを持つ人だけが変更できます',adminOnlyServerAdmin:'管理者ロールが無いため、この設定はサーバー管理者だけが変更できます',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',createTopicBtn:'スレッドを作成',openInDiscord:'Discordで開く',loginRequired:'この機能はDiscordのActivityから開いたときに使えます（自動で認証されます）',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',managerOnlyServerAdmin:'マネージャーロールが無いため、セクションの作成・編集はサーバー管理者だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',allProjects:'全プロジェクト',noProject:'（プロジェクト未設定）',project:'プロジェクト',projectNote:'このチケットが属するプロジェクトです。Bnderと連携したプロジェクトを選ぶと、Bnder側のタスクもそのプロジェクトへ移ります。連携していないプロジェクトは、このアプリ上の分類だけです。',addProject:'プロジェクトを追加',editProject:'プロジェクトを編集',projectName:'プロジェクト名',projectDeadline:'プロジェクトの期限（任意）',saveProject:'プロジェクトを保存',projectSaved:'プロジェクトを保存しました',projectManagerOnly:'プロジェクトの作成・編集はマネージャーロールを持つ人だけが行えます',projectManagerOnlyServerAdmin:'マネージャーロールが無いため、プロジェクトの作成・編集はサーバー管理者だけが行えます',startWork:'進行中にする',backTodo:'未着手に戻す',requiredNote:'＊は必須項目です',requiredMissing:'必須項目が未入力です',sectionUnset:'（未設定）',sectionNote:'このチケットの作業のセクションです（このアプリ上だけの設定で、Bnderには送られません）。セクションで絞り込むと、そのセクションの作業だけが出ます。',inTaskFilter:'ボードの絞り込みに出す（作業のセクション）',adoptSections:'このセクションの下に移す（中間セクションにする）',moveLeft:'左へ並び替え',moveRight:'右へ並び替え',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）',dropBetween:'ここに入れる（%sの下）',dropTop:'ここに入れる（最上位）',currentHere:'現在ここ'},
  en:{tickets:'Period work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',makeTicket:'Make ticket',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',otherMembers:'Other people',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a Circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could Not Load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone (dashed line = its date)',legendMine:'red line = today',parent:'Parent ticket',parentNone:'(none)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal Tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show everyone',noStart:'No start date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Task Assignments',loadLegend:'Ticket = assigned, circled ! = overdue, circled ? = no due date, document = assignment pending',loadLegendNoWaiting:'Ticket = assigned, circled ! = overdue, circled ? = no due date',filteredBy:'Showing only ',
      colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',colDone:'Done',reopen:'Reopen',
      fAll:'All',fOverdue:'Overdue',fUnassigned:'Unassigned',fNoDate:'No Due Date',fSoon:'Within 7 days',
-     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Open this from the Discord Activity to be authenticated automatically for editing and My Work. In a browser this page is view-only.',activityAuthing:'Authenticating with Discord…',activityAuthFailed:'Discord authentication failed. This page is view-only.',activityRetry:'Retry',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New Ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Open this from the Discord Activity to edit (you are authenticated automatically as a member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees',addSubAssignee:'Add sub assignee',removeSubAssignee:'Remove this sub assignee',selectPerson:'(Select a person)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add Subtask',help:'Help',helpTitle:'What You Can Do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open Topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discForum:'Forum to Pull From',discForumSet:'Settings',adminOnly:'Only holders of the admin role can change this setting',adminOnlyServerAdmin:'There is no admin role, so only server administrators can change this setting',createTopic:'Create Topic',topicTitle:'Thread title',topicImage:'Image (optional)',createTopicBtn:'Create thread',openInDiscord:'Open in Discord',loginRequired:'Open this from the Discord Activity to use this feature (you are authenticated automatically)',orgChart:'Organization Chart',role:'Role',roleUnset:'No role yet',editRole:'Set role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear role',section:'Section',leader:'Leader',leaderUnset:'No leader yet',addSection:'Add Section',editSection:'Edit Section',sectionName:'Section name',sectionPlaceholder:'e.g. Script section',noSection:'(No section)',unassignedSection:'No section',deleteSection:'Delete section',confirmDeleteSection:'Delete this section? Its members become unassigned.',editMemberOrg:'Set section & role',roleInSection:'Role in section',managerOnly:'Only people with the Manager role can create or edit sections',managerOnlyServerAdmin:'There is no Manager role, so only server administrators can create or edit sections',ownOnly:'You can only set your own assignments',mySection:'My section',allSections:'All sections',allProjects:'All Projects',noProject:'(No project)',project:'Project',sectionUnset:'(Not set)',sectionNote:'The section this work belongs to (only in this app, not sent to Bnder). Filtering by a section shows only that section\'s work.',inTaskFilter:'Show in board filter (work section)',adoptSections:'Move under this section (make it an intermediate section)',moveLeft:'Move left',moveRight:'Move right',addMilestone:'Add Milestone',editMilestone:'Edit Milestone',milestoneName:'Name',date:'Date',askedOf:'Who',actions:'Actions',rolesOf:'Roles',seeBoard:'See on board',stepDown:'Step down as leader',representative:'Representative',representativeUnset:'No representative yet',subsection:'Subsection',addSubsection:'Add Subsection',parentSection:'Parent section',noParent:'(No parent = section)',dropBetween:'Drop here (under %s)',dropTop:'Drop here (top level)',currentHere:'already here'}};
+     dueSoon:'Due soon',login:'Log in with Discord',logout:'Log out',loginHint:'Open this from the Discord Activity to be authenticated automatically for editing and My Work. In a browser this page is view-only.',activityAuthing:'Authenticating with Discord…',activityAuthFailed:'Discord authentication failed. This page is view-only.',activityRetry:'Retry',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your dashboard',myTickets:'Your tickets',newTicket:'New Ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Open this from the Discord Activity to edit (you are authenticated automatically as a member of this server)',title:'Title',start:'Start date',end:'End date',assignees:'Assignees',mainAssignee:'Main assignee',subAssignees:'Sub assignees',addSubAssignee:'Add sub assignee',removeSubAssignee:'Remove this sub assignee',selectPerson:'(Select a person)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To do',stDoing:'In progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add Subtask',help:'Help',helpTitle:'What You Can Do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy link',copied:'Copied',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open Topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as dropped',discRevive:'Revive',discForum:'Forum to Pull From',discForumSet:'Settings',adminOnly:'Only holders of the admin role can change this setting',adminOnlyServerAdmin:'There is no admin role, so only server administrators can change this setting',createTopic:'Create Topic',topicTitle:'Thread title',topicImage:'Image (optional)',createTopicBtn:'Create thread',openInDiscord:'Open in Discord',loginRequired:'Open this from the Discord Activity to use this feature (you are authenticated automatically)',orgChart:'Organization Chart',role:'Role',roleUnset:'No role yet',editRole:'Set role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear role',section:'Section',leader:'Leader',leaderUnset:'No leader yet',addSection:'Add Section',editSection:'Edit Section',sectionName:'Section name',sectionPlaceholder:'e.g. Script section',noSection:'(No section)',unassignedSection:'No section',deleteSection:'Delete section',confirmDeleteSection:'Delete this section? Its members become unassigned.',editMemberOrg:'Set section & role',roleInSection:'Role in section',managerOnly:'Only people with the Manager role can create or edit sections',managerOnlyServerAdmin:'There is no Manager role, so only server administrators can create or edit sections',ownOnly:'You can only set your own assignments',mySection:'My section',allSections:'All sections',allProjects:'All Projects',noProject:'(No project)',project:'Project',projectNote:'The project this ticket belongs to. Choosing a project linked to Bnder also moves the Bnder task there; an unlinked project is classification in this app only.',addProject:'Add Project',editProject:'Edit Project',projectName:'Project name',projectDeadline:'Project deadline (optional)',saveProject:'Save Project',projectSaved:'Project saved',projectManagerOnly:'Only people with the Manager role can create or edit projects',projectManagerOnlyServerAdmin:'There is no Manager role, so only server administrators can create or edit projects',startWork:'Start',backTodo:'Back to To do',requiredNote:'* Required',requiredMissing:'Required fields are missing',sectionUnset:'(Not set)',sectionNote:'The section this work belongs to (only in this app, not sent to Bnder). Filtering by a section shows only that section\'s work.',inTaskFilter:'Show in board filter (work section)',adoptSections:'Move under this section (make it an intermediate section)',moveLeft:'Move left',moveRight:'Move right',addMilestone:'Add Milestone',editMilestone:'Edit Milestone',milestoneName:'Name',date:'Date',askedOf:'Who',actions:'Actions',rolesOf:'Roles',seeBoard:'See on board',stepDown:'Step down as leader',representative:'Representative',representativeUnset:'No representative yet',subsection:'Subsection',addSubsection:'Add Subsection',parentSection:'Parent section',noParent:'(No parent = section)',dropBetween:'Drop here (under %s)',dropTop:'Drop here (top level)',currentHere:'already here'}};
 // Bnder task number in front of the title, Lychee Redmine style:
 // "#29 第1話の脚本製作". Unlinked tickets have no number yet.
 const num=t=>t&&t.bnder_task_id?'#'+t.bnder_task_id+' ':'';
@@ -273,10 +273,11 @@ async function dropOn(ev,targetId){
     await reloadData();}
   catch(e){alert(T[LANG].failed+': '+e.message);}
 }
-// Dropping a card on a board column moves it there: the Done
-// column completes it (status done, reflected to Bnder like a
-// popup save); dropping a done card on any other column brings
-// it back to todo, and its period column follows its dates.
+// Board columns are statuses (未着手 / 進行中 / 完了), nothing
+// else: overdue and no-due-date are a different axis (dates), so
+// they show as card tags and filter chips, never as columns --
+// an overdue todo is still a todo. Dropping a card on a column
+// sets that status (reflected to Bnder like a popup save).
 // Dropping on a card still makes it that card's child (dropOn
 // stops propagation, so the column never sees that drop).
 async function setTicketStatus(id,status){
@@ -291,8 +292,8 @@ async function dropOnColumn(ev,key){
   if(!id) return;
   const t=ticketById(id);
   if(!t) return;
-  if(key==='done'&&t.status!=='done') await setTicketStatus(id,'done');
-  else if(key!=='done'&&t.status==='done') await setTicketStatus(id,'todo');
+  const cur=t.status==='open'?'todo':t.status;
+  if(cur!==key) await setTicketStatus(id,key);
 }
 const dragAttrs=id=>canEdit()
   ? ` draggable="true" ondragstart="dragStart(event,${id})" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropOn(event,${id})"`
@@ -446,16 +447,31 @@ function ticketRow(t){
     <div class="right">${dateLabel(t)}<br><span class="muted">${esc(statusLabel(t.status))}</span></div></div>`;
 }
 function board(list){
-  const cols=[['overdue',T[LANG].colOverdue],['now',T[LANG].colNow],['later',T[LANG].colLater],['nodate',T[LANG].colNoDate],['done',T[LANG].colDone]];
+  // Status columns only. Within a column, overdue first, then by
+  // due date, no-date last (children still follow their parent
+  // when both are in the column).
+  const cols=[['todo',T[LANG].stTodo],['in_progress',T[LANG].stDoing],['done',T[LANG].stDone]];
+  const statusOf=t=>t.status==='open'?'todo':t.status;
   return `<div class="board-scroll"><div class="board">`+cols.map(([key,label])=>{
-    const cards=treeOrder(list.filter(t=>periodState(t)===key));
+    const cards=treeOrder(list.filter(t=>statusOf(t)===key).slice()
+      .sort((a,b)=>{
+        const ao=a.end_date&&a.end_date<today()?0:1;
+        const bo=b.end_date&&b.end_date<today()?0:1;
+        if(ao!==bo) return ao-bo;
+        return (a.end_date||'9999')<(b.end_date||'9999')?-1:1;
+      }));
     return `<div class="col"${canEdit()?` ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropOnColumn(event,'${key}')"` :''}><h4>${label} <span class="n">${cards.length}</span></h4>`+
       cards.map(t=>{const depth=depthOf(t);
+        const tags=key==='done'?[]:nextTags(t);
+        const actions=key==='done'
+          ? editBtn(`<button type="button" class="btn-small" onclick="event.stopPropagation();setTicketStatus(${t.id},'todo')">${T[LANG].reopen}</button>`)
+          : editBtn(`<button type="button" class="btn-small" onclick="event.stopPropagation();setTicketStatus(${t.id},'${key==='todo'?'in_progress':'todo'}')">${key==='todo'?T[LANG].startWork:T[LANG].backTodo}</button>`)
+            +' '+editBtn(`<button type="button" class="btn-small" onclick="event.stopPropagation();setTicketStatus(${t.id},'done')">${T[LANG].complete}</button>`);
         return `<div class="kcard" role="button" tabindex="0" onclick="openDetail(${t.id})" onkeydown="if(event.key==='Enter')openDetail(${t.id})" style="margin-left:${depth*14}px"${dragAttrs(t.id)}><span class="t">${depth?'↳ ':''}${esc(titleOf(t))}</span>
         <span class="meta">${people(t)}${childrenLabel(t)?' ・ '+childrenLabel(t):''}</span>
         ${parentLabel(t)?`<span class="meta">${parentLabel(t)}</span>`:''}
-        <span class="meta">${dateLabel(t)}</span>
-        ${editBtn(`<button type="button" class="btn-small" onclick="event.stopPropagation();setTicketStatus(${t.id},'${key==='done'?'todo':'done'}')">${key==='done'?T[LANG].reopen:T[LANG].complete}</button>`)}</div>`;}).join('')+'</div>';
+        <span class="meta">${dateLabel(t)}${tags.length?' '+tags.map(([cls,label])=>`<span class="tag ${cls}">${esc(label)}</span>`).join(''):''}</span>
+        ${actions}</div>`;}).join('')+'</div>';
   }).join('')+'</div></div>';
 }
 // Assignment Pending: its own page, same level as the board.
@@ -823,6 +839,81 @@ function sectionOptions(t){
   return `<option value=""${cur?'':' selected'}>${T[LANG].sectionUnset}</option>`
     +secs.map(sec=>`<option value="${esc(sec.id)}"${sec.id===cur?' selected':''}>${esc(sec.name)}</option>`).join('');
 }
+function projectOptions(t){
+  const cur=t&&t.project_id?String(t.project_id):'';
+  return `<option value=""${cur?'':' selected'}>${T[LANG].noProject}</option>`
+    +(DATA.projects||[]).map(p=>`<option value="${esc(p.id)}"${String(p.id)===cur?' selected':''}>${esc(p.name)}</option>`).join('');
+}
+// Project create/edit lives inside the ticket popup (user
+// instruction): a small inline editor under the project picker,
+// so unsaved ticket edits are not lost by opening another modal.
+// Creating/editing a project is structural (manager / server
+// admin, like sections); picking an existing one is a ticket edit.
+const projectManagerText=()=>AUTH&&AUTH.manager_role_configured
+  ?T[LANG].projectManagerOnly:T[LANG].projectManagerOnlyServerAdmin;
+const projectBtn=html=>isManager()?html
+  :`<span class="dis-wrap" data-tip="${esc(canEdit()?projectManagerText():T[LANG].loginRequired)}">${html.replace('<button','<button disabled')}</span>`;
+function projectField(t,dis,required){
+  const x=T[LANG];
+  return `<div class="sub-field"><span class="field-label">${x.project}${required?'＊':''} ${tip(x.projectNote)}</span>
+    <select name="project_id"${dis}${required?' required':''}>${projectOptions(t)}</select>
+    <div class="tform-actions">
+      ${projectBtn(`<button type="button" class="btn-small" onclick="toggleProjectEditor(this,'new')">+ ${x.addProject}</button>`)}
+      ${projectBtn(`<button type="button" class="btn-small" onclick="toggleProjectEditor(this,'edit')">${x.editProject}</button>`)}
+    </div>
+    <div class="project-editor" hidden>
+      <label>${x.projectName}＊<input name="project_name" maxlength="32" onkeydown="if(event.key==='Enter'){event.preventDefault();saveProjectEditor(this);}"></label>
+      <label>${x.projectDeadline}<input type="date" name="project_deadline"></label>
+      <div class="tform-actions">
+        <button type="button" class="btn-small" onclick="saveProjectEditor(this)">${x.saveProject}</button>
+        <button type="button" class="btn-small" onclick="this.closest('.project-editor').hidden=true">${x.close}</button>
+      </div>
+      <p class="muted project-editor-result"></p>
+    </div></div>`;
+}
+function toggleProjectEditor(btn,mode){
+  const f=btn.closest('form'); if(!f) return;
+  const ed=f.querySelector('.project-editor'); if(!ed) return;
+  const sel=f.querySelector('select[name="project_id"]');
+  const nameIn=ed.querySelector('input[name="project_name"]');
+  const dateIn=ed.querySelector('input[name="project_deadline"]');
+  const out=ed.querySelector('.project-editor-result');
+  if(mode==='edit'){
+    const proj=(DATA.projects||[]).find(p=>String(p.id)===String(sel.value));
+    if(!proj){if(out)out.textContent=T[LANG].noProject;ed.hidden=false;return;}
+    ed.dataset.projectId=proj.id;
+    nameIn.value=proj.name||''; dateIn.value=proj.deadline||'';
+  }else{
+    ed.dataset.projectId='';
+    nameIn.value=''; dateIn.value='';
+  }
+  if(out)out.textContent='';
+  ed.hidden=false;
+  nameIn.focus({preventScroll:true});
+}
+async function saveProjectEditor(el){
+  const f=el.closest('form'); if(!f) return;
+  const ed=f.querySelector('.project-editor');
+  const out=ed.querySelector('.project-editor-result');
+  const name=ed.querySelector('input[name="project_name"]').value.trim();
+  const deadline=ed.querySelector('input[name="project_deadline"]').value||null;
+  if(!name){if(out)out.textContent=T[LANG].failed+': '+T[LANG].projectName;return;}
+  const pid=ed.dataset.projectId||'';
+  try{
+    const data=await apiPost(pid?'/api/projects/'+encodeURIComponent(pid)+'/update':'/api/projects',
+      {name,deadline});
+    await reloadData();
+    // Refresh the picker in place; the rest of the ticket form
+    // (unsaved edits included) stays as it is.
+    const sel=f.querySelector('select[name="project_id"]');
+    const chosen=data.project?String(data.project.id):sel.value;
+    sel.innerHTML=projectOptions({project_id:chosen});
+    sel.value=chosen;
+    ed.hidden=true;
+    const res=f.querySelector('#formResult');
+    if(res)res.textContent=data.warning||T[LANG].projectSaved;
+  }catch(e){if(out)out.textContent=T[LANG].failed+': '+e.message;}
+}
 function ticketForm(t,waitingId,forceNew,childrenHtml){
   const x=T[LANG], isNew=forceNew||!t;
   const dis=canEdit()?'':' disabled'; // view-only: read, not edit
@@ -832,21 +923,29 @@ function ticketForm(t,waitingId,forceNew,childrenHtml){
     .map(a=>String(a.discord_id||'')).filter(Boolean);
   // 主担当/副担当 stack vertically: side by side, the tall sub
   // list stretches the main dropdown to its height.
+  // Required on creation: title, start/end dates, project.
+  // Assignee is never forced (unassigned is a real state);
+  // section, parent and description stay optional. Editing an
+  // existing ticket only requires the title, so legacy tickets
+  // without dates/project can still be edited.
+  const req=isNew?' required':'', mark=isNew?'＊':'';
   return `<form id="ticketForm" class="tform" data-waiting="${waitingId||''}">
-    <label>${x.title}<input name="title" required maxlength="1250" value="${esc(t.title)}"${dis}></label>
+    ${isNew?`<p class="muted">${x.requiredNote}</p>`:''}
+    <label>${x.title}＊<input name="title" required maxlength="1250" value="${esc(t.title)}"${dis}></label>
     <label>${x.status}<select name="status"${dis}>
       ${[['todo',x.stTodo],['in_progress',x.stDoing],['done',x.stDone]]
         .map(([v,l])=>`<option value="${v}"${(t.status===v||(v==='todo'&&t.status==='open'))?' selected':''}>${l}</option>`).join('')}
     </select></label>
     <div class="tform-grid">
-      <label>${x.start}<input type="date" name="start_date" value="${esc(t.start_date||'')}"${dis}></label>
-      <label>${x.end}<input type="date" name="end_date" value="${esc(t.end_date||'')}"${dis}></label>
+      <label>${x.start}${mark}<input type="date" name="start_date" value="${esc(t.start_date||'')}"${dis}${req}></label>
+      <label>${x.end}${mark}<input type="date" name="end_date" value="${esc(t.end_date||'')}"${dis}${req}></label>
     </div>
     <label>${x.mainAssignee}<select name="main_assignee"${dis}><option value="">${x.noMain}</option>${assigneeOptions(mainSel?[mainSel]:[],subSel)}</select></label>
     <div class="sub-field"><span class="field-label">${x.subAssignees} ${tip(x.assigneeNote)}</span>
       <div id="subAssignees">${subSel.map((id,i)=>subAssigneeRow(id,[mainSel,...subSel.filter((_,j)=>j!==i)].filter(Boolean))).join('')}</div>
       ${editBtn(`<button type="button" class="add-sub" data-action="add-sub">+ ${x.addSubAssignee}</button>`)}
     </div>
+    ${projectField(t,dis,isNew)}
     <label><span>${x.section} ${tip(x.sectionNote)}</span><select name="section_id"${dis}>${sectionOptions(t)}</select></label>
     <label><span>${x.parent} ${tip(x.parentNote)}</span><select name="parent_id"${dis}>${parentOptions(t)}</select></label>
     ${childrenHtml||''}
@@ -920,8 +1019,10 @@ function openDetail(id,commentNum){
 }
 function openNew(waitingId,title){
   OPEN_TICKET=null; OPEN_COMMENT=null;
+  // A new ticket starts in the project being filtered to, if any.
+  const projId=(PROJECT_FILTER&&PROJECT_FILTER!=='__none__')?PROJECT_FILTER:null;
   openModal(`<div class="detail-head"><h2>${T[LANG].newTicket}</h2></div>`
-    +ticketForm(title?{title,start_date:today(),end_date:'',status:'todo',description:'',assignees:[]}:null,waitingId,true));
+    +ticketForm({title:title||'',start_date:today(),end_date:'',status:'todo',description:'',assignees:[],project_id:projId},waitingId,true));
   const f=$('#ticketForm');
   f.onsubmit=async ev=>{ev.preventDefault();await saveTicket(null,f);};
 }
@@ -935,6 +1036,7 @@ function openNewChild(parentId){
     <p class="meta">↳ ${T[LANG].childOf}: ${esc(titleOf(par))}</p></div>`
     +ticketForm({title:'',start_date:today(),end_date:'',status:'todo',
       description:'',assignees:[],parent_id:parentId,
+      project_id:par.project_id||null,
       section_id:par.section_id||null},null,true));
   const f=$('#ticketForm');
   f.onsubmit=async ev=>{ev.preventDefault();await saveTicket(null,f);};
@@ -949,10 +1051,10 @@ function openNewChild(parentId){
 const helpBtn=page=>`<button type="button" class="page-help" onclick="openHelp('${page}')" aria-label="${esc(T[LANG].help)}"><span class="help-q" aria-hidden="true">?</span>${T[LANG].help}</button>`;
 const PAGE_HELP={
  board:{
-  ja:{body:'遅れあり／TODO／今後のタスク／期限不明／完了の列で、いまの立ち位置が見えます。「自分の作業」では自分の担当だけが出ます。',
-      steps:['カードをクリックすると、ポップアップでチケットを見て編集できます。','プロジェクトのドロップダウンで、そのプロジェクトの作業だけに絞れます（チームの状態・自分の作業とも）。','セクションのドロップダウンで、そのセクションの作業だけに絞れます。チケットのセクションはポップアップで設定します。','カードを完了の列へドラッグするか「完了」を押すと完了になります。完了のカードを他の列へドラッグするか「戻す」を押すと未着手に戻ります。','タスクを別のタスクに重ねると子タスクになります（このアプリ上だけの設定です）。']},
-  en:{body:'Overdue / TODO / Upcoming Tasks / No Due Date / Done columns show where things stand. My Work shows only your tickets.',
-      steps:['Click a card to view and edit the ticket in a popup.','The Project dropdown narrows to that project\'s work (both Team Status and My Work).','The Section dropdown narrows to that section\'s work. A ticket\'s section is set in its popup.','Drag a card to the Done column (or press Done) to complete it. Drag a done card to another column (or press Reopen) to bring it back.','Drop a task onto another task to make it a child (only in this app).']}},
+  ja:{body:'未着手／進行中／完了のステータス列で、いまの立ち位置が見えます。遅れや期限不明はカードの表示と絞り込みで分かります。「自分の作業」では自分の担当だけが出ます。',
+      steps:['カードをクリックすると、ポップアップでチケットを見て編集できます。','プロジェクトのドロップダウンで、そのプロジェクトの作業だけに絞れます（チームの状態・自分の作業とも）。','セクションのドロップダウンで、そのセクションの作業だけに絞れます。チケットのセクションはポップアップで設定します。','カードを別の列へドラッグするか、カードのボタンでステータスを変えられます。','チケットのプロジェクトはポップアップで設定します。プロジェクトの追加・編集もポップアップからできます。','タスクを別のタスクに重ねると子タスクになります（このアプリ上だけの設定です）。']},
+  en:{body:'To do / In progress / Done status columns show where things stand. Overdue and no due date show as card tags and filters. My Work shows only your tickets.',
+      steps:['Click a card to view and edit the ticket in a popup.','The Project dropdown narrows to that project\'s work (both Team Status and My Work).','The Section dropdown narrows to that section\'s work. A ticket\'s section is set in its popup.','Drag a card to another column, or use its buttons, to change its status.','A ticket\'s project is set in its popup, where projects can also be added and edited.','Drop a task onto another task to make it a child (only in this app).']}},
  waiting:{
   ja:{body:'誰かに担当をお願いしていて、返事を待っていることが並びます。ボードの状態ではなく、独立した項目です。合意が取れるまでは、その人の担当や遅れにはなりません。「自分の作業」では自分宛ての分だけが出ます。',
       steps:['「完了」で消せます。チケットを作るまでもないものはこれで終わらせます。','「チケット作成」でチケットにできます。対応するチケットが作られると自動で完了になります。']},
@@ -986,9 +1088,9 @@ function openHelp(page){
   let c=h[LANG];
   if(page==='board'&&NO_WAITING){
     c=LANG==='ja'
-      ? {body:'遅れあり／TODO／今後のタスク／期限不明／完了の列で、いまの立ち位置が見えます。「自分の作業」では自分の担当だけが出ます。',
+      ? {body:'未着手／進行中／完了のステータス列で、いまの立ち位置が見えます。遅れや期限不明はカードの表示と絞り込みで分かります。「自分の作業」では自分の担当だけが出ます。',
          steps:c.steps.slice(0,2)}
-      : {body:'Overdue / TODO / Upcoming Tasks / No Due Date / Done columns show where things stand. My Work shows only your tickets.',
+      : {body:'To do / In progress / Done status columns show where things stand. Overdue and no due date show as card tags and filters. My Work shows only your tickets.',
          steps:c.steps.slice(0,2)};
   }
   openModal(`<div class="detail-head"><h2>${esc(label)} — ${T[LANG].help}</h2></div>
@@ -1072,6 +1174,7 @@ async function saveTicket(id,f){
     start_date:fd.get('start_date')||null,end_date:fd.get('end_date')||null,
     description:fd.get('description')||'',
     parent_id:fd.get('parent_id')?Number(fd.get('parent_id')):null,
+    project_id:fd.get('project_id')||null,
     section_id:fd.get('section_id')?Number(fd.get('section_id')):null,
     main_assignee_id:fd.get('main_assignee')||null,
     sub_assignee_ids:[...new Set(fd.getAll('sub_assignees').filter(Boolean))].filter(id=>id!==fd.get('main_assignee'))};
@@ -1700,9 +1803,17 @@ function pageTimeline(list){
 function pageWork(list){
   const t=T[LANG];
   const open=list.filter(x=>x.status!=='done'), done=list.filter(x=>x.status==='done');
+  // Tickets with no project (or a project that no longer exists)
+  // get their own group at the end instead of vanishing.
+  const known=new Set((DATA.projects||[]).map(p=>p.id));
+  const groups=[...(DATA.projects||[]),
+    ...(open.some(x=>!known.has(x.project_id))
+      ? [{id:'__none__',name:t.noProject}] : [])];
   return `${loginBanner()}${filterChips()}<section class="card" id="work"><h2>${t.work} ${helpBtn('work')}</h2>
-    ${DATA.projects.map(p=>{
-      const own=open.filter(x=>x.project_id===p.id);
+    ${groups.map(p=>{
+      const own=p.id==='__none__'
+        ? open.filter(x=>!known.has(x.project_id))
+        : open.filter(x=>x.project_id===p.id);
       if(!own.length) return '';
       // Parents are shown too, children indented under them. A parent
       // often lives under another project (Bnder: default) while its
@@ -1777,8 +1888,9 @@ function openCreateTopic(){
   const t=T[LANG];
   openModal(`<div class="detail-head"><h2>${t.createTopic}</h2></div>
   <form id="topicForm" class="tform">
-    <label>${t.topicTitle}<input name="title" required maxlength="100"></label>
-    <label>${t.description}<textarea name="description" rows="5" maxlength="2000"></textarea></label>
+    <p class="muted">${t.requiredNote}</p>
+    <label>${t.topicTitle}＊<input name="title" required maxlength="100"></label>
+    <label>${t.description}＊<textarea name="description" rows="5" maxlength="2000" required></textarea></label>
     <label>${t.topicImage}<input type="file" name="image" accept="image/*"></label>
     <div class="tform-actions"><button type="submit" class="primary">${t.createTopicBtn}</button>
       <button type="button" onclick="closeDetail()">${t.close}</button></div>

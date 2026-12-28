@@ -130,7 +130,7 @@ main{max-width:1180px;margin:auto;padding:8px 20px 64px}
 .board-scroll{max-height:min(60dvh,620px);overflow:auto;
   border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
   padding:0 2px}
-.board{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:22px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(170px,1fr));gap:22px}
 .col h4{margin:0 0 4px;font-size:12px;letter-spacing:.08em;
   border-bottom:2px solid var(--ink);padding:8px 0 6px;
   position:sticky;top:0;background:var(--paper);z-index:1}
@@ -262,6 +262,8 @@ dialog#detail::backdrop{background:rgba(27,24,21,.45)}
   justify-self:start}
 .add-sub:hover:not(:disabled){background:var(--ink);color:var(--paper)}
 .add-sub:disabled{opacity:.45;cursor:default}
+.project-editor{display:grid;gap:10px;border:1px solid var(--rule);padding:12px}
+.project-editor[hidden]{display:none}
 .tform .subtasks{margin-top:0}
 .tform-actions{display:flex;gap:12px;flex-wrap:wrap}
 .tform-actions button{font:inherit;font-size:13.5px;background:transparent;color:var(--ink);
@@ -458,7 +460,7 @@ body.org-dragging-section .org-insert-root{width:min(560px,92%)}
   // Activity cannot be reloaded, so an unversioned app.js kept
   // serving the previous build. Ask version.json without cache
   // and load exactly that app.js; bump version.json on deploy.
-  var BUILD='202612281736';
+  var BUILD='202612281742';
   window.PROJECT_TRACKER_BUILD=BUILD;
   var done=false;
   function load(v){
