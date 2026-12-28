@@ -30,8 +30,26 @@ const params = new URLSearchParams(location.search);
 // In a plain browser the page is view-only unless a session from
 // before already exists; editing happens from the Activity.
 const IN_DISCORD = params.has('frame_id');
-const CIRCLE = params.get('circle') || params.get('guild_id')
-  || (/^\d+$/.test(params.get('custom_id')||'') ? params.get('custom_id') : '');
+// The circle identifier is attached from the start: Discord puts
+// guild_id (and channel_id) on the Activity launch URL, and the
+// pinned launch button's custom_id also carries the guild ID
+// ("launch-project-tracker:<guild_id>", verified by the
+// Interactions endpoint against the interaction's guild_id).
+// Inside Discord the launch guild wins over any circle/custom_id
+// parameter, so a button pinned in one server can never open
+// another server's board. The custom_id parameter of a launch
+// link (discord.com/activities/<app>?custom_id=<guild_id>, or
+// the button form above) is the fallback for DM launches, which
+// have no guild_id.
+const _digits=v=>(/^\d+$/.test(v||'')?v:'');
+const _customGuild=(()=>{const c=params.get('custom_id')||'';
+  const m=c.match(/^launch-project-tracker:(\d+)$/);
+  return m?m[1]:_digits(c);})();
+const CIRCLE = IN_DISCORD
+  ? (_digits(params.get('guild_id')) || _customGuild
+     || _digits(params.get('circle')))
+  : (_digits(params.get('circle')) || _digits(params.get('guild_id'))
+     || _customGuild);
 const API_BASE = window.PROJECT_TRACKER_API_BASE ??
   (IN_DISCORD ? '/pt'
    : ['localhost','127.0.0.1'].includes(location.hostname) ? ''
