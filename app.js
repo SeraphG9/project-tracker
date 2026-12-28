@@ -1017,7 +1017,7 @@ function timeline(list,showMilestones){
   };
   const msRow=proj=>{
     const own=milestones.filter(m=>m.project_id===proj.id);
-    return `<div class="g-row g-ms-row"><div class="g-ms-name"><button class="linklike" onclick="goProject('${esc(proj.id)}')">◆ ${esc(proj.name)}</button></div>
+    return `<div class="g-row g-ms-row"><div class="g-name g-ms-name"><button class="linklike" onclick="goProject('${esc(proj.id)}')">◆ ${esc(proj.name)}</button></div>
      <div class="g-track g-ms-track" data-tip="${esc(t.addMilestone)}" onclick="milestoneLineClick(event,'${esc(proj.id)}','${dstr(min)}','${dstr(max)}')">${todayLine}<span class="g-ms-line"></span>${own.map(msMark).join('')}</div>
      <div class="g-dates">${own.map(m=>esc(m.date.slice(5))).join(' / ')}</div></div>`;
   };
