@@ -161,12 +161,12 @@ const T={
      topics:'次の作業',board:'ボード',load:'タスクの割り当て状況',loadLegend:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明　書類＝担当依頼中',loadLegendNoWaiting:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明',filteredBy:'で絞り込み中',
      colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',colDone:'完了',reopen:'戻す',
      fAll:'すべて',fOverdue:'遅れあり',fNow:'期間中',fSoon:'7日以内',fNoDate:'期限不明',fUnassigned:'担当未定',
-     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'編集や「自分の作業」は、DiscordのActivityから開くと自動で認証されて使えます。ブラウザでは閲覧のみです。',activityAuthing:'Discordで自動認証しています…',activityAuthFailed:'Discordでの自動認証に失敗しました。閲覧のみになっています。',activityRetry:'再試行',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集はDiscordのActivityから開いてください（このサーバーのメンバーとして自動で認証されます）',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',assigneeNotePlain:'主担当は1人、副担当は複数人まで設定できます。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',createPlain:'作成',confirmDeletePlain:'このチケットを削除します。よろしいですか？',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',copyFailed:'コピーできませんでした。下のリンクを手でコピーしてください',editComment:'編集',deleteComment:'削除',saveComment:'保存',cancelEdit:'キャンセル',confirmDeleteComment:'このコメントを削除します。よろしいですか？',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discForum:'拾うフォーラム',discForumSet:'設定',memberRole:'メンバーとして数えるロール',memberRoleUnset:'（未設定＝サーバーの全員）',memberRoleNote:'選んだロールを持つ人だけをメンバーとして数えます。未設定ならサーバーの人間メンバー全員です。',importRoles:'ロールからインポート',importRolesTitle:'ロールからセクションをインポート',importRolesNote:'選んだロールを、そのロール名のままセクションとして取り込みます。ロール保持者はそのセクションのメンバーになります。既に同じ名前のセクションがある場合は、そのセクションに紐づけて重複を作りません。',importRolesSearch:'ロール名で絞り込む',importRolesAll:'表示中をすべて選択',importRolesNone:'選択を解除',importRolesMembers:'ロール保持者をセクションのメンバーにする',importRolesSync:'ロールから外れた人をセクションからも外す',importRolesBtn:'選んだロールをインポート',importRolesPick:'インポートするロールを選んでください',importRolesEmpty:'インポートできるロールがありません（Botがサーバーのロールを取得できていない可能性があります）',importRolesDone:'インポートしました',identityLinks:'同一人物のアカウント',identityTitle:'同一人物のアカウントを紐づける',identityNote:'サブアカウントは名前が違うこともあるため、名前では判定せず、このサーバーのメンバーから手動で選んで紐づけます。紐づけたサブアカウントは組織図・メンバー一覧・担当候補に出なくなり、担当や割り当て状況も本アカウントのものとして数えます。サブアカウントで開いても、権限（マネージャー・管理者・サーバー管理者）・表示名・アバター・個人タスクまで、本アカウントと同じ人物として動きます。このアプリを共有するサーバーすべてに効きます。解除すると再び別々に表示されます（紐づけ時に本アカウントへ寄せた所属はそのままです）。',identitySub:'サブアカウント',identityMain:'本アカウント',identityLinkBtn:'紐づける',identityUnlink:'解除',identityNone:'紐づけはまだありません',identityConfirmUnlink:'この紐づけを解除します。サブアカウントが再び別々に表示されます。よろしいですか？',identitySame:'サブアカウントと本アカウントに同じアカウントは選べません',identityLinked:'紐づけました',identityUnlinked:'解除しました',filesScope:'ファイル',adminScope:'管理者設定',adminUnset:'（未設定）',knowledgeBase:'ナレッジベース',kbUnset:'ナレッジベースのURLが未設定です',filesUnset:'このサーバーの共有ドライブが未設定です',driveSetting:'共有ドライブ設定',remindDm:'DMでリマインド',remindedDm:'DMを送りました',lastReminded:'DM済み',remindDmNoId:'対象のDiscordアカウントが分からないため、DMを送れません',dmReminderSetting:'DMリマインド',dmReminderNote:'Task Managerの催促でまかなえない分だけを、Project Trackerから、そのチケット等へ直接起動するボタン付きでDMします（ブラウザのURLは送りません）。対象は担当依頼中、副担当の期限、Bnder未連携チケットの主担当の期限です。Bnder連携チケットの主担当の期限やマイルストーンはTask Managerに任せ、重ねて送りません。担当依頼中は2週間決まらない場合に初めて送り、以後2週間ごと（自動は最大4回まで）、期限は前日・当日・超過後は3日ごと（超過14日まで）に、1人1通にまとめて送ります。進捗確認botは、チケットにも担当依頼中にもなっていない会話上の待ちと、期限の無い合意済み作業の様子確認だけを担い、同じ件で重ねて催促しません。',dmReminderNoteNoBnder:'このサーバーではBnderが未導入のため、担当割当・コメント・期限・マイルストーン・担当依頼中を、Project Trackerから、そのチケット等へ直接起動するボタン付きでDMします（ブラウザのURLは送りません）。担当割当とコメントはその場で、担当依頼中は2週間決まらない場合に初めて送り以後2週間ごと（自動は最大4回まで）、期限は前日・当日・超過後は3日ごと（超過14日まで）、マイルストーンは前日と当日に、1人1通にまとめて送ります。',dmOn:'有効',dmOff:'無効',dmTurnOn:'有効にする',dmTurnOff:'無効にする',logoSetting:'ロゴ',logoNote:'ヘッダーのサークル名の横に出るロゴです。このサーバー専用で、PNG・JPEG・GIF・WebP・SVG（2MBまで）を選べます。',logoChoose:'画像を選ぶ',logoRemove:'ロゴを外す',logoSaved:'ロゴを設定しました',logoRemoved:'ロゴを外しました',driveRoot:'共有ドライブのID（またはフォルダURL）',driveRootNote:'このサーバー専用の共有ドライブを設定します。サーバーごとに別のドライブにできます。空にすると未設定になり、ファイルボタンは無効になります。サービスアカウントを、その共有ドライブのメンバー（コンテンツ管理者）に追加してください。',driveSaEmail:'サービスアカウント',driveSaMissing:'サービスアカウントのキーが未配置です。設定しても、キー配置まではファイル操作はできません。',kbUrl:'ナレッジベースのURL（任意）',filesTitle:'共有ドライブ',filesNote:'Googleログインは不要です。DiscordのActivityから開くと自動で認証され、追加・名前変更・移動・置き換え・ゴミ箱への移動ができます。削除はGoogle Driveと同じくゴミ箱への移動です。ファイル名をクリックすると、保存先を選んで端末へ書き出します。書き出したファイルを拡張子に紐づけられたアプリで開いて保存すると、この画面を開いている間はDriveへ自動で反映されます（ブラウザの仕様で、アプリ自体を自動起動することはできません）。保存先を選べない環境ではダウンロードになるので、ダウンロードしたファイルを開き、保存後は「置き換え」で反映してください。実行系のファイルは開かずダウンロードだけです。Googleドキュメント等はPDF等へ書き出してダウンロードします（保存してもDriveへは反映されません）。',localFiles:'端末で編集しているファイル',localSaved:'端末へ書き出しました。拡張子に紐づけられたアプリで開いて保存してください。保存するとDriveへ自動で反映されます（この画面を開いている間）。',localWatching:'変更を待っています（保存するとDriveへ反映されます）',localSyncing:'Driveへ反映しています…',localSynced:'Driveへ反映しました',localConflict:'Drive側も変更されています。上書きするか確認してください',localError:'Driveへ反映できませんでした',localSyncNow:'今すぐDriveへ反映',localOverwrite:'上書きして反映',localStop:'編集を終了',localTooLarge:'100MBを超えるファイルはこの画面から開けません。Google Driveから開いてください。',uploading:'アップロード中',uploadFailedDirect:'Driveへ直接送れませんでした',filesNotConfigured:'共有ドライブ連携の準備がまだできていません（サービスアカウント未設定）。',filesLogin:'ファイルはDiscordのActivityから開いたときに使えます（自動で認証されます）。Googleログインは不要です。',newFolder:'新規フォルダ',uploadFile:'アップロード',renameFile:'名前を変更',moveFile:'移動',replaceFile:'置き換え',trashFile:'ゴミ箱へ移動',openInDrive:'Driveで開く',folderName:'フォルダ名',fileName:'名前',modified:'更新日時',fileSize:'サイズ',confirmTrash:'「%s」をゴミ箱へ移動します。よろしいですか？',moveTo:'移動先フォルダ',rootFolder:'共有ドライブ',reloadFiles:'再読み込み',fileTooLarge:'この画面から追加できませんでした',roleMembers:'人',roleImported:'インポート済み',roleExistingSection:'既存セクション「%s」に紐づきます',roleManaged:'連携ロール',adminOnly:'この設定は管理者ロールを持つ人とサーバー管理者だけが変更できます',adminOnlyServerAdmin:'管理者ロールが無いため、この設定はサーバー管理者だけが変更できます',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',topicTag:'タグ',selectTag:'（選んでください）',createTopicBtn:'スレッドを作成',editTopic:'議題を編集',saveTopic:'保存してDiscordへ反映',topicImageReplace:'画像を差し替える（任意）',removeTopicImage:'画像を外す',topicEditNote:'タイトル・説明・画像を変更できます。説明と画像は、このアプリから作成した議題だけ変更できます（Discordで本人が投稿した議題は、Discordの仕様でタイトルだけ変更できます）。',openInDiscord:'Discordで開く',loginRequired:'この機能はDiscordのActivityから開いたときに使えます（自動で認証されます）',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',managerOnlyServerAdmin:'マネージャーロールが無いため、セクションの作成・編集はサーバー管理者だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',allProjects:'全プロジェクト',member:'メンバー',allMembers:'全メンバー',clearFilters:'フィルタをクリア',noProject:'（プロジェクト未設定）',project:'プロジェクト',projectNote:'このチケットが属するプロジェクトです。Bnderと連携したプロジェクトを選ぶと、Bnder側のタスクもそのプロジェクトへ移ります。連携していないプロジェクトは、このアプリ上の分類だけです。',projectNotePlain:'このチケットが属するプロジェクトです。',addProject:'プロジェクトを追加',editProject:'プロジェクトを編集',projectName:'プロジェクト名',projectDeadline:'プロジェクトの期限（任意）',saveProject:'プロジェクトを保存',projectSaved:'プロジェクトを保存しました',projectManagerOnly:'プロジェクトの作成・編集はマネージャーロールを持つ人だけが行えます',projectManagerOnlyServerAdmin:'マネージャーロールが無いため、プロジェクトの作成・編集はサーバー管理者だけが行えます',startWork:'進行中にする',backTodo:'未着手に戻す',requiredMark:'*必須',requiredMissing:'必須項目が未入力です',confirmClose:'保存していない変更があります。閉じますか？',discardClose:'閉じる',cancel:'戻る',confirmDeletePersonal:'この個人タスクを削除します。よろしいですか？',dateOrder:'終了日は開始日以降にしてください',sectionUnset:'（未設定）',sectionNote:'このチケットの作業のセクションです（このアプリ上だけの設定で、Bnderには送られません）。セクションで絞り込むと、そのセクションの作業だけが出ます。',sectionNotePlain:'このチケットの作業のセクションです。セクションで絞り込むと、そのセクションの作業だけが出ます。',inTaskFilter:'ボードの絞り込みに出す（作業のセクション）',adoptSections:'このセクションの下に移す（中間セクションにする）',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）',dropBetween:'ここに入れる（%sの下）',dropMiddle:'%sとその下のセクションの間に入れる（中間セクションにする）',dropTop:'ここに入れる（最上位）',dropUnderRep:'代表者の直下に入れる（他の最上位セクションはこの下へ移ります）',currentHere:'現在ここ'},
+     dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'編集や「自分の作業」は、DiscordのActivityから開くと自動で認証されて使えます。ブラウザでは閲覧のみです。',activityAuthing:'Discordで自動認証しています…',activityAuthFailed:'Discordでの自動認証に失敗しました。閲覧のみになっています。',activityRetry:'再試行',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集はDiscordのActivityから開いてください（このサーバーのメンバーとして自動で認証されます）',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',assigneeNotePlain:'主担当は1人、副担当は複数人まで設定できます。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',createPlain:'作成',confirmDeletePlain:'このチケットを削除します。よろしいですか？',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',copyFailed:'コピーできませんでした。下のリンクを手でコピーしてください',editComment:'編集',deleteComment:'削除',saveComment:'保存',cancelEdit:'キャンセル',confirmDeleteComment:'このコメントを削除します。よろしいですか？',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discForum:'拾うフォーラム',discForumSet:'設定',memberRole:'メンバーとして数えるロール',memberRoleUnset:'（未設定＝サーバーの全員）',memberRoleNote:'選んだロールを持つ人だけをメンバーとして数えます。未設定ならサーバーの人間メンバー全員です。',importRoles:'ロールからインポート',importRolesTitle:'ロールからセクションをインポート',importRolesNote:'選んだロールを、そのロール名のままセクションとして取り込みます。ロール保持者はそのセクションのメンバーになります。既に同じ名前のセクションがある場合は、そのセクションに紐づけて重複を作りません。',importRolesSearch:'ロール名で絞り込む',importRolesAll:'表示中をすべて選択',importRolesNone:'選択を解除',importRolesMembers:'ロール保持者をセクションのメンバーにする',importRolesSync:'ロールから外れた人をセクションからも外す',importRolesBtn:'選んだロールをインポート',importRolesPick:'インポートするロールを選んでください',importRolesEmpty:'インポートできるロールがありません（Botがサーバーのロールを取得できていない可能性があります）',importRolesDone:'インポートしました',identityLinks:'同一人物のアカウント',identityTitle:'同一人物のアカウントを紐づける',identityNote:'サブアカウントは名前が違うこともあるため、名前では判定せず、このサーバーのメンバーから手動で選んで紐づけます。紐づけたサブアカウントは組織図・メンバー一覧・担当候補に出なくなり、担当や割り当て状況も本アカウントのものとして数えます。サブアカウントで開いても、権限（マネージャー・管理者・サーバー管理者）・表示名・アバター・個人タスクまで、本アカウントと同じ人物として動きます。このアプリを共有するサーバーすべてに効きます。解除すると再び別々に表示されます（紐づけ時に本アカウントへ寄せた所属はそのままです）。',identitySub:'サブアカウント',identityMain:'本アカウント',identityLinkBtn:'紐づける',identityUnlink:'解除',identityNone:'紐づけはまだありません',identityConfirmUnlink:'この紐づけを解除します。サブアカウントが再び別々に表示されます。よろしいですか？',identitySame:'サブアカウントと本アカウントに同じアカウントは選べません',identityLinked:'紐づけました',identityUnlinked:'解除しました',filesScope:'ファイル',adminScope:'管理者設定',adminUnset:'（未設定）',knowledgeBase:'ナレッジベース',kbUnset:'ナレッジベースのURLが未設定です',filesUnset:'このサーバーの共有ドライブが未設定です',driveSetting:'共有ドライブ設定',remindDm:'DMでリマインド',remindedDm:'DMを送りました',lastReminded:'DM済み',remindDmNoId:'対象のDiscordアカウントが分からないため、DMを送れません',dmReminderSetting:'DMリマインド',dmReminderNote:'Task Managerの催促でまかなえない分だけを、Project Trackerから、そのチケット等へ直接起動するボタン付きでDMします（ブラウザのURLは送りません）。対象は担当依頼中、副担当の期限、Bnder未連携チケットの主担当の期限です。Bnder連携チケットの主担当の期限やマイルストーンはTask Managerに任せ、重ねて送りません。担当依頼中は2週間決まらない場合に初めて送り、以後2週間ごと（自動は最大4回まで）、期限は前日・当日・超過後は3日ごと（超過14日まで）に、1人1通にまとめて送ります。進捗確認botは、チケットにも担当依頼中にもなっていない会話上の待ちと、期限の無い合意済み作業の様子確認だけを担い、同じ件で重ねて催促しません。',dmReminderNoteNoBnder:'このサーバーではBnderが未導入のため、担当割当・コメント・期限・マイルストーン・担当依頼中を、Project Trackerから、そのチケット等へ直接起動するボタン付きでDMします（ブラウザのURLは送りません）。担当割当とコメントはその場で、担当依頼中は2週間決まらない場合に初めて送り以後2週間ごと（自動は最大4回まで）、期限は前日・当日・超過後は3日ごと（超過14日まで）、マイルストーンは前日と当日に、1人1通にまとめて送ります。',dmOn:'有効',dmOff:'無効',dmTurnOn:'有効にする',dmTurnOff:'無効にする',logoSetting:'ロゴ',logoNote:'ヘッダーのサークル名の横に出るロゴです。このサーバー専用で、PNG・JPEG・GIF・WebP・SVG（2MBまで）を選べます。',logoChoose:'画像を選ぶ',logoRemove:'ロゴを外す',logoSaved:'ロゴを設定しました',logoRemoved:'ロゴを外しました',driveRoot:'共有ドライブのID（またはフォルダURL）',driveRootNote:'このサーバー専用の共有ドライブを設定します。サーバーごとに別のドライブにできます。空にすると未設定になり、ファイルボタンは無効になります。サービスアカウントを、その共有ドライブのメンバー（コンテンツ管理者）に追加してください。',driveSaEmail:'サービスアカウント',driveSaMissing:'サービスアカウントのキーが未配置です。設定しても、キー配置まではファイル操作はできません。',kbUrl:'ナレッジベースのURL（任意）',filesTitle:'共有ドライブ',filesNote:'Googleログインは不要です。DiscordのActivityから開くと自動で認証され、追加・名前変更・移動・置き換え・ゴミ箱への移動ができます。削除はGoogle Driveと同じくゴミ箱への移動です。ファイル名をクリックすると、保存先を選んで端末へ書き出します。書き出したファイルを拡張子に紐づけられたアプリで開いて保存すると、この画面を開いている間はDriveへ自動で反映されます（ブラウザの仕様で、アプリ自体を自動起動することはできません）。保存先を選べない環境ではダウンロードになるので、ダウンロードしたファイルを開き、保存後は「置き換え」で反映してください。実行系のファイルは開かずダウンロードだけです。Googleドキュメント等はPDF等へ書き出してダウンロードします（保存してもDriveへは反映されません）。',localFiles:'端末で編集しているファイル',localSaved:'端末へ書き出しました。拡張子に紐づけられたアプリで開いて保存してください。保存するとDriveへ自動で反映されます（この画面を開いている間）。',localWatching:'変更を待っています（保存するとDriveへ反映されます）',localSyncing:'Driveへ反映しています…',localSynced:'Driveへ反映しました',localConflict:'Drive側も変更されています。上書きするか確認してください',localError:'Driveへ反映できませんでした',localSyncNow:'今すぐDriveへ反映',localOverwrite:'上書きして反映',localStop:'編集を終了',localTooLarge:'100MBを超えるファイルはこの画面から開けません。Google Driveから開いてください。',uploading:'アップロード中',uploadDone:'完了',uploadFailedDirect:'Driveへ直接送れませんでした',filesNotConfigured:'共有ドライブ連携の準備がまだできていません（サービスアカウント未設定）。',filesLogin:'ファイルはDiscordのActivityから開いたときに使えます（自動で認証されます）。Googleログインは不要です。',newFolder:'新規フォルダ',uploadFile:'アップロード',renameFile:'名前を変更',moveFile:'移動',replaceFile:'置き換え',trashFile:'ゴミ箱へ移動',openInDrive:'Driveで開く',folderName:'フォルダ名',fileName:'名前',modified:'更新日時',fileSize:'サイズ',confirmTrash:'「%s」をゴミ箱へ移動します。よろしいですか？',moveTo:'移動先フォルダ',rootFolder:'共有ドライブ',reloadFiles:'再読み込み',fileTooLarge:'この画面から追加できませんでした',roleMembers:'人',roleImported:'インポート済み',roleExistingSection:'既存セクション「%s」に紐づきます',roleManaged:'連携ロール',adminOnly:'この設定は管理者ロールを持つ人とサーバー管理者だけが変更できます',adminOnlyServerAdmin:'管理者ロールが無いため、この設定はサーバー管理者だけが変更できます',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',topicTag:'タグ',selectTag:'（選んでください）',createTopicBtn:'スレッドを作成',editTopic:'議題を編集',saveTopic:'保存してDiscordへ反映',topicImageReplace:'画像を差し替える（任意）',removeTopicImage:'画像を外す',topicEditNote:'タイトル・説明・画像を変更できます。説明と画像は、このアプリから作成した議題だけ変更できます（Discordで本人が投稿した議題は、Discordの仕様でタイトルだけ変更できます）。',openInDiscord:'Discordで開く',loginRequired:'この機能はDiscordのActivityから開いたときに使えます（自動で認証されます）',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',managerOnlyServerAdmin:'マネージャーロールが無いため、セクションの作成・編集はサーバー管理者だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',allProjects:'全プロジェクト',member:'メンバー',allMembers:'全メンバー',clearFilters:'フィルタをクリア',noProject:'（プロジェクト未設定）',project:'プロジェクト',projectNote:'このチケットが属するプロジェクトです。Bnderと連携したプロジェクトを選ぶと、Bnder側のタスクもそのプロジェクトへ移ります。連携していないプロジェクトは、このアプリ上の分類だけです。',projectNotePlain:'このチケットが属するプロジェクトです。',addProject:'プロジェクトを追加',editProject:'プロジェクトを編集',projectName:'プロジェクト名',projectDeadline:'プロジェクトの期限（任意）',saveProject:'プロジェクトを保存',projectSaved:'プロジェクトを保存しました',projectManagerOnly:'プロジェクトの作成・編集はマネージャーロールを持つ人だけが行えます',projectManagerOnlyServerAdmin:'マネージャーロールが無いため、プロジェクトの作成・編集はサーバー管理者だけが行えます',startWork:'進行中にする',backTodo:'未着手に戻す',requiredMark:'*必須',requiredMissing:'必須項目が未入力です',confirmClose:'保存していない変更があります。閉じますか？',discardClose:'閉じる',cancel:'戻る',confirmDeletePersonal:'この個人タスクを削除します。よろしいですか？',dateOrder:'終了日は開始日以降にしてください',sectionUnset:'（未設定）',sectionNote:'このチケットの作業のセクションです（このアプリ上だけの設定で、Bnderには送られません）。セクションで絞り込むと、そのセクションの作業だけが出ます。',sectionNotePlain:'このチケットの作業のセクションです。セクションで絞り込むと、そのセクションの作業だけが出ます。',inTaskFilter:'ボードの絞り込みに出す（作業のセクション）',adoptSections:'このセクションの下に移す（中間セクションにする）',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）',dropBetween:'ここに入れる（%sの下）',dropMiddle:'%sとその下のセクションの間に入れる（中間セクションにする）',dropTop:'ここに入れる（最上位）',dropUnderRep:'代表者の直下に入れる（他の最上位セクションはこの下へ移ります）',currentHere:'現在ここ'},
  en:{tickets:'Period Work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',takeTask:'Take This Task',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',tlAll:'All',tlYear:'Year',tlMonth:'Month',tlWeek:'Week',tlDay:'Day',otherMembers:'Other People',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',needCircle:'Choose a Circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could Not Load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone (dashed line = its date)',legendMine:'red line = today',parent:'Parent Ticket',parentNone:'(None)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',parentNotePlain:'Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal Tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show Everyone',noStart:'No Start Date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Task Assignments',loadLegend:'Ticket = assigned, circled ! = overdue, circled ? = no due date, document = assignment pending',loadLegendNoWaiting:'Ticket = assigned, circled ! = overdue, circled ? = no due date',filteredBy:'Showing only ',
      colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',colDone:'Done',reopen:'Reopen',
      fAll:'All',fOverdue:'Overdue',fNow:'In Period',fSoon:'Within 7 Days',fNoDate:'No Due Date',fUnassigned:'Unassigned',
-     dueSoon:'Due Soon',login:'Log In with Discord',logout:'Log Out',loginHint:'Open this from the Discord Activity to be authenticated automatically for editing and My Work. In a browser this page is view-only.',activityAuthing:'Authenticating with Discord…',activityAuthFailed:'Discord authentication failed. This page is view-only.',activityRetry:'Retry',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your Dashboard',myTickets:'Your Tickets',newTicket:'New Ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Open this from the Discord Activity to edit (you are authenticated automatically as a member of this server)',title:'Title',start:'Start Date',end:'End Date',assignees:'Assignees',mainAssignee:'Main Assignee',subAssignees:'Sub Assignees',addSubAssignee:'Add Sub Assignee',removeSubAssignee:'Remove This Sub Assignee',selectPerson:'(Select a Person)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',assigneeNotePlain:'One main assignee and several sub assignees can be set.',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To Do',stDoing:'In Progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',createPlain:'Create',confirmDeletePlain:'Delete this ticket?',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add Subtask',help:'Help',helpTitle:'What You Can Do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy Link',copied:'Copied',copyFailed:'Could not copy. Copy the link below by hand',editComment:'Edit',deleteComment:'Delete',saveComment:'Save',cancelEdit:'Cancel',confirmDeleteComment:'Delete this comment?',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open Topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as Dropped',discRevive:'Revive',discForum:'Forum to Pull From',discForumSet:'Settings',memberRole:'Role Counted as Members',memberRoleUnset:'(Not set = everyone in the server)',memberRoleNote:'Only holders of the chosen role count as members. Not set means every human member of the server.',importRoles:'Import from Roles',importRolesTitle:'Import Sections from Roles',importRolesNote:'Each chosen role becomes a section named after the role, and its holders become members of that section. An existing section of the same name is linked instead of duplicated.',importRolesSearch:'Filter by Role Name',importRolesAll:'Select Shown',importRolesNone:'Clear Selection',importRolesMembers:'Make role holders members of the section',importRolesSync:'Also remove people who no longer hold the role',importRolesBtn:'Import Chosen Roles',importRolesPick:'Choose at least one role to import',importRolesEmpty:'No roles to import (the bot may not be able to read this server\'s roles)',importRolesDone:'Imported',identityLinks:'Same-Person Accounts',identityTitle:'Link Same-Person Accounts',identityNote:'A subaccount often uses a different name, so nothing is matched by name: choose both accounts here by hand from this server\'s members. A linked subaccount no longer appears separately in the organization chart, member list or assignee candidates, and its assignments count as the main account\'s. Opening the app with the subaccount behaves exactly as opening it with the main account, including permissions (manager, admin, server administrator), display name, avatar and personal tasks. The link applies to every server sharing this app. Unlinking shows the accounts separately again (section memberships folded into the main account stay there).',identitySub:'Subaccount',identityMain:'Main Account',identityLinkBtn:'Link',identityUnlink:'Unlink',identityNone:'No links yet',identityConfirmUnlink:'Remove this link? The subaccount will be shown separately again.',identitySame:'The subaccount and the main account cannot be the same account',identityLinked:'Linked',identityUnlinked:'Unlinked',filesScope:'Files',adminScope:'Admin Settings',adminUnset:'(Not Set)',knowledgeBase:'Knowledge Base',kbUnset:'Knowledge base URL is not set',filesUnset:'No shared drive is set for this server',driveSetting:'Shared Drive Settings',remindDm:'Remind by DM',remindedDm:'DM sent',lastReminded:'DM sent',remindDmNoId:'No Discord account is known for this person, so no DM can be sent',dmReminderSetting:'DM Reminders',dmReminderNote:'Project Tracker sends a DM with a button that launches the Activity straight to the item, only for what Task Manager cannot cover: assignment-pending items and assignments, sub assignees’ deadlines, and the main assignee of a ticket not yet in Bnder. A linked ticket’s main-assignee deadline and milestones stay with Task Manager and are not duplicated. Assignment-pending first after 2 weeks undecided, then every 2 weeks (at most 4 automatic DMs); deadlines the day before, on the day, and every 3 days once overdue (up to 14 days overdue); one DM per person. The progress-check bot only covers conversation waits that are neither tickets nor assignment-pending, and agreed work with no deadline, so the same item is never nagged about twice.',dmReminderNoteNoBnder:'Bnder is not introduced on this server, so Project Tracker sends DMs with a button that launches the Activity straight to the item for assignments, comments, deadlines, milestones and assignment-pending items (never a browser URL). Assignments and comments are sent at once; assignment-pending first after 2 weeks undecided, then every 2 weeks (at most 4 automatic DMs); deadlines the day before, on the day, and every 3 days once overdue (up to 14 days overdue); milestones the day before and on the day; one DM per person.',dmOn:'On',dmOff:'Off',dmTurnOn:'Turn On',dmTurnOff:'Turn Off',logoSetting:'Logo',logoNote:'The logo shown in the header next to the circle name. Per server; PNG, JPEG, GIF, WebP or SVG, up to 2MB.',logoChoose:'Choose an Image',logoRemove:'Remove Logo',logoSaved:'Logo set',logoRemoved:'Logo removed',driveRoot:'Shared Drive ID (or Folder URL)',driveRootNote:'Sets the shared drive for this server only; each server can point at a different drive. Leave empty for unset: the Files button is then disabled. Add the service account as a member (content manager) of that shared drive.',driveSaEmail:'Service Account',driveSaMissing:'The service-account key is not installed yet, so files cannot be operated until it is.',kbUrl:'Knowledge Base URL (Optional)',filesTitle:'Shared Drive',filesNote:'No Google login needed. Open from the Discord Activity (auto-authenticated) to add, rename, move, replace or trash files. Delete moves to trash, as in Google Drive. Clicking a file name lets you choose where to save it on your device; open that file with the app associated with its extension and save, and the change is reflected back to Drive automatically while this page stays open (browsers cannot launch the associated app for you). Where choosing a save location is not available the file downloads instead: open the download, then use Replace to reflect your save. Executable files only download. Google documents are exported (e.g. to PDF) and downloaded; saving those does not reflect back to Drive.',localFiles:'Files Being Edited on This Device',localSaved:'Saved to your device. Open it with the app associated with its extension and save; the save is reflected back to Drive automatically while this page stays open.',localWatching:'Waiting for changes (saving reflects back to Drive)',localSyncing:'Reflecting to Drive…',localSynced:'Reflected to Drive',localConflict:'The Drive file changed too. Confirm before overwriting',localError:'Could not reflect to Drive',localSyncNow:'Reflect to Drive Now',localOverwrite:'Overwrite and Reflect',localStop:'Finish Editing',localTooLarge:'Files over 100MB cannot be opened here. Open them from Google Drive.',uploading:'Uploading',uploadFailedDirect:'Could not send directly to Drive',filesNotConfigured:'Shared-drive access is not set up yet (service account missing).',filesLogin:'Files are available from the Discord Activity (auto-authenticated). No Google login needed.',newFolder:'New Folder',uploadFile:'Upload',renameFile:'Rename',moveFile:'Move',replaceFile:'Replace',trashFile:'Move to Trash',openInDrive:'Open in Drive',folderName:'Folder Name',fileName:'Name',modified:'Modified',fileSize:'Size',confirmTrash:'Move "%s" to trash?',moveTo:'Destination Folder',rootFolder:'Shared Drive',reloadFiles:'Reload',fileTooLarge:'Could not add this file here',roleMembers:' people',roleImported:'Imported',roleExistingSection:'Links to existing section “%s”',roleManaged:'Managed Role',adminOnly:'Only holders of the admin role and server administrators can change this setting',adminOnlyServerAdmin:'There is no admin role, so only server administrators can change this setting',createTopic:'Create Topic',topicTitle:'Thread Title',topicImage:'Image (Optional)',topicTag:'Tag',selectTag:'(Select a Tag)',createTopicBtn:'Create Thread',editTopic:'Edit Topic',saveTopic:'Save to Discord',topicImageReplace:'Replace Image (Optional)',removeTopicImage:'Remove Image',topicEditNote:'Title, description and image can be changed. Description and image only for topics created from this app (for topics a person posted in Discord, Discord only allows changing the title from here).',openInDiscord:'Open in Discord',loginRequired:'Open this from the Discord Activity to use this feature (you are authenticated automatically)',orgChart:'Organization Chart',role:'Role',roleUnset:'No role yet',editRole:'Set Role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear Role',section:'Section',leader:'Leader',leaderUnset:'No leader yet',addSection:'Add Section',editSection:'Edit Section',sectionName:'Section Name',sectionPlaceholder:'e.g. Script section',noSection:'(No Section)',unassignedSection:'No Section',deleteSection:'Delete Section',confirmDeleteSection:'Delete this section? Its members become unassigned.',editMemberOrg:'Set Section & Role',roleInSection:'Role in Section',managerOnly:'Only people with the Manager role can create or edit sections',managerOnlyServerAdmin:'There is no Manager role, so only server administrators can create or edit sections',ownOnly:'You can only set your own assignments',mySection:'My Section',allSections:'All Sections',allProjects:'All Projects',member:'Member',allMembers:'All Members',clearFilters:'Clear Filters',noProject:'(No Project)',project:'Project',projectNote:'The project this ticket belongs to. Choosing a project linked to Bnder also moves the Bnder task there; an unlinked project is classification in this app only.',projectNotePlain:'The project this ticket belongs to.',addProject:'Add Project',editProject:'Edit Project',projectName:'Project Name',projectDeadline:'Project Deadline (Optional)',saveProject:'Save Project',projectSaved:'Project saved',projectManagerOnly:'Only people with the Manager role can create or edit projects',projectManagerOnlyServerAdmin:'There is no Manager role, so only server administrators can create or edit projects',startWork:'Start',backTodo:'Back to To Do',requiredMark:'*Required',requiredMissing:'Required fields are missing',confirmClose:'You have unsaved changes. Close anyway?',discardClose:'Close',cancel:'Back',confirmDeletePersonal:'Delete this personal task?',dateOrder:'The end date must be on or after the start date',sectionUnset:'(Not Set)',sectionNote:'The section this work belongs to (only in this app, not sent to Bnder). Filtering by a section shows only that section\'s work.',sectionNotePlain:'The section this work belongs to. Filtering by a section shows only that section\'s work.',inTaskFilter:'Show in Board Filter (Work Section)',adoptSections:'Move under this section (make it an intermediate section)',addMilestone:'Add Milestone',editMilestone:'Edit Milestone',milestoneName:'Name',date:'Date',askedOf:'Who',actions:'Actions',rolesOf:'Roles',seeBoard:'See on Board',stepDown:'Step Down as Leader',representative:'Representative',representativeUnset:'No representative yet',subsection:'Subsection',addSubsection:'Add Subsection',parentSection:'Parent Section',noParent:'(No Parent = Section)',dropBetween:'Drop here (under %s)',dropMiddle:'Drop between %s and the sections under it (make it an intermediate section)',dropTop:'Drop here (top level)',dropUnderRep:'Drop directly under the representative (the other top-level sections move under this one)',currentHere:'already here'}};
+     dueSoon:'Due Soon',login:'Log In with Discord',logout:'Log Out',loginHint:'Open this from the Discord Activity to be authenticated automatically for editing and My Work. In a browser this page is view-only.',activityAuthing:'Authenticating with Discord…',activityAuthFailed:'Discord authentication failed. This page is view-only.',activityRetry:'Retry',loginPending:'(login setup pending)',members:'People',you:'You',mine:'Mine',allView:'Everyone',myDash:'Your Dashboard',myTickets:'Your Tickets',newTicket:'New Ticket',save:'Save to Bnder',del:'Delete',confirmDelete:'Delete this ticket from both Bnder and the dashboard?',loginToEdit:'Open this from the Discord Activity to edit (you are authenticated automatically as a member of this server)',title:'Title',start:'Start Date',end:'End Date',assignees:'Assignees',mainAssignee:'Main Assignee',subAssignees:'Sub Assignees',addSubAssignee:'Add Sub Assignee',removeSubAssignee:'Remove This Sub Assignee',selectPerson:'(Select a Person)',assigneeNote:'Main/sub assignees live only in this app (not sent to Bnder).',assigneeNotePlain:'One main assignee and several sub assignees can be set.',noMain:'(Unassigned)',description:'Description',status:'Status',stTodo:'To Do',stDoing:'In Progress',stDone:'Done',bnderLinked:'Bnder #',bnderUnlinked:'Not in Bnder yet (saving creates it)',close:'Close',create:'Create in Bnder',createPlain:'Create',confirmDeletePlain:'Delete this ticket?',failed:'Failed',subtasks:'Subtasks',addSubtask:'Add Subtask',help:'Help',helpTitle:'What You Can Do',comments:'Comments',commentPlaceholder:'Write a comment',postComment:'Comment',copyLink:'Copy Link',copied:'Copied',copyFailed:'Could not copy. Copy the link below by hand',editComment:'Edit',deleteComment:'Delete',saveComment:'Save',cancelEdit:'Cancel',confirmDeleteComment:'Delete this comment?',noComments:'No comments yet',commentsUnlinked:'Not in Bnder yet. Commenting creates it in Bnder.',loadingComments:'Loading comments…',discOpen:'Open Topics',discResolved:'Resolved',discRejected:'Dropped',discResolve:'Resolved',discReject:'Mark as Dropped',discRevive:'Revive',discForum:'Forum to Pull From',discForumSet:'Settings',memberRole:'Role Counted as Members',memberRoleUnset:'(Not set = everyone in the server)',memberRoleNote:'Only holders of the chosen role count as members. Not set means every human member of the server.',importRoles:'Import from Roles',importRolesTitle:'Import Sections from Roles',importRolesNote:'Each chosen role becomes a section named after the role, and its holders become members of that section. An existing section of the same name is linked instead of duplicated.',importRolesSearch:'Filter by Role Name',importRolesAll:'Select Shown',importRolesNone:'Clear Selection',importRolesMembers:'Make role holders members of the section',importRolesSync:'Also remove people who no longer hold the role',importRolesBtn:'Import Chosen Roles',importRolesPick:'Choose at least one role to import',importRolesEmpty:'No roles to import (the bot may not be able to read this server\'s roles)',importRolesDone:'Imported',identityLinks:'Same-Person Accounts',identityTitle:'Link Same-Person Accounts',identityNote:'A subaccount often uses a different name, so nothing is matched by name: choose both accounts here by hand from this server\'s members. A linked subaccount no longer appears separately in the organization chart, member list or assignee candidates, and its assignments count as the main account\'s. Opening the app with the subaccount behaves exactly as opening it with the main account, including permissions (manager, admin, server administrator), display name, avatar and personal tasks. The link applies to every server sharing this app. Unlinking shows the accounts separately again (section memberships folded into the main account stay there).',identitySub:'Subaccount',identityMain:'Main Account',identityLinkBtn:'Link',identityUnlink:'Unlink',identityNone:'No links yet',identityConfirmUnlink:'Remove this link? The subaccount will be shown separately again.',identitySame:'The subaccount and the main account cannot be the same account',identityLinked:'Linked',identityUnlinked:'Unlinked',filesScope:'Files',adminScope:'Admin Settings',adminUnset:'(Not Set)',knowledgeBase:'Knowledge Base',kbUnset:'Knowledge base URL is not set',filesUnset:'No shared drive is set for this server',driveSetting:'Shared Drive Settings',remindDm:'Remind by DM',remindedDm:'DM sent',lastReminded:'DM sent',remindDmNoId:'No Discord account is known for this person, so no DM can be sent',dmReminderSetting:'DM Reminders',dmReminderNote:'Project Tracker sends a DM with a button that launches the Activity straight to the item, only for what Task Manager cannot cover: assignment-pending items and assignments, sub assignees’ deadlines, and the main assignee of a ticket not yet in Bnder. A linked ticket’s main-assignee deadline and milestones stay with Task Manager and are not duplicated. Assignment-pending first after 2 weeks undecided, then every 2 weeks (at most 4 automatic DMs); deadlines the day before, on the day, and every 3 days once overdue (up to 14 days overdue); one DM per person. The progress-check bot only covers conversation waits that are neither tickets nor assignment-pending, and agreed work with no deadline, so the same item is never nagged about twice.',dmReminderNoteNoBnder:'Bnder is not introduced on this server, so Project Tracker sends DMs with a button that launches the Activity straight to the item for assignments, comments, deadlines, milestones and assignment-pending items (never a browser URL). Assignments and comments are sent at once; assignment-pending first after 2 weeks undecided, then every 2 weeks (at most 4 automatic DMs); deadlines the day before, on the day, and every 3 days once overdue (up to 14 days overdue); milestones the day before and on the day; one DM per person.',dmOn:'On',dmOff:'Off',dmTurnOn:'Turn On',dmTurnOff:'Turn Off',logoSetting:'Logo',logoNote:'The logo shown in the header next to the circle name. Per server; PNG, JPEG, GIF, WebP or SVG, up to 2MB.',logoChoose:'Choose an Image',logoRemove:'Remove Logo',logoSaved:'Logo set',logoRemoved:'Logo removed',driveRoot:'Shared Drive ID (or Folder URL)',driveRootNote:'Sets the shared drive for this server only; each server can point at a different drive. Leave empty for unset: the Files button is then disabled. Add the service account as a member (content manager) of that shared drive.',driveSaEmail:'Service Account',driveSaMissing:'The service-account key is not installed yet, so files cannot be operated until it is.',kbUrl:'Knowledge Base URL (Optional)',filesTitle:'Shared Drive',filesNote:'No Google login needed. Open from the Discord Activity (auto-authenticated) to add, rename, move, replace or trash files. Delete moves to trash, as in Google Drive. Clicking a file name lets you choose where to save it on your device; open that file with the app associated with its extension and save, and the change is reflected back to Drive automatically while this page stays open (browsers cannot launch the associated app for you). Where choosing a save location is not available the file downloads instead: open the download, then use Replace to reflect your save. Executable files only download. Google documents are exported (e.g. to PDF) and downloaded; saving those does not reflect back to Drive.',localFiles:'Files Being Edited on This Device',localSaved:'Saved to your device. Open it with the app associated with its extension and save; the save is reflected back to Drive automatically while this page stays open.',localWatching:'Waiting for changes (saving reflects back to Drive)',localSyncing:'Reflecting to Drive…',localSynced:'Reflected to Drive',localConflict:'The Drive file changed too. Confirm before overwriting',localError:'Could not reflect to Drive',localSyncNow:'Reflect to Drive Now',localOverwrite:'Overwrite and Reflect',localStop:'Finish Editing',localTooLarge:'Files over 100MB cannot be opened here. Open them from Google Drive.',uploading:'Uploading',uploadDone:'Done',uploadFailedDirect:'Could not send directly to Drive',filesNotConfigured:'Shared-drive access is not set up yet (service account missing).',filesLogin:'Files are available from the Discord Activity (auto-authenticated). No Google login needed.',newFolder:'New Folder',uploadFile:'Upload',renameFile:'Rename',moveFile:'Move',replaceFile:'Replace',trashFile:'Move to Trash',openInDrive:'Open in Drive',folderName:'Folder Name',fileName:'Name',modified:'Modified',fileSize:'Size',confirmTrash:'Move "%s" to trash?',moveTo:'Destination Folder',rootFolder:'Shared Drive',reloadFiles:'Reload',fileTooLarge:'Could not add this file here',roleMembers:' people',roleImported:'Imported',roleExistingSection:'Links to existing section “%s”',roleManaged:'Managed Role',adminOnly:'Only holders of the admin role and server administrators can change this setting',adminOnlyServerAdmin:'There is no admin role, so only server administrators can change this setting',createTopic:'Create Topic',topicTitle:'Thread Title',topicImage:'Image (Optional)',topicTag:'Tag',selectTag:'(Select a Tag)',createTopicBtn:'Create Thread',editTopic:'Edit Topic',saveTopic:'Save to Discord',topicImageReplace:'Replace Image (Optional)',removeTopicImage:'Remove Image',topicEditNote:'Title, description and image can be changed. Description and image only for topics created from this app (for topics a person posted in Discord, Discord only allows changing the title from here).',openInDiscord:'Open in Discord',loginRequired:'Open this from the Discord Activity to use this feature (you are authenticated automatically)',orgChart:'Organization Chart',role:'Role',roleUnset:'No role yet',editRole:'Set Role',rolePlaceholder:'e.g. Script, Backgrounds, Music',savePlain:'Save',clearRole:'Clear Role',section:'Section',leader:'Leader',leaderUnset:'No leader yet',addSection:'Add Section',editSection:'Edit Section',sectionName:'Section Name',sectionPlaceholder:'e.g. Script section',noSection:'(No Section)',unassignedSection:'No Section',deleteSection:'Delete Section',confirmDeleteSection:'Delete this section? Its members become unassigned.',editMemberOrg:'Set Section & Role',roleInSection:'Role in Section',managerOnly:'Only people with the Manager role can create or edit sections',managerOnlyServerAdmin:'There is no Manager role, so only server administrators can create or edit sections',ownOnly:'You can only set your own assignments',mySection:'My Section',allSections:'All Sections',allProjects:'All Projects',member:'Member',allMembers:'All Members',clearFilters:'Clear Filters',noProject:'(No Project)',project:'Project',projectNote:'The project this ticket belongs to. Choosing a project linked to Bnder also moves the Bnder task there; an unlinked project is classification in this app only.',projectNotePlain:'The project this ticket belongs to.',addProject:'Add Project',editProject:'Edit Project',projectName:'Project Name',projectDeadline:'Project Deadline (Optional)',saveProject:'Save Project',projectSaved:'Project saved',projectManagerOnly:'Only people with the Manager role can create or edit projects',projectManagerOnlyServerAdmin:'There is no Manager role, so only server administrators can create or edit projects',startWork:'Start',backTodo:'Back to To Do',requiredMark:'*Required',requiredMissing:'Required fields are missing',confirmClose:'You have unsaved changes. Close anyway?',discardClose:'Close',cancel:'Back',confirmDeletePersonal:'Delete this personal task?',dateOrder:'The end date must be on or after the start date',sectionUnset:'(Not Set)',sectionNote:'The section this work belongs to (only in this app, not sent to Bnder). Filtering by a section shows only that section\'s work.',sectionNotePlain:'The section this work belongs to. Filtering by a section shows only that section\'s work.',inTaskFilter:'Show in Board Filter (Work Section)',adoptSections:'Move under this section (make it an intermediate section)',addMilestone:'Add Milestone',editMilestone:'Edit Milestone',milestoneName:'Name',date:'Date',askedOf:'Who',actions:'Actions',rolesOf:'Roles',seeBoard:'See on Board',stepDown:'Step Down as Leader',representative:'Representative',representativeUnset:'No representative yet',subsection:'Subsection',addSubsection:'Add Subsection',parentSection:'Parent Section',noParent:'(No Parent = Section)',dropBetween:'Drop here (under %s)',dropMiddle:'Drop between %s and the sections under it (make it an intermediate section)',dropTop:'Drop here (top level)',dropUnderRep:'Drop directly under the representative (the other top-level sections move under this one)',currentHere:'already here'}};
 // Bnder task number in front of the title, Lychee Redmine style:
 // "#29 第1話の脚本製作". Unlinked tickets have no number yet.
 const num=t=>t&&t.bnder_task_id?'#'+t.bnder_task_id+' ':'';
@@ -3359,12 +3359,6 @@ async function syncLocalFile(id,force){
        mime_type:x.mime||file.type||'application/octet-stream',
        expected_version:x.driveVersion||'',
        expected_modified_time:x.driveModified||'',
-       force:!!force},
-      '/api/files/replace',
-      {file_id:x.fileId,mime_type:x.mime||file.type
-        ||'application/octet-stream',
-       expected_version:x.driveVersion||'',
-       expected_modified_time:x.driveModified||'',
        force:!!force});
     x.driveVersion=String(data.version||x.driveVersion||'');
     x.driveModified=data.modifiedTime||x.driveModified;
@@ -3522,88 +3516,238 @@ const fileToBase64=file=>new Promise((resolve,reject)=>{
   reader.readAsDataURL(file);
 });
 
-// Direct device -> Drive upload (2026-12-29): the API only issues
-// a resumable-upload session URL; the bytes go from this browser
-// straight to Google in 8MB chunks, so the old 20MB relay limit
-// is gone. If the direct route is blocked (e.g. Activity network
-// policy) and the file fits the old relay, fall back to it.
-function uploadProgress(name,pct){
-  let el=document.getElementById('uploadProgress');
-  if(pct===null){if(el)el.remove();return;}
-  if(!el){el=document.createElement('div');el.id='uploadProgress';
-    el.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:var(--card,#222);color:inherit;border:1px solid var(--border,#555);border-radius:8px;padding:10px 16px;box-shadow:0 4px 16px rgba(0,0,0,.35)';
-    document.body.appendChild(el);}
-  el.textContent=T[LANG].uploading+': '+name+' '+pct+'%';
+// Uploads (2026-12-29): the API issues a resumable-upload
+// session; bytes go device -> Google directly in 8MB chunks.
+// Inside the Discord Activity, www.googleapis.com is CSP-blocked
+// unless the Developer Portal has a URL mapping
+//   PREFIX /gdrive -> TARGET www.googleapis.com
+// (then the direct PUTs go through Discord's proxy, which is
+// the fast path for 1GB+ files). If the direct route fails for
+// any reason, fall back automatically to chunk relay through
+// the API (4MB per request, no size cap either way).
+const UPLOAD_ROWS=new Map(); let UPLOAD_SEQ=0;
+function fmtBytes(n){
+  if(n>=1024**3) return (n/1024**3).toFixed(2)+' GB';
+  if(n>=1024**2) return (n/1024**2).toFixed(1)+' MB';
+  if(n>=1024) return (n/1024).toFixed(0)+' KB';
+  return n+' B';
 }
-function putChunk(url,blob,range,onProgress){
+function fmtEta(sec){
+  if(!isFinite(sec)||sec<0) return '';
+  if(sec<60) return Math.ceil(sec)+(LANG==='ja'?'秒':'s');
+  if(sec<3600) return Math.ceil(sec/60)+(LANG==='ja'?'分':'m');
+  return (sec/3600).toFixed(1)+(LANG==='ja'?'時間':'h');
+}
+function uploadPanel(){
+  let el=document.getElementById('uploadPanel');
+  if(el) return el;
+  el=document.createElement('div'); el.id='uploadPanel';
+  el.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);'
+    +'z-index:2147483000;width:min(560px,94vw);background:#1e1f22;color:#f2f3f5;'
+    +'border:1px solid #5865f2;border-radius:10px;padding:12px 14px;'
+    +'box-shadow:0 8px 28px rgba(0,0,0,.5);font-size:14px;line-height:1.5';
+  document.body.appendChild(el);
+  return el;
+}
+function renderUploadPanel(){
+  const el=uploadPanel(), t=T[LANG];
+  if(!UPLOAD_ROWS.size){el.remove();return;}
+  el.innerHTML=[...UPLOAD_ROWS.values()].map(r=>{
+    const pct=r.total?Math.min(100,Math.floor(r.sent*100/r.total)):100;
+    const speed=r.speed?fmtBytes(r.speed)+'/s':'';
+    const eta=(r.state==='active'&&r.speed&&r.total>r.sent)
+      ?(LANG==='ja'?'残り約':'about ')+fmtEta((r.total-r.sent)/r.speed)
+        +(LANG==='ja'?'':' left'):'';
+    const state=r.state==='done'?'✓ '+t.uploadDone
+      :r.state==='failed'?'✗ '+t.failed+': '+esc(r.error||'')
+      :t.uploading+(r.via?' ('+r.via+')':'');
+    const barColor=r.state==='failed'?'#ed4245'
+      :r.state==='done'?'#57f287':'#5865f2';
+    return '<div style="margin:6px 0">'
+      +'<div style="display:flex;justify-content:space-between;gap:8px">'
+      +'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'
+      +esc(r.name)+'</span><span>'+pct+'%</span></div>'
+      +'<div style="height:10px;background:#3a3c41;border-radius:5px;overflow:hidden;margin:4px 0">'
+      +'<div style="height:100%;width:'+pct+'%;background:'+barColor
+      +';transition:width .2s"></div></div>'
+      +'<div style="display:flex;justify-content:space-between;gap:8px;color:#b5bac1;font-size:12px">'
+      +'<span>'+fmtBytes(r.sent)+' / '+fmtBytes(r.total)+'</span>'
+      +'<span>'+esc(state)+(speed?' · '+speed:'')
+      +(eta?' · '+eta:'')+'</span></div></div>';
+  }).join('')
+  +'<div style="text-align:right"><button type="button" id="uploadPanelClose" '
+  +'style="background:none;border:none;color:#b5bac1;cursor:pointer;font-size:12px">'
+  +esc(t.close)+'</button></div>';
+  const btn=document.getElementById('uploadPanelClose');
+  if(btn) btn.onclick=()=>{
+    for(const [k,r] of UPLOAD_ROWS)
+      if(r.state!=='active') UPLOAD_ROWS.delete(k);
+    renderUploadPanel();
+  };
+}
+function uploadRow(file){
+  const id=++UPLOAD_SEQ;
+  const row={name:file.name,total:file.size,sent:0,state:'active',
+    via:'',error:'',speed:0,_lastT:Date.now(),_lastSent:0};
+  UPLOAD_ROWS.set(id,row); renderUploadPanel();
+  return {
+    set(sent,via){
+      const now=Date.now();
+      if(now-row._lastT>=500){
+        const inst=(sent-row._lastSent)*1000/(now-row._lastT);
+        row.speed=row.speed?row.speed*0.6+inst*0.4:inst;
+        row._lastT=now; row._lastSent=sent;
+      }
+      row.sent=Math.max(0,Math.min(sent,row.total||sent));
+      if(via) row.via=via;
+      renderUploadPanel();
+    },
+    done(){row.sent=row.total;row.state='done';row.speed=0;
+      renderUploadPanel();
+      setTimeout(()=>{UPLOAD_ROWS.delete(id);renderUploadPanel();},8000);},
+    failed(e){row.state='failed';row.error=e.message||String(e);
+      row.speed=0;renderUploadPanel();}
+  };
+}
+function putChunk(url,blob,range,onProgress,method){
   return new Promise((resolve,reject)=>{
     const xhr=new XMLHttpRequest();
-    xhr.open('PUT',url);
-    xhr.setRequestHeader('Content-Range',range);
+    xhr.open(method||'PUT',url);
+    if(range) xhr.setRequestHeader('Content-Range',range);
+    // Credentials only for our own API (relay); Google's upload
+    // endpoint does not answer credentialed CORS requests.
+    if(method==='POST') xhr.withCredentials=true;
     xhr.upload.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded);};
     xhr.onload=()=>resolve({status:xhr.status,
       range:xhr.getResponseHeader('Range')||'',
       text:xhr.responseText||''});
     xhr.onerror=()=>reject(new Error('network'));
+    xhr.ontimeout=()=>reject(new Error('network'));
     xhr.send(blob);
   });
 }
-async function directUpload(file,sessionPayload){
-  const sess=await apiPost('/api/files/upload-session',
-    {...sessionPayload,mime_type:file.type
-      ||sessionPayload.mime_type||'application/octet-stream',
-     size:file.size});
-  const url=sess.upload_url, chunk=sess.chunk_size||8*1024*1024;
+async function directUpload(file,sess,row){
+  // Inside Discord the upload URL must go through the /gdrive
+  // URL mapping; outside, straight to Google.
+  let url=sess.upload_url;
+  if(IN_DISCORD){
+    const u=new URL(url);
+    url='/gdrive'+u.pathname+u.search;
+  }
+  const chunk=sess.chunk_size||8*1024*1024;
+  const via=IN_DISCORD?(LANG==='ja'?'直接送信':'direct')
+    :(LANG==='ja'?'直接送信':'direct');
   let offset=0, failures=0;
-  uploadProgress(file.name,file.size?0:100);
-  try{
-    while(true){
-      const end=Math.min(offset+chunk,file.size);
-      const range=file.size===0?'bytes */0'
-        :`bytes ${offset}-${end-1}/${file.size}`;
-      let res;
-      try{
-        res=await putChunk(url,file.slice(offset,end),range,
-          loaded=>uploadProgress(file.name,
-            Math.min(100,Math.round((offset+loaded)*100
-              /Math.max(1,file.size)))));
-      }catch(e){
-        // Ask Google how much arrived, then resume from there.
-        if(++failures>5) throw e;
+  row.set(0,via);
+  while(true){
+    const end=Math.min(offset+chunk,file.size);
+    const range=file.size===0?'bytes */0'
+      :`bytes ${offset}-${end-1}/${file.size}`;
+    let res;
+    try{
+      res=await putChunk(url,file.slice(offset,end),range,
+        loaded=>row.set(offset+loaded,via));
+    }catch(e){
+      // Blocked route (CSP / no mapping): let the caller relay.
+      // Only retry in place once some bytes already got through.
+      if(offset===0) throw e;
+      if(++failures>5) throw e;
+      const q=await putChunk(url,new Blob([]),
+        `bytes */${file.size}`,()=>{});
+      if(q.status===200||q.status===201)
+        return JSON.parse(q.text||'{}');
+      const m=/bytes=0-(\d+)/.exec(q.range||'');
+      offset=m?Number(m[1])+1:offset;
+      row.set(offset,via);
+      continue;
+    }
+    failures=0;
+    if(res.status===200||res.status===201)
+      return JSON.parse(res.text||'{}');
+    if(res.status===308){
+      const m=/bytes=0-(\d+)/.exec(res.range||'');
+      offset=m?Number(m[1])+1:end;
+      row.set(offset,via);
+      if(offset>=file.size&&file.size>0){
         const q=await putChunk(url,new Blob([]),
           `bytes */${file.size}`,()=>{});
         if(q.status===200||q.status===201)
           return JSON.parse(q.text||'{}');
-        const m=/bytes=0-(\d+)/.exec(q.range||'');
-        offset=m?Number(m[1])+1:offset;
-        continue;
+        throw new Error('upload incomplete');
       }
-      failures=0;
-      if(res.status===200||res.status===201)
-        return JSON.parse(res.text||'{}');
-      if(res.status===308){
-        const m=/bytes=0-(\d+)/.exec(res.range||'');
-        offset=m?Number(m[1])+1:end;
-        if(offset>=file.size&&file.size>0){
-          const q=await putChunk(url,new Blob([]),
-            `bytes */${file.size}`,()=>{});
-          if(q.status===200||q.status===201)
-            return JSON.parse(q.text||'{}');
-          throw new Error('upload incomplete');
-        }
-        continue;
-      }
-      throw new Error(T[LANG].uploadFailedDirect
-        +' ('+res.status+')');
+      continue;
     }
-  }finally{uploadProgress(file.name,null);}
+    // 404/405 at offset 0 inside Discord = /gdrive mapping not
+    // configured yet; the caller relays instead.
+    const err=new Error(T[LANG].uploadFailedDirect
+      +' ('+res.status+')');
+    err.status=res.status;
+    throw err;
+  }
 }
-async function uploadWithFallback(file,sessionPayload,relayPath,relayPayload){
-  try{return await directUpload(file,sessionPayload);}
-  catch(e){
-    if(e.status===409||file.size>20*1024*1024) throw e;
-    return apiPost(relayPath,{...relayPayload,
-      content_base64:await fileToBase64(file)});
+async function relayUpload(file,sess,row){
+  // Chunk relay through the API: 4MB per request, so a 1GB+
+  // file is many small requests and never hits CGI limits.
+  const chunk=sess.relay_chunk_size||4*1024*1024;
+  const via=LANG==='ja'?'中継送信':'relayed';
+  const base=API_BASE+'/api/files/upload-chunk?circle='
+    +encodeURIComponent(CIRCLE)+'&upload_id='
+    +encodeURIComponent(sess.upload_id);
+  let offset=0, failures=0;
+  row.set(0,via);
+  while(true){
+    const end=Math.min(offset+chunk,file.size);
+    let res;
+    try{
+      res=await putChunk(base+'&offset='+offset,
+        file.slice(offset,end),null,
+        loaded=>row.set(offset+loaded,via),'POST');
+    }catch(e){
+      if(++failures>5) throw e;
+      const q=await putChunk(base+'&query=1',new Blob([]),null,()=>{},'POST');
+      const qd=JSON.parse(q.text||'{}');
+      if(qd.done) return qd.file||{};
+      offset=qd.received||offset;
+      row.set(offset,via);
+      continue;
+    }
+    let data={};
+    try{data=JSON.parse(res.text||'{}');}catch(e){}
+    if(res.status!==200){
+      const err=new Error(data.detail||data.error
+        ||('HTTP '+res.status));
+      err.status=res.status;
+      throw err;
+    }
+    failures=0;
+    if(data.done) return data.file||{};
+    offset=(typeof data.received==='number'&&data.received>offset)
+      ?data.received:end;
+    row.set(offset,via);
+    if(file.size===0) return data.file||{};
+  }
+}
+async function uploadWithFallback(file,sessionPayload){
+  const row=uploadRow(file);
+  try{
+    const sess=await apiPost('/api/files/upload-session',
+      {...sessionPayload,mime_type:file.type
+        ||sessionPayload.mime_type||'application/octet-stream',
+       size:file.size});
+    let result;
+    try{
+      result=await directUpload(file,sess,row);
+    }catch(e){
+      if(e.status===409) throw e;
+      // Direct route blocked/unavailable: relay the same
+      // session through the API, any size.
+      result=await relayUpload(file,sess,row);
+    }
+    row.done();
+    return result;
+  }catch(e){
+    row.failed(e);
+    throw e;
   }
 }
 async function uploadDriveFiles(input){
@@ -3611,10 +3755,7 @@ async function uploadDriveFiles(input){
   try{
     for(const file of input.files){
       await uploadWithFallback(file,
-        {mode:'upload',parent_id:fileFolderId(),name:file.name},
-        '/api/files/upload',
-        {parent_id:fileFolderId(),name:file.name,
-         mime_type:file.type||'application/octet-stream'});
+        {mode:'upload',parent_id:fileFolderId(),name:file.name});
     }
     FILES_DATA=null; await loadFiles();
   }catch(e){await showMessage(t.failed+': '+e.message);}
@@ -3628,10 +3769,7 @@ function replaceDriveFile(btn){
     const file=input.files[0];
     if(!file) return;
     try{await uploadWithFallback(file,
-        {mode:'replace',file_id:btn.dataset.id},
-        '/api/files/replace',
-        {file_id:btn.dataset.id,
-         mime_type:file.type||'application/octet-stream'});
+        {mode:'replace',file_id:btn.dataset.id});
       FILES_DATA=null; await loadFiles();}
     catch(e){await showMessage(t.failed+': '+e.message);}
   };
