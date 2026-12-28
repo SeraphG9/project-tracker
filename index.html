@@ -552,6 +552,11 @@ dialog#confirmDlg .tform-actions{justify-content:flex-end}
 dialog#confirmDlg .confirm-form label{display:grid;gap:6px;margin-bottom:18px;font-size:13px;color:var(--muted)}
 dialog#confirmDlg .confirm-field{width:100%;box-sizing:border-box}
 .comment-label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
+/* First-paint skeleton while app.js + the fast dashboard load. */
+.skel{border:1px solid var(--rule);padding:16px;margin:16px 0}
+.skel .bar{height:14px;background:var(--rule);opacity:.55;margin:10px 0;animation:skel 1.2s ease-in-out infinite alternate}
+.skel .bar.w40{width:40%}.skel .bar.w70{width:70%}.skel .bar.w55{width:55%}
+@keyframes skel{from{opacity:.35}to{opacity:.7}}
 </style></head><body>
 <header><h1>project-tracker</h1><img id="circleLogo" class="circle-logo" alt="" hidden><span class="circle" id="circleName"></span>
 <button id="langBtn" type="button" data-tip="Language / 言語" aria-label="Language / 言語"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg><span id="langLabel">English</span></button>
@@ -559,7 +564,7 @@ dialog#confirmDlg .confirm-field{width:100%;box-sizing:border-box}
 <button id="reloadBtn" class="headbtn" type="button" onclick="reloadApp()">↻ 再読み込み</button>
 <span id="authBox"></span>
 </header>
-<main id="app">読み込み中…</main>
+<main id="app"><div class="skel" aria-label="読み込み中"><div class="bar w40"></div><div class="bar w70"></div><div class="bar w55"></div><div class="bar w70"></div></div></main>
 <footer style="border-top:1px solid var(--rule);padding:16px 20px;color:var(--muted);font-size:13px;display:flex;gap:16px;flex-wrap:wrap">
 <a href="privacy.html" onclick="try{sessionStorage.setItem('pt-return',location.href)}catch(e){}" style="color:var(--indigo)">プライバシーポリシー / Privacy Policy</a>
 <a href="terms.html" onclick="try{sessionStorage.setItem('pt-return',location.href)}catch(e){}" style="color:var(--indigo)">利用規約 / Terms of Service</a>
@@ -573,7 +578,7 @@ dialog#confirmDlg .confirm-field{width:100%;box-sizing:border-box}
   // Activity cannot be reloaded, so an unversioned app.js kept
   // serving the previous build. Ask version.json without cache
   // and load exactly that app.js; bump version.json on deploy.
-  var BUILD='202612290057';
+  var BUILD='202612290220';
   window.PROJECT_TRACKER_BUILD=BUILD;
   var done=false;
   function load(v){
@@ -583,6 +588,21 @@ dialog#confirmDlg .confirm-field{width:100%;box-sizing:border-box}
     var s=document.createElement('script');
     s.src='app.js?v='+encodeURIComponent(v);
     document.body.appendChild(s);
+  }
+  // Preload in parallel with the version check so app.js is
+  // already arriving when the version resolves (same build in
+  // the common case). Inside Discord, preload the SDK bundle
+  // too: auth runs behind the first paint but should not wait
+  // on a cold download then.
+  var pre=document.createElement('link');
+  pre.rel='preload'; pre.as='script';
+  pre.href='app.js?v='+encodeURIComponent(BUILD);
+  document.head.appendChild(pre);
+  if(/[?&]frame_id=/.test(location.search)){
+    var sdk=document.createElement('link');
+    sdk.rel='preload'; sdk.as='script';
+    sdk.href='discord-sdk.bundle.js?v='+encodeURIComponent(BUILD);
+    document.head.appendChild(sdk);
   }
   setTimeout(function(){load(BUILD);},3000);
   fetch('version.json',{cache:'no-store'})
