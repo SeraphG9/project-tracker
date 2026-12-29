@@ -70,7 +70,7 @@ written:'書き出しました。アプリで開いて編集し、保存して�
 watching:'変更を監視中（保存するとDriveへ反映されます）',
 syncing:'Driveへ反映しています…',synced:'Driveへ反映しました',
 conflict:'Drive側が先に変更されています。上書きして反映しますか？',
-overwrite:'上書きして反映',end:'完了（チェックイン）',ended:'チェックインしました。ロックは解除されています。このページは閉じて大丈夫です。',confirmCheckin:'チェックインしますか？最後の保存をDriveへ反映し、Driveの読み取り専用とロックを解除して、端末の一時コピーを削除します。',deletedCopy:'端末の一時コピーを削除しました。',manualDelete:'端末の一時コピーはブラウザから削除できませんでした。手動で削除してください。',sessionLost:'監視が終了しました（管理者による強制解除、Drive側で読み取り専用が外された、または期限切れ）。端末のファイルはそのまま残っています。後からアップロード／置き換えすれば追いつけます。再開する場合はActivityからチェックアウトし直してください。',checkinFailed:'チェックインできませんでした。反映できていない変更があるため、ロックはそのままです。',
+overwrite:'上書きして反映',end:'完了（チェックイン）',ended:'チェックインしました。ロックは解除されています。このページは閉じて大丈夫です。',confirmCheckin:'チェックインしますか？最後の保存をDriveへ反映し、Driveの読み取り専用とロックを解除して、端末の一時コピーを削除します。',deletedCopy:'端末の一時コピーを削除しました。',manualDelete:'端末の一時コピーはブラウザから削除できませんでした。手動で削除してください。',sessionLost:'監視が終了しました。端末のファイルはそのまま残っています。後からアップロード／置き換えすれば追いつけます。再開する場合はActivityからチェックアウトし直してください。',checkinFailed:'チェックインできませんでした。反映できていない変更があるため、ロックはそのままです。',
 noFsa:'このブラウザでは保存先選択と自動監視が使えません。ダウンロードして編集し、保存後に下の欄へファイルを入れて反映してください（何度でも反映できます）。',
 download:'ダウンロード',drop:'編集したファイルをここへドロップ、またはクリックして選択',
 reflect:'選んだファイルをDriveへ反映',failed:'失敗しました',
@@ -90,7 +90,7 @@ written:'Written. Open it in your app, edit and save; changes are being watched.
 watching:'Watching for changes (saving reflects back to Drive)',
 syncing:'Reflecting to Drive…',synced:'Reflected to Drive',
 conflict:'The Drive file changed first. Overwrite it?',
-overwrite:'Overwrite and Reflect',end:'Finish (Check In)',ended:'Checked in; the lock is released. You can close this page.',confirmCheckin:'Check in? The last save is reflected to Drive, the Drive read-only restriction and the lock are released, and the temporary copy on this device is deleted.',deletedCopy:'Deleted the temporary copy on this device.',manualDelete:'The temporary copy on this device could not be deleted from the browser. Delete it manually.',sessionLost:'Watching has ended (force-released by an admin, the read-only restriction was removed in Drive, or expired). The file on this device stays as-is; upload or replace it later to catch up. To resume, check it out again from the Activity.',checkinFailed:'Could not check in: some changes are not reflected yet, so the lock stays.',
+overwrite:'Overwrite and Reflect',end:'Finish (Check In)',ended:'Checked in; the lock is released. You can close this page.',confirmCheckin:'Check in? The last save is reflected to Drive, the Drive read-only restriction and the lock are released, and the temporary copy on this device is deleted.',deletedCopy:'Deleted the temporary copy on this device.',manualDelete:'The temporary copy on this device could not be deleted from the browser. Delete it manually.',sessionLost:'Watching has ended. The file on this device stays as-is; upload or replace it later to catch up. To resume, check it out again from the Activity.',checkinFailed:'Could not check in: some changes are not reflected yet, so the lock stays.',
 noFsa:'This browser cannot choose a save location or watch the file. Download it, edit, then drop the saved file below to reflect it (as many times as you like).',
 download:'Download',drop:'Drop the edited file here, or click to choose it',
 reflect:'Reflect the Chosen File to Drive',failed:'Failed',
@@ -124,7 +124,8 @@ async function api(action,body){
     body:JSON.stringify(body||{})});
   const data=await res.json().catch(()=>({}));
   if(!res.ok){const e=new Error(data.detail||data.error||res.status);
-    e.status=res.status;throw e;}
+    e.status=res.status;e.detail=data.detail||'';
+    e.reason=data.reason||'';throw e;}
   return data;
 }
 let INFO=null,handle=null,blobCache=null,syncing=false,ended=false;
@@ -219,7 +220,7 @@ async function reflect(file,force){
     }
     return true;
   }catch(e){
-    if(e.status===401){sessionLost();return false;}
+    if(e.status===401){sessionLost(e);return false;}
     if(e.status===409){
       log(T.conflict,true);
       const btn=document.createElement('button');
@@ -231,22 +232,24 @@ async function reflect(file,force){
     return false;
   }finally{syncing=false;}
 }
-function sessionLost(){
-  // Force-released by an admin (or expired): watching stops,
-  // the local file/folder stays untouched for a later upload.
+function sessionLost(e){
+  // Force-released (admin / external unlock / trashed in
+  // Drive / expired): watching stops, the local file/folder
+  // stays untouched for a later upload. The server says
+  // which pattern it was; show that reason verbatim.
   if(ended)return;
   ended=true;handle=null;folderWritten=false;
   sessionStorage.removeItem('ptEditToken');
   sessionStorage.removeItem('ptEditCircle');
   $('actions').innerHTML='';$('drop').hidden=true;
-  log(T.sessionLost,true);
+  log((e&&e.detail)||T.sessionLost,true);
 }
 // Poll the checkout: a forced release revokes this session,
 // so edit-status turns 401 and watching stops here too.
 setInterval(async()=>{
   if(ended||!INFO)return;
   try{await api('edit-status');}
-  catch(e){if(e.status===401||e.status===409)sessionLost();}
+  catch(e){if(e.status===401||e.status===409)sessionLost(e);}
 },30000);
 // Watch the written file: a save in the associated app changes
 // size/mtime; wait for one stable reading (apps write in
@@ -393,7 +396,7 @@ async function runUploadQueue(){
         btn.onclick=()=>{btn.remove();
           queueUpload({...job,force:true});};
         $('actions').appendChild(btn);
-      }else if(e.status===401){sessionLost();return;}
+      }else if(e.status===401){sessionLost(e);return;}
       else{queueFailed++;
         log(T.failed+': '+job.path+' '+e.message,true);}
     }
