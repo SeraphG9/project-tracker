@@ -139,13 +139,17 @@ function routeFromHash(){
 }
 let [SCOPE,PAGE,HASH_TICKET,HASH_COMMENT]=routeFromHash();
 // A DM reminder button's destination (in the launch custom_id)
-// is the initial route, unless the URL hash already says where
-// to go or the launch guild is a different server (a forwarded
-// button must not open another server's ticket).
-if(_launchDest&&!location.hash
+// is the initial route. It wins over any hash already on the
+// URL (2026-12-29: a relaunched Activity frame can still carry
+// the previous session's hash, and honouring it made the
+// reminder button open the board instead of its ticket). Only
+// a launch guild that is a different server blocks it (a
+// forwarded button must not open another server's ticket).
+if(_launchDest
    &&(!_digits(params.get('guild_id'))
       ||_digits(params.get('guild_id'))===_launchDest.guild)){
   SCOPE='team';PAGE=_launchDest.page;HASH_TICKET=_launchDest.ticket;
+  HASH_COMMENT=null;
 }
 // 甘夏 shows no Assignment Pending (display only; data is kept).
 let NO_WAITING=CIRCLE==='956173527097172058';
@@ -157,12 +161,12 @@ const hashFor=()=>'#'+SCOPE+'/'+PAGE
 // frame, navigation must still happen.
 const setHash=()=>{try{history.replaceState(null,'',hashFor());}catch(e){}};
 const T={
- ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',takeTask:'タスクを引き受ける',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',prev:'前へ',nextWin:'次へ',backToday:'今日へ',tlAll:'全体',tlYear:'年',tlMonth:'月',tlWeek:'週',tlDay:'日',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',showMore:'さらに表示（残り %s 件）',showingOf:'%s 件中 %s 件を表示中',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン（プロジェクトごとに1列、破線がその日付）',legendMine:'赤線＝今日',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',parentNotePlain:'ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
+ ja:{tickets:'期間作業',overdue:'遅れあり',waiting:'担当依頼中',decisions:'チームで相談',next:'次の作業',complete:'完了',takeTask:'タスクを引き受ける',assigned:'担当',pendingPlus:'担当依頼中',doneFold:'完了済み',prev:'前へ',nextWin:'次へ',backToday:'今日へ',tlAll:'全体',tlYear:'年',tlMonth:'月',tlWeek:'週',tlDay:'日',otherMembers:'その他のメンバー',timeline:'タイムライン',work:'作業一覧',people:'メンバー',teamScope:'チームの状態',mineScope:'自分の作業',ticket:'チケット',loading:'読み込み中…',showMore:'さらに表示（残り %s 件）',showingOf:'%s 件中 %s 件を表示中',needCircle:'サークルを指定してください',needCircleHint:'URLに ?circle=<数字ID> を付けて開いてください。',reminderPick:'リマインドの項目が複数あります。開くものを選んでください。',retryLoad:'もう一度読み込む',circleUnknown:'サークルが分かりませんでした。リマインドのボタンから開き直すか、もう一度読み込んでください。',loadFailed:'読み込めませんでした',loadFailedHint:'サークルIDと通信を確認してください。',legendTeam:'赤線＝今日、◆＝マイルストーン（プロジェクトごとに1列、破線がその日付）',legendMine:'赤線＝今日',parent:'親チケット',parentNone:'（なし）',parentNote:'このアプリ上だけの設定です（Bnderには送られません）。ドラッグ＆ドロップでも設定できます。',parentNotePlain:'ドラッグ＆ドロップでも設定できます。',children:'子',childOf:'親',dropHint:'タスクを別のタスクに重ねると子タスクになります',cycle:'自分の子孫を親にはできません',personalTasks:'個人タスク',personalNote:'この端末だけに保存されます',addTask:'追加',taskPlaceholder:'自分のタスクを書く',unassigned:'担当未定',unknown:'期限不明',today:'今日',pick:'名前をクリックすると、その人の次の作業が出ます。',clear:'全員に戻す',noStart:'開始日なし',none:'なし',milestone:'マイルストーン',items:'件',
      topics:'次の作業',board:'ボード',load:'タスクの割り当て状況',loadLegend:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明　書類＝担当依頼中',loadLegendNoWaiting:'チケット＝担当　丸囲みの！＝遅れあり　丸囲みの？＝期限不明',filteredBy:'で絞り込み中',
      colOverdue:'遅れあり',colNow:'TODO',colLater:'今後のタスク',colNoDate:'期限不明',colDone:'完了',reopen:'戻す',
      fAll:'すべて',fOverdue:'遅れあり',fNow:'期間中',fSoon:'7日以内',fNoDate:'期限不明',fUnassigned:'担当未定',
      dueSoon:'期限間近',login:'Discordでログイン',logout:'ログアウト',loginHint:'編集や「自分の作業」は、DiscordのActivityから開くと自動で認証されて使えます。ブラウザでは閲覧のみです。',activityAuthing:'Discordで自動認証しています…',activityAuthFailed:'Discordでの自動認証に失敗しました。閲覧のみになっています。',activityRetry:'再試行',loginPending:'（ログイン設定準備中）',members:'メンバー',you:'あなた',mine:'本人',allView:'全体',myDash:'あなたのダッシュボード',myTickets:'あなたの担当チケット',newTicket:'チケットを作成',save:'保存してBnderへ反映',del:'削除',confirmDelete:'このチケットをBnderとダッシュボードの両方から削除します。よろしいですか？',loginToEdit:'編集はDiscordのActivityから開いてください（このサーバーのメンバーとして自動で認証されます）',title:'タイトル',start:'開始日',end:'終了日',assignees:'担当者',mainAssignee:'主担当',subAssignees:'副担当',addSubAssignee:'副担当を追加',removeSubAssignee:'この副担当を外す',selectPerson:'（選んでください）',assigneeNote:'主担当・副担当はこのアプリ上だけの設定です（Bnderには送られません）。',assigneeNotePlain:'主担当は1人、副担当は複数人まで設定できます。',noMain:'（担当未定）',description:'説明',status:'状態',stTodo:'未着手',stDoing:'進行中',stDone:'完了',bnderLinked:'Bnder #',bnderUnlinked:'Bnder未連携（保存すると作成されます）',close:'閉じる',create:'作成してBnderへ送る',createPlain:'作成',confirmDeletePlain:'このチケットを削除します。よろしいですか？',failed:'失敗しました',subtasks:'子チケット',addSubtask:'子チケットを追加',help:'ヘルプ',helpTitle:'できること',comments:'コメント',commentPlaceholder:'コメントを書く',postComment:'コメントする',copyLink:'リンクをコピー',copied:'コピーしました',copyFailed:'コピーできませんでした。下のリンクを手でコピーしてください',editComment:'編集',deleteComment:'削除',saveComment:'保存',cancelEdit:'キャンセル',confirmDeleteComment:'このコメントを削除します。よろしいですか？',noComments:'コメントはまだありません',commentsUnlinked:'Bnder未連携のチケットです。コメントするとBnderに作成されます。',loadingComments:'コメントを読み込み中…',discOpen:'進行中の議題',discResolved:'解決',discRejected:'ボツになったもの',discResolve:'解決',discReject:'ボツとしてマーク',discRevive:'復活させる',discForum:'拾うフォーラム',discForumSet:'設定',memberRole:'メンバーとして数えるロール',memberRoleUnset:'（未設定＝サーバーの全員）',memberRoleNote:'選んだロールを持つ人だけをメンバーとして数えます。未設定ならサーバーの人間メンバー全員です。',importRoles:'ロールからインポート',importRolesTitle:'ロールからセクションをインポート',importRolesNote:'選んだロールを、そのロール名のままセクションとして取り込みます。ロール保持者はそのセクションのメンバーになります。既に同じ名前のセクションがある場合は、そのセクションに紐づけて重複を作りません。',importRolesSearch:'ロール名で絞り込む',importRolesAll:'表示中をすべて選択',importRolesNone:'選択を解除',importRolesMembers:'ロール保持者をセクションのメンバーにする',importRolesSync:'ロールから外れた人をセクションからも外す',importRolesBtn:'選んだロールをインポート',importRolesPick:'インポートするロールを選んでください',importRolesEmpty:'インポートできるロールがありません（Botがサーバーのロールを取得できていない可能性があります）',importRolesDone:'インポートしました',identityLinks:'同一人物のアカウント',identityTitle:'同一人物のアカウントを紐づける',identityNote:'サブアカウントは名前が違うこともあるため、名前では判定せず、このサーバーのメンバーから手動で選んで紐づけます。紐づけたサブアカウントは組織図・メンバー一覧・担当候補に出なくなり、担当や割り当て状況も本アカウントのものとして数えます。サブアカウントで開いても、権限（マネージャー・管理者・サーバー管理者）・表示名・アバター・個人タスクまで、本アカウントと同じ人物として動きます。このアプリを共有するサーバーすべてに効きます。解除すると再び別々に表示されます（紐づけ時に本アカウントへ寄せた所属はそのままです）。',identitySub:'サブアカウント',identityMain:'本アカウント',identityLinkBtn:'紐づける',identityUnlink:'解除',identityNone:'紐づけはまだありません',identityConfirmUnlink:'この紐づけを解除します。サブアカウントが再び別々に表示されます。よろしいですか？',identitySame:'サブアカウントと本アカウントに同じアカウントは選べません',identityLinked:'紐づけました',identityUnlinked:'解除しました',filesScope:'ファイル',adminScope:'管理者設定',adminUnset:'（未設定）',knowledgeBase:'ナレッジベース',kbUnset:'ナレッジベースのURLが未設定です',filesUnset:'このサーバーの共有ドライブが未設定です',driveSetting:'共有ドライブ設定',remindDm:'DMでリマインド',remindedDm:'DMを送りました',lastReminded:'DM済み',remindDmNoId:'対象のDiscordアカウントが分からないため、DMを送れません',dmReminderSetting:'DMリマインド',dmReminderNote:'Task Managerの催促でまかなえない分だけを、Project Trackerから、そのチケット等へ直接起動するボタン付きでDMします（ブラウザのURLは送りません）。対象は担当依頼中、副担当の期限、Bnder未連携チケットの主担当の期限です。Bnder連携チケットの主担当の期限やマイルストーンはTask Managerに任せ、重ねて送りません。担当依頼中は2週間決まらない場合に初めて送り、以後2週間ごと（自動は最大4回まで）、期限は前日・当日・超過後は3日ごと（超過14日まで）に、1人1通にまとめて送ります。進捗確認botは、チケットにも担当依頼中にもなっていない会話上の待ちと、期限の無い合意済み作業の様子確認だけを担い、同じ件で重ねて催促しません。',dmReminderNoteNoBnder:'このサーバーではBnderが未導入のため、担当割当・コメント・期限・マイルストーン・担当依頼中を、Project Trackerから、そのチケット等へ直接起動するボタン付きでDMします（ブラウザのURLは送りません）。担当割当とコメントはその場で、担当依頼中は2週間決まらない場合に初めて送り以後2週間ごと（自動は最大4回まで）、期限は前日・当日・超過後は3日ごと（超過14日まで）、マイルストーンは前日と当日に、1人1通にまとめて送ります。',dmOn:'有効',dmOff:'無効',dmTurnOn:'有効にする',dmTurnOff:'無効にする',logoSetting:'ロゴ',logoNote:'ヘッダーのサークル名の横に出るロゴです。このサーバー専用で、PNG・JPEG・GIF・WebP・SVG（2MBまで）を選べます。',logoChoose:'画像を選ぶ',logoRemove:'ロゴを外す',logoSaved:'ロゴを設定しました',logoRemoved:'ロゴを外しました',driveRoot:'共有ドライブのID（またはフォルダURL）',driveRootNote:'このサーバー専用の共有ドライブを設定します。サーバーごとに別のドライブにできます。空にすると未設定になり、ファイルボタンは無効になります。サービスアカウントを、その共有ドライブのメンバー（コンテンツ管理者）に追加してください。',driveSaEmail:'サービスアカウント',driveSaMissing:'サービスアカウントのキーが未配置です。設定しても、キー配置まではファイル操作はできません。',kbUrl:'ナレッジベースのURL（任意）',filesTitle:'共有ドライブ',filesNote:'Googleログインは不要です。DiscordのActivityから開くと自動で認証され、追加・名前変更・移動・置き換え・ゴミ箱への移動ができます。「アップロード」は複数ファイル、「フォルダごとアップロード」はフォルダ構造ごと（同名フォルダがあればその中へ合流、空フォルダも作成）追加でき、ファイル／フォルダのドラッグ＆ドロップでも追加できます。複数ファイルは同時に4件まで並列で送ります。削除はGoogle Driveと同じくゴミ箱への移動です。画像・PDF・テキスト・音声・動画、Word・Excel、Googleドキュメント等は、ファイル名をクリックするとこの画面の中でプレビューできます（100MBまで。テキスト系はその場で編集してDriveへ保存できます）。編集が必要なファイルは「端末で編集」で保存先を選んで書き出し、拡張子に紐づけられたアプリで開いて保存すると、この画面を開いている間はDriveへ自動で反映されます（ブラウザの仕様で、アプリ自体を自動起動することはできません）。保存先を選べない環境ではダウンロードになるので、ダウンロードしたファイルを開き、保存後は「置き換え」で反映してください。実行系のファイルは開かずダウンロードだけです。Googleドキュメント等の書き出しを保存してもDriveへは反映されません。',localFiles:'端末で編集しているファイル',localSaved:'端末へ書き出しました。拡張子に紐づけられたアプリで開いて保存してください。保存するとDriveへ自動で反映されます（この画面を開いている間）。',localWatching:'変更を待っています（保存するとDriveへ反映されます）',localSyncing:'Driveへ反映しています…',localSynced:'Driveへ反映しました',localConflict:'Drive側も変更されています。上書きするか確認してください',localError:'Driveへ反映できませんでした',localSyncNow:'今すぐDriveへ反映',localOverwrite:'上書きして反映',localStop:'編集を終了',localTooLarge:'100MBを超えるファイルはこの画面から開けません。Google Driveから開いてください。',uploading:'アップロード中',uploadDone:'完了',uploadFailedDirect:'Driveへ直接送れませんでした',uploadFolder:'フォルダごとアップロード',previewFile:'プレビュー',editOnDevice:'端末で編集',downloadFile:'ダウンロード',previewLoading:'プレビューを読み込み中…',previewTruncated:'（長いため先頭部分だけ表示しています）',previewTooLarge:'100MBを超えるファイルはプレビューできません。Google Driveから開いてください。',previewEditNote:'端末のアプリで編集する場合は「端末で編集」で書き出してください（ブラウザの仕様でアプリ自体は自動起動できません）。',textEditNote:'この画面で編集して「Driveへ保存」できます（UTF-8で保存されます）。',saveToDrive:'Driveへ保存',savedToDrive:'Driveへ保存しました',saveConflict:'Drive側が先に変更されています。上書きして保存しますか？',officePreviewNote:'表示専用プレビューです。編集は「端末で編集」から行ってください。',googlePreviewNote:'Googleドキュメント等は表示専用です。編集は「Driveで開く」から行ってください（Googleログインと共有権限が必要です）。',dropHere:'ここにドロップすると、いま開いているフォルダへアップロードします',uploadOverall:'全体',uploadFilesUnit:'件',uploadWaiting:'待機中',filesNotConfigured:'共有ドライブ連携の準備がまだできていません（サービスアカウント未設定）。',filesLogin:'ファイルはDiscordのActivityから開いたときに使えます（自動で認証されます）。Googleログインは不要です。',newFolder:'新規フォルダ',uploadFile:'アップロード',renameFile:'名前を変更',moveFile:'移動',replaceFile:'置き換え',trashFile:'ゴミ箱へ移動',openInDrive:'Driveで開く',folderName:'フォルダ名',fileName:'名前',modified:'更新日時',fileSize:'サイズ',confirmTrash:'「%s」をゴミ箱へ移動します。よろしいですか？',moveTo:'移動先フォルダ',rootFolder:'共有ドライブ',reloadFiles:'再読み込み',fileTooLarge:'この画面から追加できませんでした',roleMembers:'人',roleImported:'インポート済み',roleExistingSection:'既存セクション「%s」に紐づきます',roleManaged:'連携ロール',adminOnly:'この設定は管理者ロールを持つ人とサーバー管理者だけが変更できます',adminOnlyServerAdmin:'管理者ロールが無いため、この設定はサーバー管理者だけが変更できます',createTopic:'議題を作成',topicTitle:'スレッドタイトル',topicImage:'画像（任意）',topicTag:'タグ',selectTag:'（選んでください）',createTopicBtn:'スレッドを作成',editTopic:'議題を編集',saveTopic:'保存してDiscordへ反映',topicImageReplace:'画像を差し替える（任意）',removeTopicImage:'画像を外す',topicEditNote:'タイトル・説明・画像を変更できます。説明と画像は、このアプリから作成した議題だけ変更できます（Discordで本人が投稿した議題は、Discordの仕様でタイトルだけ変更できます）。',openInDiscord:'Discordで開く',loginRequired:'この機能はDiscordのActivityから開いたときに使えます（自動で認証されます）',orgChart:'組織図',role:'役割',roleUnset:'役割未設定',editRole:'役割を設定',rolePlaceholder:'例: 脚本、背景、音楽',savePlain:'保存',clearRole:'役割を消す',section:'セクション',leader:'リーダー',leaderUnset:'リーダー未設定',addSection:'セクションを追加',editSection:'セクションを編集',sectionName:'セクション名',sectionPlaceholder:'例: 脚本セクション',noSection:'（セクション未所属）',unassignedSection:'セクション未所属',deleteSection:'セクションを削除',confirmDeleteSection:'このセクションを削除します。メンバーはセクション未所属になります。よろしいですか？',editMemberOrg:'所属・役割を設定',roleInSection:'セクション内での役割',managerOnly:'セクションの作成・編集はマネージャーロールを持つ人だけが行えます',managerOnlyServerAdmin:'マネージャーロールが無いため、セクションの作成・編集はサーバー管理者だけが行えます',ownOnly:'自分の割り当てだけを設定できます',mySection:'自分のセクション',allSections:'全セクション',allProjects:'全プロジェクト',member:'メンバー',allMembers:'全メンバー',clearFilters:'フィルタをクリア',noProject:'（プロジェクト未設定）',project:'プロジェクト',projectNote:'このチケットが属するプロジェクトです。Bnderと連携したプロジェクトを選ぶと、Bnder側のタスクもそのプロジェクトへ移ります。連携していないプロジェクトは、このアプリ上の分類だけです。',projectNotePlain:'このチケットが属するプロジェクトです。',addProject:'プロジェクトを追加',editProject:'プロジェクトを編集',projectName:'プロジェクト名',projectDeadline:'プロジェクトの期限（任意）',saveProject:'プロジェクトを保存',projectSaved:'プロジェクトを保存しました',projectManagerOnly:'プロジェクトの作成・編集はマネージャーロールを持つ人だけが行えます',projectManagerOnlyServerAdmin:'マネージャーロールが無いため、プロジェクトの作成・編集はサーバー管理者だけが行えます',startWork:'進行中にする',backTodo:'未着手に戻す',requiredMark:'*必須',requiredMissing:'必須項目が未入力です',confirmClose:'保存していない変更があります。閉じますか？',discardClose:'閉じる',cancel:'戻る',confirmDeletePersonal:'この個人タスクを削除します。よろしいですか？',dateOrder:'終了日は開始日以降にしてください',sectionUnset:'（未設定）',sectionNote:'このチケットの作業のセクションです（このアプリ上だけの設定で、Bnderには送られません）。セクションで絞り込むと、そのセクションの作業だけが出ます。',sectionNotePlain:'このチケットの作業のセクションです。セクションで絞り込むと、そのセクションの作業だけが出ます。',inTaskFilter:'ボードの絞り込みに出す（作業のセクション）',adoptSections:'このセクションの下に移す（中間セクションにする）',addMilestone:'マイルストーンを追加',editMilestone:'マイルストーンを編集',milestoneName:'名前',date:'日付',askedOf:'対象',actions:'アクション',rolesOf:'役割の一覧',seeBoard:'ボードで見る',stepDown:'リーダーを降りる',representative:'代表者',representativeUnset:'代表者未設定',subsection:'サブセクション',addSubsection:'サブセクションを追加',parentSection:'親セクション',noParent:'（親なし＝セクション）',dropBetween:'ここに入れる（%sの下）',dropMiddle:'%sとその下のセクションの間に入れる（中間セクションにする）',dropTop:'ここに入れる（最上位）',dropUnderRep:'代表者の直下に入れる（他の最上位セクションはこの下へ移ります）',currentHere:'現在ここ'},
- en:{tickets:'Period Work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',takeTask:'Take This Task',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',tlAll:'All',tlYear:'Year',tlMonth:'Month',tlWeek:'Week',tlDay:'Day',otherMembers:'Other People',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',showMore:'Show More (%s Left)',showingOf:'Showing %s of %s',needCircle:'Choose a Circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',loadFailed:'Could Not Load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone (dashed line = its date)',legendMine:'red line = today',parent:'Parent Ticket',parentNone:'(None)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',parentNotePlain:'Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal Tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show Everyone',noStart:'No Start Date',none:'None',milestone:'Milestones',items:' items',
+ en:{tickets:'Period Work',overdue:'Overdue',waiting:'Assignment Pending',decisions:'Team Discussion',next:"What's Next",complete:'Done',takeTask:'Take This Task',assigned:'Assigned',pendingPlus:'Assignment Pending',doneFold:'Done',prev:'Earlier',nextWin:'Later',backToday:'Today',tlAll:'All',tlYear:'Year',tlMonth:'Month',tlWeek:'Week',tlDay:'Day',otherMembers:'Other People',timeline:'Timeline',work:'All Tasks',people:'People',teamScope:'Team Status',mineScope:'My Work',ticket:'Ticket',loading:'Loading…',showMore:'Show More (%s Left)',showingOf:'Showing %s of %s',needCircle:'Choose a Circle',needCircleHint:'Open this page with ?circle=<numeric ID> in the URL.',reminderPick:'The reminder listed several items. Choose which to open.',retryLoad:'Load Again',circleUnknown:'The circle could not be determined. Open this again from the reminder button, or load again.',loadFailed:'Could Not Load',loadFailedHint:'Check the circle ID and your connection.',legendTeam:'red line = today, ◆ = milestone (dashed line = its date)',legendMine:'red line = today',parent:'Parent Ticket',parentNone:'(None)',parentNote:'Only in this app (not sent to Bnder). Drag and drop also works.',parentNotePlain:'Drag and drop also works.',children:'children',childOf:'Parent',dropHint:'Drop a task onto another task to make it a child',cycle:'A descendant cannot become the parent',personalTasks:'Personal Tasks',personalNote:'Saved on this device only',addTask:'Add',taskPlaceholder:'Write your own task',unassigned:'Unassigned',unknown:'No Due Date',today:'Today',pick:"Click a name to see what's next for them.",clear:'Show Everyone',noStart:'No Start Date',none:'None',milestone:'Milestones',items:' items',
      topics:"What's Next",board:'Board',load:'Task Assignments',loadLegend:'Ticket = assigned, circled ! = overdue, circled ? = no due date, document = assignment pending',loadLegendNoWaiting:'Ticket = assigned, circled ! = overdue, circled ? = no due date',filteredBy:'Showing only ',
      colOverdue:'Overdue',colNow:'TODO',colLater:'Upcoming Tasks',colNoDate:'No Due Date',colDone:'Done',reopen:'Reopen',
      fAll:'All',fOverdue:'Overdue',fNow:'In Period',fSoon:'Within 7 Days',fNoDate:'No Due Date',fUnassigned:'Unassigned',
@@ -1413,6 +1417,7 @@ async function reloadData(keepBusy){
     {credentials:'include'});
   if(res.ok) applyDashboard(await res.json(),seq);
   if(!(keepBusy&&pageBusy())) render();
+  tryOpenHashTicket();
 }
 // Behind the first paint: Bnder pull + Discord roster/threads/
 // roles refresh on the server, then swap in the fresh dashboard.
@@ -1431,6 +1436,7 @@ function backgroundRefresh(force){
         +encodeURIComponent(CIRCLE),{credentials:'include'});
       if(res.ok) applyDashboard(await res.json(),seq);
       if(!pageBusy()){render();window.scrollTo(0,y);}
+      tryOpenHashTicket();
     }catch(e){/* first paint already usable; next reload retries */}
     finally{_bgRefresh=null;}
   })();
@@ -1701,6 +1707,60 @@ function openModal(html){
     if(OPEN_TICKET){OPEN_TICKET=null;OPEN_COMMENT=null;setHash();}};
 }
 function closeModal(){const d=$('#detail');if(d&&d.open)d.close();}
+// A ticket named by the launch destination / URL hash is opened
+// as soon as it exists in DATA, retrying after the background
+// refresh and auth reload (2026-12-29: opening once against the
+// fast first paint silently did nothing when the ticket was
+// not in that copy yet). Once opened (or closed by the person)
+// it is not reopened by later refreshes.
+let _hashTicketDone=false;
+let _pendingDestChoices=null; // several reminder destinations
+function tryOpenHashTicket(){
+  if(_hashTicketDone||!DATA) return;
+  if(_pendingDestChoices&&_pendingDestChoices.length>1){
+    const choices=_pendingDestChoices; _pendingDestChoices=null;
+    _hashTicketDone=true;
+    showDestPicker(choices);
+    return;
+  }
+  if(!HASH_TICKET){_hashTicketDone=true;return;}
+  if(DATA.tickets.some(x=>x.id===HASH_TICKET)){
+    _hashTicketDone=true;
+    openDetail(HASH_TICKET,HASH_COMMENT);
+  }
+}
+// The DM listed several items and Discord did not say which
+// button was pressed: offer each destination by name instead
+// of landing on the board with no ticket open.
+function showDestPicker(dests){
+  const d=$('#confirmDlg'), t=T[LANG];
+  const label=dest=>{
+    const m=/^ticket:(\d+)$/.exec(dest);
+    if(m){const tk=DATA.tickets.find(x=>x.id===Number(m[1]));
+      return tk?titleOf(tk):t.ticket+' '+m[1];}
+    return dest==='waiting'?t.waiting:dest==='timeline'?t.timeline:t.board;
+  };
+  d.innerHTML=`<p class="confirm-msg">${esc(t.reminderPick)}</p>
+    <div class="tform-actions" style="flex-direction:column;align-items:stretch">
+      ${dests.map((dest,i)=>`<button type="button" class="dest-pick" data-i="${i}">${esc(label(dest))}</button>`).join('')}
+      <button type="button" class="confirm-cancel">${esc(t.close)}</button>
+    </div>`;
+  const finish=()=>{if(d.open)d.close();
+    if(!$('#detail').open)document.documentElement.classList.remove('modal-open');};
+  d.querySelectorAll('.dest-pick').forEach(btn=>{
+    btn.onclick=()=>{
+      const dest=dests[Number(btn.dataset.i)]; finish();
+      const m=/^ticket:(\d+)$/.exec(dest);
+      if(m) openDetail(Number(m[1]));
+      else{SCOPE='team';PAGE=dest==='waiting'?'waiting'
+        :dest==='timeline'?'timeline':'board';setHash();render();}
+    };
+  });
+  d.querySelector('.confirm-cancel').onclick=finish;
+  d.oncancel=ev=>{ev.preventDefault();finish();};
+  document.documentElement.classList.add('modal-open');
+  d.showModal();
+}
 async function openDetail(id,commentNum){
   const t=DATA.tickets.find(x=>x.id===id);
   if(!t) return;
@@ -4401,11 +4461,14 @@ async function consumeLaunchDestination(apply){
 }
 (async()=>{
   let circle=CIRCLE;
-  if(IN_DISCORD&&!circle){
-    // Launched from a DM with no guild and no custom_id
-    // destination handed over: authenticate, then consume the
-    // pending destination recorded when the reminder DM was
-    // sent, so the button still lands on its ticket.
+  // DM-context launch: no guild_id on the URL. When Discord
+  // also did not hand over the button's custom_id destination,
+  // authenticate and consume the pending destination recorded
+  // at DM send / button press time, so the button still lands
+  // on its ticket and its circle (2026-12-29: this used to run
+  // only when no circle was known at all, and a stale hash or
+  // a multi-item DM lost the ticket).
+  if(IN_DISCORD&&!_launchDest&&!_digits(params.get('guild_id'))){
     try{
       const res=await fetch(API_BASE+'/auth/me',
         {credentials:'include'});
@@ -4415,19 +4478,33 @@ async function consumeLaunchDestination(apply){
       await activityAuth();
     if(AUTH&&AUTH.authenticated){
       const dest=await consumeLaunchDestination(true);
-      if(dest&&_digits(dest.guild_id)){
+      if(dest&&_digits(dest.guild_id)
+         &&(!circle||circle===dest.guild_id)){
         circle=dest.guild_id;CIRCLE=circle;
         NO_WAITING=CIRCLE==='956173527097172058';
-        const m=/^(waiting|timeline|board|ticket:(\d+))$/.exec(dest.dest||'');
-        if(m&&!location.hash){
-          SCOPE='team';
-          PAGE=m[1]==='waiting'?'waiting':m[1]==='timeline'?'timeline':'board';
-          HASH_TICKET=m[2]?Number(m[2]):null;
+        const dests=(dest.dests&&dest.dests.length)
+          ?dest.dests:[dest.dest];
+        if(dests.length>1){
+          SCOPE='team';PAGE='board';HASH_TICKET=null;
+          _pendingDestChoices=dests;
+        }else{
+          const m=/^(waiting|timeline|board|ticket:(\d+))$/
+            .exec(dests[0]||'');
+          if(m){
+            SCOPE='team';
+            PAGE=m[1]==='waiting'?'waiting'
+              :m[1]==='timeline'?'timeline':'board';
+            HASH_TICKET=m[2]?Number(m[2]):null;
+            HASH_COMMENT=null;
+          }
         }
       }
     }
   }
-  if(!circle){$('#app').innerHTML=`<div class="card"><h2>${T[LANG].needCircle}</h2><p class="muted">${esc(T[LANG].needCircleHint)}</p></div>`;return;}
+  if(!circle){
+    $('#app').innerHTML=`<div class="card"><h2>${T[LANG].needCircle}</h2><p class="muted">${esc(IN_DISCORD?T[LANG].circleUnknown:T[LANG].needCircleHint)}</p><button class="primary" onclick="location.reload()">${esc(T[LANG].retryLoad)}</button></div>`;
+    return;
+  }
   try{
     // Fast dashboard first (DB + caches only on the server):
     // the board paints without waiting for the Bnder pull,
@@ -4463,7 +4540,7 @@ async function consumeLaunchDestination(apply){
   $('#langBtn').onclick=()=>{LANG=LANG==='ja'?'en':'ja';
     const u=new URL(location.href);u.searchParams.set('lang',LANG);try{history.replaceState(null,'',u);}catch(e){}render();};
   render();
-  if(HASH_TICKET) openDetail(HASH_TICKET,HASH_COMMENT);
+  tryOpenHashTicket();
   // Behind the first paint, in parallel: Activity auth (when the
   // session is missing/stale) and the Bnder/Discord refresh.
   // Editing and My Work appear as soon as auth lands; the banner
