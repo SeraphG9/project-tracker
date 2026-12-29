@@ -63,40 +63,40 @@ if(TOKEN)sessionStorage.setItem('ptEditToken',TOKEN);
 if(CIRCLE)sessionStorage.setItem('ptEditCircle',CIRCLE);
 history.replaceState(null,'',location.pathname);
 const T={
-ja:{title:'端末で編集',expired:'編集セッションの期限が切れているか、終了しています。DiscordのActivityから「端末で編集」を開き直してください。',
-intro:'保存先を選んでファイルを書き出し、拡張子に紐づけられたアプリで開いてください。このページを開いている間、保存するたびにDriveへ自動で反映されます。',
+ja:{title:'チェックアウトして編集',expired:'編集セッションの期限が切れているか、終了しています。DiscordのActivityから「チェックアウトして編集」を開き直してください。',
+intro:'チェックアウト中です（他の人は編集できません）。保存先を選んでファイルを書き出し、拡張子に紐づけられたアプリで開いてください。このページを開いている間、保存するたびにDriveへ自動で反映されます。終わったら「完了（チェックイン）」を押してください。',
 write:'保存先を選んで書き出す',downloading:'Driveから取得しています…',
 written:'書き出しました。アプリで開いて編集し、保存してください。変更を監視しています。',
 watching:'変更を監視中（保存するとDriveへ反映されます）',
 syncing:'Driveへ反映しています…',synced:'Driveへ反映しました',
 conflict:'Drive側が先に変更されています。上書きして反映しますか？',
-overwrite:'上書きして反映',end:'編集を終了',ended:'編集セッションを終了しました。このページは閉じて大丈夫です。',
+overwrite:'上書きして反映',end:'完了（チェックイン）',ended:'チェックインしました。ロックは解除されています。このページは閉じて大丈夫です。',confirmCheckin:'チェックインしますか？最後の保存をDriveへ反映してロックを解除し、端末の一時コピーを削除します。',deletedCopy:'端末の一時コピーを削除しました。',manualDelete:'端末の一時コピーはブラウザから削除できませんでした。手動で削除してください。',sessionLost:'監視が終了しました（管理者による強制解除、または期限切れ）。端末のファイルはそのまま残っています。後からアップロード／置き換えすれば追いつけます。再開する場合はActivityからチェックアウトし直してください。',checkinFailed:'チェックインできませんでした。反映できていない変更があるため、ロックはそのままです。',
 noFsa:'このブラウザでは保存先選択と自動監視が使えません。ダウンロードして編集し、保存後に下の欄へファイルを入れて反映してください（何度でも反映できます）。',
 download:'ダウンロード',drop:'編集したファイルをここへドロップ、またはクリックして選択',
 reflect:'選んだファイルをDriveへ反映',failed:'失敗しました',
-expires:'セッション期限',keepOpen:'編集が終わるまでこのページを開いたままにしてください。閉じると自動反映は止まります（セッション自体は期限まで有効です）。',
+expires:'セッション期限',keepOpen:'編集が終わるまでこのページを開いたままにしてください。閉じてもチェックアウトは残ります（自動反映は止まります）。再開やチェックインはファイル一覧からできます。',
 direct:'直接送信',relay:'中継送信',
-folderIntro:'保存先フォルダを選ぶと、このフォルダの中身を構造ごと書き出します（選んだ場所の中に同名フォルダを作ります）。このページを開いている間、変更・新規ファイル・新規サブフォルダはDriveへ自動で反映されます。削除はDriveへ反映されません。',
+folderIntro:'チェックアウト中です（配下も含め、他の人は編集できません）。保存先フォルダを選ぶと、このフォルダの中身を構造ごと書き出します（選んだ場所の中に同名フォルダを作ります）。このページを開いている間、変更・新規ファイル・新規サブフォルダはDriveへ自動で反映されます。削除はDriveへ反映されません。終わったら「完了（チェックイン）」を押してください。',
 folderWrite:'保存先フォルダを選んで書き出す',folderWritten:'書き出しました。フォルダ内のファイルをアプリで編集して保存してください。変更を監視しています。',
 folderMeta:'件のファイル',skipped:'書き出し対象外（100MB超またはGoogleドキュメント等）',
 newFile:'新規ファイルをDriveへ反映しました',newFolder:'新規フォルダをDriveへ反映しました',
 deletedNote:'端末側で削除されましたが、Driveへは反映しません',
 zipDownload:'ZIPでダウンロード',folderNoFsa:'このブラウザではフォルダの保存先選択と自動監視が使えません。ZIPでダウンロードして展開・編集し、変更したファイルやフォルダを下の欄へドロップして反映してください（何度でも反映できます。削除は反映されません）。',
 folderDrop:'変更したファイル／フォルダをここへドロップ、またはクリックして選択'},
-en:{title:'Edit on Device',expired:'This edit session has expired or ended. Open Edit on Device again from the Discord Activity.',
-intro:'Choose where to save the file, then open it with the app associated with its extension. While this page stays open, every save is reflected back to Drive automatically.',
+en:{title:'Check Out and Edit',expired:'This edit session has expired or ended. Open Check Out and Edit again from the Discord Activity.',
+intro:'Checked out (other people cannot edit it). Choose where to save the file, then open it with the app associated with its extension. While this page stays open, every save is reflected back to Drive automatically. Press Finish (Check In) when done.',
 write:'Choose a Location and Write the File',downloading:'Fetching from Drive…',
 written:'Written. Open it in your app, edit and save; changes are being watched.',
 watching:'Watching for changes (saving reflects back to Drive)',
 syncing:'Reflecting to Drive…',synced:'Reflected to Drive',
 conflict:'The Drive file changed first. Overwrite it?',
-overwrite:'Overwrite and Reflect',end:'Finish Editing',ended:'Edit session ended. You can close this page.',
+overwrite:'Overwrite and Reflect',end:'Finish (Check In)',ended:'Checked in; the lock is released. You can close this page.',confirmCheckin:'Check in? The last save is reflected to Drive, the lock is released, and the temporary copy on this device is deleted.',deletedCopy:'Deleted the temporary copy on this device.',manualDelete:'The temporary copy on this device could not be deleted from the browser. Delete it manually.',sessionLost:'Watching has ended (force-released by an admin, or expired). The file on this device stays as-is; upload or replace it later to catch up. To resume, check it out again from the Activity.',checkinFailed:'Could not check in: some changes are not reflected yet, so the lock stays.',
 noFsa:'This browser cannot choose a save location or watch the file. Download it, edit, then drop the saved file below to reflect it (as many times as you like).',
 download:'Download',drop:'Drop the edited file here, or click to choose it',
 reflect:'Reflect the Chosen File to Drive',failed:'Failed',
-expires:'Session expires',keepOpen:'Keep this page open until you finish editing; closing it stops automatic reflection (the session itself stays valid until it expires).',
+expires:'Session expires',keepOpen:'Keep this page open until you finish editing. Closing it keeps the checkout (automatic reflection stops); resume or check in from the file list.',
 direct:'direct',relay:'relayed',
-folderIntro:'Choose a destination folder and the whole tree is written out inside it (a folder with this name is created there). While this page stays open, changes, new files and new subfolders reflect back to Drive automatically. Deletions are not reflected.',
+folderIntro:'Checked out, including everything inside (other people cannot edit it). Choose a destination folder and the whole tree is written out inside it (a folder with this name is created there). While this page stays open, changes, new files and new subfolders reflect back to Drive automatically. Deletions are not reflected. Press Finish (Check In) when done.',
 folderWrite:'Choose a Destination Folder and Write',folderWritten:'Written. Edit the files in your apps and save; changes are being watched.',
 folderMeta:' files',skipped:'Not written out (over 100MB or a Google document)',
 newFile:'Reflected a new file to Drive',newFolder:'Reflected a new folder to Drive',
@@ -208,7 +208,7 @@ async function uploadFile(file,force,target){
   return result;
 }
 async function reflect(file,force){
-  if(syncing||ended)return;
+  if(syncing||ended)return false;
   syncing=true;log(T.syncing);
   try{
     await uploadFile(file,force);
@@ -217,7 +217,9 @@ async function reflect(file,force){
       const after=await handle.getFile();
       localModified=after.lastModified;localSize=after.size;pending=null;
     }
+    return true;
   }catch(e){
+    if(e.status===401){sessionLost();return false;}
     if(e.status===409){
       log(T.conflict,true);
       const btn=document.createElement('button');
@@ -226,8 +228,26 @@ async function reflect(file,force){
         await reflect(file,true);};
       $('actions').appendChild(btn);
     }else log(T.failed+': '+e.message,true);
+    return false;
   }finally{syncing=false;}
 }
+function sessionLost(){
+  // Force-released by an admin (or expired): watching stops,
+  // the local file/folder stays untouched for a later upload.
+  if(ended)return;
+  ended=true;handle=null;folderWritten=false;
+  sessionStorage.removeItem('ptEditToken');
+  sessionStorage.removeItem('ptEditCircle');
+  $('actions').innerHTML='';$('drop').hidden=true;
+  log(T.sessionLost,true);
+}
+// Poll the checkout: a forced release revokes this session,
+// so edit-status turns 401 and watching stops here too.
+setInterval(async()=>{
+  if(ended||!INFO)return;
+  try{await api('edit-status');}
+  catch(e){if(e.status===401||e.status===409)sessionLost();}
+},30000);
 // Watch the written file: a save in the associated app changes
 // size/mtime; wait for one stable reading (apps write in
 // pieces), then reflect.
@@ -255,12 +275,61 @@ function endButton(){
   const btn=document.createElement('button');
   btn.className='secondary';btn.textContent=T.end;
   btn.onclick=async()=>{
-    ended=true;handle=null;dirRoot=null;folderWritten=false;
-    try{await api('edit-end');}catch(e){}
+    if(!confirm(T.confirmCheckin))return;
+    btn.disabled=true;
+    // Final reflection first; if anything is unreflected
+    // (conflict/failure), keep the lock and the local copy.
+    let ok=true;
+    if(INFO&&INFO.kind==='folder'&&folderWritten){
+      queueFailed=0;
+      await scanFolderOnce();
+      // A changed file needs one stable reading before it is
+      // queued; scan twice so the last save is picked up.
+      await new Promise(r=>setTimeout(r,1200));
+      await scanFolderOnce();
+      while(queueRunning||uploadQueue.length)
+        await new Promise(r=>setTimeout(r,500));
+      ok=queueFailed===0;
+    }else if(handle){
+      while(syncing)await new Promise(r=>setTimeout(r,500));
+      try{
+        const file=await handle.getFile();
+        if(file.lastModified!==localModified
+            ||file.size!==localSize)
+          ok=await reflect(file,false);
+      }catch(e){ok=false;}
+    }
+    if(!ok||ended){
+      btn.disabled=false;
+      if(!ended)log(T.checkinFailed,true);
+      return;
+    }
+    try{await api('edit-end');}
+    catch(e){
+      btn.disabled=false;
+      log(T.failed+': '+e.message,true);
+      return;
+    }
+    ended=true;
     sessionStorage.removeItem('ptEditToken');
     sessionStorage.removeItem('ptEditCircle');
     $('actions').innerHTML='';$('drop').hidden=true;
     log(T.ended);
+    // Delete the temporary copy (best effort: browsers
+    // without handle removal, and plain downloads, need a
+    // manual delete -- say so instead of pretending).
+    let deleted=false;
+    try{
+      if(INFO&&INFO.kind==='folder'&&dirParent&&dirRoot){
+        await dirParent.removeEntry(dirRoot.name,
+          {recursive:true});
+        deleted=true;
+      }else if(handle&&typeof handle.remove==='function'){
+        await handle.remove();deleted=true;
+      }
+    }catch(e){}
+    handle=null;dirRoot=null;folderWritten=false;
+    log(deleted?T.deletedCopy:T.manualDelete,!deleted);
   };
   $('actions').appendChild(btn);
 }
@@ -270,13 +339,13 @@ function endButton(){
 // and watched: changed files, new files and new subfolders
 // reflect back to Drive; deletions never do (safety first --
 // a mistaken local delete must not empty the shared drive).
-let dirRoot=null,folderWritten=false,scanning=false;
+let dirRoot=null,dirParent=null,folderWritten=false,scanning=false;
 const baseline=new Map();   // path -> {size,mtime,fileId}
 const knownDirs=new Set();  // relative folder paths
 const pendingStable=new Map();
 const deletedNoted=new Set();
 const uploadQueue=[];
-let queueRunning=false;
+let queueRunning=false,queueFailed=0;
 const isTempName=name=>name.startsWith('~$')
   ||name==='.DS_Store'||name==='Thumbs.db'||name==='desktop.ini';
 async function dirForPath(root,segments,create){
@@ -317,18 +386,21 @@ async function runUploadQueue(){
       log((job.fileId?T.synced:T.newFile)+': '+job.path);
     }catch(e){
       if(e.status===409){
+        queueFailed++;
         log(T.conflict+' '+job.path,true);
         const btn=document.createElement('button');
         btn.textContent=T.overwrite+': '+job.path;
         btn.onclick=()=>{btn.remove();
           queueUpload({...job,force:true});};
         $('actions').appendChild(btn);
-      }else log(T.failed+': '+job.path+' '+e.message,true);
+      }else if(e.status===401){sessionLost();return;}
+      else{queueFailed++;
+        log(T.failed+': '+job.path+' '+e.message,true);}
     }
   }
   queueRunning=false;
 }
-setInterval(async()=>{
+async function scanFolderOnce(){
   if(!folderWritten||!dirRoot||ended||scanning)return;
   scanning=true;
   try{
@@ -365,7 +437,8 @@ setInterval(async()=>{
     }
   }catch(e){/* folder moved or permission lost; keep trying */}
   scanning=false;
-},5000);
+}
+setInterval(scanFolderOnce,5000);
 async function fetchFileBlob(fileId){
   const res=await fetch(API+'/api/files/edit-download?circle='
     +encodeURIComponent(CIRCLE),{method:'POST',
@@ -378,6 +451,7 @@ async function fetchFileBlob(fileId){
 }
 async function writeFolderOut(){
   const chosen=await window.showDirectoryPicker({mode:'readwrite'});
+  dirParent=chosen;
   dirRoot=await chosen.getDirectoryHandle(
     INFO.name.replace(/[\\/:*?"<>|]/g,'_'),{create:true});
   for(const rel of INFO.folders||[]){
