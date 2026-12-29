@@ -32,7 +32,7 @@ footer{border-top:1px solid var(--rule);padding:18px 20px;color:var(--muted);fon
 <main>
 <section id="ja" lang="ja">
 <h1>利用規約</h1>
-<p class="meta">最終更新日：2026年12月28日<br>運営者：Seraphim（project-tracker運営者）</p>
+<p class="meta">最終更新日：2026年12月28日<br>運営者：the representative（project-tracker運営者）</p>
 
 <p>本規約は、Discord ActivityおよびWebブラウザで提供するプロジェクト管理アプリ「project-tracker」（以下「本アプリ」）の利用条件を定めます。本アプリを利用した時点で、本規約および<a href="privacy.html">プライバシーポリシー</a>に同意したものとみなします。</p>
 
@@ -64,7 +64,7 @@ footer{border-top:1px solid var(--rule);padding:18px 20px;color:var(--muted);fon
 </ul>
 
 <h2>5. 外部サービス</h2>
-<p>本アプリはDiscord、Bnder、GitHub Pages、Mochahost、Cloudflare等の外部サービスを利用します。外部サービスの仕様変更、障害、制限、終了により、本アプリの全部または一部が利用できなくなったり、同期結果が遅れたり、内容が一致しなくなったりする場合があります。</p>
+<p>本アプリはDiscord、Bnder、GitHub Pages、the hosting provider、Cloudflare等の外部サービスを利用します。外部サービスの仕様変更、障害、制限、終了により、本アプリの全部または一部が利用できなくなったり、同期結果が遅れたり、内容が一致しなくなったりする場合があります。</p>
 <p>本アプリからBnderやDiscordへ送信された内容は、それぞれのサービス上でも保存・表示されます。削除や訂正が必要な場合は、連携先でも確認してください。</p>
 
 <h2>6. サービスの変更・停止</h2>
@@ -87,12 +87,12 @@ footer{border-top:1px solid var(--rule);padding:18px 20px;color:var(--muted);fon
 <p>本規約は日本法に準拠します。本アプリに関して紛争が生じた場合、利用者と運営者は誠実に協議し、それでも解決しない場合は、法令に従い管轄裁判所で解決するものとします。</p>
 
 <h2>12. 問い合わせ</h2>
-<p>一般的な問い合わせは <a href="https://github.com/SeraphG9/project-tracker/issues">GitHubリポジトリのIssues</a> で受け付けます。Issuesは公開されるため、個人情報や秘密情報を投稿しないでください。</p>
+<p>一般的な問い合わせは <a href="https://github.com/<owner>/project-tracker/issues">GitHubリポジトリのIssues</a> で受け付けます。Issuesは公開されるため、個人情報や秘密情報を投稿しないでください。</p>
 </section>
 
 <section id="en" class="lang" lang="en">
 <h1>Terms of Service</h1>
-<p class="meta">Last updated: December 28, 2026<br>Operator: Seraphim (operator of project-tracker)</p>
+<p class="meta">Last updated: December 28, 2026<br>Operator: the representative (operator of project-tracker)</p>
 
 <p>These Terms govern use of project-tracker (the “App”), a project-management application provided as a Discord Activity and in a web browser. By using the App, you agree to these Terms and the <a href="privacy.html">Privacy Policy</a>.</p>
 
@@ -124,7 +124,7 @@ footer{border-top:1px solid var(--rule);padding:18px 20px;color:var(--muted);fon
 </ul>
 
 <h2>5. External Services</h2>
-<p>The App uses external services including Discord, Bnder, GitHub Pages, Mochahost, and Cloudflare. Changes, outages, restrictions, or discontinuation of those services may make all or part of the App unavailable, delay synchronization, or cause information to differ between services.</p>
+<p>The App uses external services including Discord, Bnder, GitHub Pages, the hosting provider, and Cloudflare. Changes, outages, restrictions, or discontinuation of those services may make all or part of the App unavailable, delay synchronization, or cause information to differ between services.</p>
 <p>Content sent from the App to Bnder or Discord is also stored and displayed on those services. If deletion or correction is needed, check the integrated service as well.</p>
 
 <h2>6. Changes and Suspension</h2>
@@ -147,7 +147,7 @@ footer{border-top:1px solid var(--rule);padding:18px 20px;color:var(--muted);fon
 <p>These Terms are governed by the laws of Japan. If a dispute arises in connection with the App, you and the operator will first attempt to resolve it through good-faith discussion. If it cannot be resolved, it will be resolved by a court with jurisdiction under applicable law.</p>
 
 <h2>12. Contact</h2>
-<p>General inquiries are accepted through the <a href="https://github.com/SeraphG9/project-tracker/issues">GitHub repository Issues</a>. Issues are public, so do not post personal information or secrets there.</p>
+<p>General inquiries are accepted through the <a href="https://github.com/<owner>/project-tracker/issues">GitHub repository Issues</a>. Issues are public, so do not post personal information or secrets there.</p>
 </section>
 </main>
 <footer>project-tracker · <a href="privacy.html">プライバシーポリシー / Privacy Policy</a></footer>
@@ -181,7 +181,7 @@ footer{border-top:1px solid var(--rule);padding:18px 20px;color:var(--muted);fon
       s.onload=resolve; s.onerror=reject;
       document.head.appendChild(s);
     }).then(function(){
-      var sdk=new window.DiscordSDK('1586936874230874275');
+      var sdk=new window.DiscordSDK('<application_id>');
       return sdk.ready().then(function(){return sdk;});
     });
     return ready;
