@@ -896,7 +896,9 @@ function putChunk(url,blob,range,onProgress,method){
     if(range) xhr.setRequestHeader('Content-Range',range);
     // Credentials only for our own API (relay); Google's upload
     // endpoint does not answer credentialed CORS requests.
-    if(method==='POST') xhr.withCredentials=true;
+    if(method==='POST'){xhr.withCredentials=true;
+      const st=cachedSessionToken();
+      if(st) xhr.setRequestHeader('X-PT-Session',st);}
     xhr.upload.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded);};
     xhr.onload=()=>resolve({status:xhr.status,
       range:xhr.getResponseHeader('Range')||'',

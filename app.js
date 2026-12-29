@@ -87,6 +87,43 @@ const API_BASE = window.PROJECT_TRACKER_API_BASE ??
   (IN_DISCORD ? '/pt'
    : ['localhost','127.0.0.1'].includes(location.hostname) ? ''
    : PT_CONFIG.apiBase || 'https://example.com/api/project-tracker');
+// Session header fallback: the Activity session cookie is
+// not retained in every Discord client (2026-12-29:
+// "session-cookie: not retained" after successful token
+// exchange and session restore, with the documented cookie
+// attributes). The auth endpoints therefore also return the
+// signed session in JSON; keep it in sessionStorage (beside
+// the Discord access token already held there) and send it
+// as X-PT-Session on every API call. The cookie is still set
+// and used where retained (logo <img>, plain links); the
+// backend takes the newest valid session of the two.
+const PT_SESSION_KEY='pt_session_token';
+function cachedSessionToken(){
+  try{return sessionStorage.getItem(PT_SESSION_KEY)||'';}
+  catch(e){return '';}
+}
+function cacheSessionToken(token){
+  try{
+    if(token) sessionStorage.setItem(PT_SESSION_KEY,token);
+    else sessionStorage.removeItem(PT_SESSION_KEY);
+  }catch(e){}
+}
+const _ptFetch=window.fetch.bind(window);
+window.fetch=function(input,init){
+  const url=typeof input==='string'?input
+    :(input&&input.url)||'';
+  const isApi=API_BASE?url.startsWith(API_BASE)
+    :url.startsWith('/api/')||url.startsWith('/auth/');
+  const token=isApi?cachedSessionToken():'';
+  if(!token) return _ptFetch(input,init);
+  init=Object.assign({},init);
+  const headers=new Headers(
+    init.headers||(typeof input!=='string'&&input.headers)||{});
+  if(!headers.has('X-PT-Session'))
+    headers.set('X-PT-Session',token);
+  init.headers=headers;
+  return _ptFetch(input,init);
+};
 const $=s=>document.querySelector(s);
 // Discord Activity CSP (verified 2026-12-28 from the
 // discordsays.com response headers): script-src 'self'

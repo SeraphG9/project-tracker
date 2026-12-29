@@ -10,6 +10,7 @@ function renderAuth(){
     +(IN_DISCORD?'':`<button class="logout" onclick="logout()">${t.logout}</button>`);
 }
 async function logout(){
+  cacheSessionToken(''); cacheActivityToken('');
   try{await fetch(API_BASE+'/auth/logout',{method:'POST',credentials:'include'});}catch(e){}
   location.reload();
 }
@@ -57,6 +58,7 @@ async function postActivityAuth(path,payload){
     throw new Error('HTTP '+res.status+' non-JSON response'
       +' (Cloudflare challenge?)');
   }
+  if(data.session_token) cacheSessionToken(data.session_token);
   if(!res.ok)
     throw new Error('HTTP '+res.status+' '
       +[data.stage,data.error_code,data.detail||data.error]
