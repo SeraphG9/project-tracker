@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>project-tracker — Edit on Device</title>
+<style>
+:root{--paper:#faf8f3;--ink:#1b1815;--muted:#655c4f;--rule:#ddd5c7;
+--accent:#bc3a24;--indigo:#2e4057;
+--serif:"Hiragino Mincho ProN","Yu Mincho",YuMincho,Georgia,serif;
+--sans:"Avenir Next","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{font-family:var(--sans);margin:0;background:var(--paper);
+color:var(--ink);font-size:15px;line-height:1.6}
+main{max-width:720px;margin:auto;padding:28px 20px 64px}
+h1{font-family:var(--mono);font-size:13px;font-weight:400;
+letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h2{font-family:var(--serif);font-size:24px;margin:4px 0;word-break:break-all}
+.meta{color:var(--muted);font-size:13px}
+.card{border-top:2px solid var(--ink);padding:16px 0}
+button{font:inherit;cursor:pointer;background:var(--ink);color:var(--paper);
+border:1px solid var(--ink);padding:8px 16px;margin:6px 8px 6px 0}
+button.secondary{background:transparent;color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.bar{height:12px;background:#e7e0d2;margin:8px 0;display:none}
+.bar>div{height:100%;width:0;background:var(--indigo);transition:width .2s}
+#log{font-family:var(--mono);font-size:13px;padding-left:0;list-style:none}
+#log li{border-bottom:1px solid var(--rule);padding:4px 0}
+.warn{color:var(--accent);font-weight:700}
+.drop{border:2px dashed var(--rule);padding:18px;text-align:center;
+color:var(--muted);margin:12px 0}
+.drop.over{border-color:var(--indigo);color:var(--ink)}
+</style></head>
+<body><main>
+<h1>project-tracker</h1>
+<h2 id="title">…</h2>
+<p class="meta" id="meta"></p>
+<section class="card">
+<p id="intro"></p>
+<div id="actions"></div>
+<div class="bar" id="bar"><div id="barFill"></div></div>
+<p class="meta" id="progress"></p>
+<div class="drop" id="drop" hidden></div>
+<ul id="log"></ul>
+</section>
+</main>
+<script>
+'use strict';
+// Edit session page (2026-12-29). Opened from the Discord
+// Activity in the device browser, where File System Access is
+// available: write the Drive file to a chosen location, watch
+// it, and reflect every save back to Drive automatically.
+// The one-file token arrives in the fragment, is removed from
+// the address bar at once, and is kept only in sessionStorage.
+const API='https://sitenkessya.com/api/project-tracker';
+const params=new URLSearchParams(location.search);
+const frag=new URLSearchParams(location.hash.slice(1));
+const LANG=(frag.get('lang')||params.get('lang'))==='en'?'en':'ja';
+document.documentElement.lang=LANG;
+let TOKEN=frag.get('t')||sessionStorage.getItem('ptEditToken')||'';
+let CIRCLE=frag.get('circle')||sessionStorage.getItem('ptEditCircle')||'';
+if(TOKEN)sessionStorage.setItem('ptEditToken',TOKEN);
+if(CIRCLE)sessionStorage.setItem('ptEditCircle',CIRCLE);
+history.replaceState(null,'',location.pathname);
+const T={
+ja:{title:'端末で編集',expired:'編集セッションの期限が切れているか、終了しています。DiscordのActivityから「端末で編集」を開き直してください。',
+intro:'保存先を選んでファイルを書き出し、拡張子に紐づけられたアプリで開いてください。このページを開いている間、保存するたびにDriveへ自動で反映されます。',
+write:'保存先を選んで書き出す',downloading:'Driveから取得しています…',
+written:'書き出しました。アプリで開いて編集し、保存してください。変更を監視しています。',
+watching:'変更を監視中（保存するとDriveへ反映されます）',
+syncing:'Driveへ反映しています…',synced:'Driveへ反映しました',
+conflict:'Drive側が先に変更されています。上書きして反映しますか？',
+overwrite:'上書きして反映',end:'編集を終了',ended:'編集セッションを終了しました。このページは閉じて大丈夫です。',
+noFsa:'このブラウザでは保存先選択と自動監視が使えません。ダウンロードして編集し、保存後に下の欄へファイルを入れて反映してください（何度でも反映できます）。',
+download:'ダウンロード',drop:'編集したファイルをここへドロップ、またはクリックして選択',
+reflect:'選んだファイルをDriveへ反映',failed:'失敗しました',
+expires:'セッション期限',keepOpen:'編集が終わるまでこのページを開いたままにしてください。閉じると自動反映は止まります（セッション自体は期限まで有効です）。',
+direct:'直接送信',relay:'中継送信'},
+en:{title:'Edit on Device',expired:'This edit session has expired or ended. Open Edit on Device again from the Discord Activity.',
+intro:'Choose where to save the file, then open it with the app associated with its extension. While this page stays open, every save is reflected back to Drive automatically.',
+write:'Choose a Location and Write the File',downloading:'Fetching from Drive…',
+written:'Written. Open it in your app, edit and save; changes are being watched.',
+watching:'Watching for changes (saving reflects back to Drive)',
+syncing:'Reflecting to Drive…',synced:'Reflected to Drive',
+conflict:'The Drive file changed first. Overwrite it?',
+overwrite:'Overwrite and Reflect',end:'Finish Editing',ended:'Edit session ended. You can close this page.',
+noFsa:'This browser cannot choose a save location or watch the file. Download it, edit, then drop the saved file below to reflect it (as many times as you like).',
+download:'Download',drop:'Drop the edited file here, or click to choose it',
+reflect:'Reflect the Chosen File to Drive',failed:'Failed',
+expires:'Session expires',keepOpen:'Keep this page open until you finish editing; closing it stops automatic reflection (the session itself stays valid until it expires).',
+direct:'direct',relay:'relayed'}}[LANG];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,
+  c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function log(msg,warn){
+  const li=document.createElement('li');
+  li.textContent=new Date().toLocaleTimeString()+'  '+msg;
+  if(warn)li.className='warn';
+  $('log').prepend(li);
+}
+const fmtSize=n=>{n=Number(n||0);
+  if(n<1024)return n+' B';
+  if(n<1048576)return (n/1024).toFixed(1)+' KB';
+  if(n<1073741824)return (n/1048576).toFixed(1)+' MB';
+  return (n/1073741824).toFixed(2)+' GB';};
+async function api(action,body){
+  const res=await fetch(API+'/api/files/'+action+'?circle='
+    +encodeURIComponent(CIRCLE),{method:'POST',
+    headers:{'Content-Type':'application/json','X-Edit-Token':TOKEN},
+    body:JSON.stringify(body||{})});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok){const e=new Error(data.detail||data.error||res.status);
+    e.status=res.status;throw e;}
+  return data;
+}
+let INFO=null,handle=null,blobCache=null,syncing=false,ended=false;
+let localModified=0,localSize=-1,pending=null;
+function setProgress(sent,total,via){
+  const pct=total?Math.min(100,Math.floor(sent*100/total)):100;
+  $('bar').style.display='block';
+  $('barFill').style.width=pct+'%';
+  $('progress').textContent=fmtSize(sent)+' / '+fmtSize(total)
+    +' ('+pct+'%)'+(via?' · '+via:'');
+}
+function putChunk(url,blob,range,onProgress,headers){
+  return new Promise((resolve,reject)=>{
+    const xhr=new XMLHttpRequest();
+    xhr.open(headers?'POST':'PUT',url);
+    if(range)xhr.setRequestHeader('Content-Range',range);
+    if(headers)for(const k in headers)xhr.setRequestHeader(k,headers[k]);
+    xhr.upload.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded);};
+    xhr.onload=()=>resolve({status:xhr.status,
+      range:xhr.getResponseHeader('Range')||'',text:xhr.responseText||''});
+    xhr.onerror=()=>reject(new Error('network'));
+    xhr.ontimeout=()=>reject(new Error('network'));
+    xhr.send(blob);
+  });
+}
+async function uploadFile(file,force){
+  const sess=await api('edit-upload-session',
+    {size:file.size,mime_type:INFO.mime,force:!!force});
+  let result=null;
+  try{ // device -> Google directly
+    const chunk=sess.chunk_size||8*1024*1024;
+    let offset=0;
+    setProgress(0,file.size,T.direct);
+    while(true){
+      const end=Math.min(offset+chunk,file.size);
+      const range=file.size===0?'bytes */0'
+        :'bytes '+offset+'-'+(end-1)+'/'+file.size;
+      const res=await putChunk(sess.upload_url,file.slice(offset,end),
+        range,loaded=>setProgress(offset+loaded,file.size,T.direct));
+      if(res.status===200||res.status===201){
+        result=JSON.parse(res.text||'{}');break;}
+      if(res.status===308){
+        const m=/bytes=0-(\d+)/.exec(res.range||'');
+        offset=m?Number(m[1])+1:end;
+        setProgress(offset,file.size,T.direct);
+        continue;}
+      throw new Error(T.failed+' ('+res.status+')');
+    }
+  }catch(e){
+    if(e.status===409)throw e;
+    // Relay through the API in 4MB chunks (no size cap).
+    const chunk=sess.relay_chunk_size||4*1024*1024;
+    const base=API+'/api/files/edit-upload-chunk?circle='
+      +encodeURIComponent(CIRCLE)+'&upload_id='
+      +encodeURIComponent(sess.upload_id);
+    let offset=0;
+    setProgress(0,file.size,T.relay);
+    while(true){
+      const end=Math.min(offset+chunk,file.size);
+      const res=await putChunk(base+'&offset='+offset,
+        file.slice(offset,end),null,
+        loaded=>setProgress(offset+loaded,file.size,T.relay),
+        {'X-Edit-Token':TOKEN});
+      let data={};try{data=JSON.parse(res.text||'{}');}catch(_){}
+      if(res.status!==200){
+        const err=new Error(data.detail||data.error||res.status);
+        err.status=res.status;throw err;}
+      if(data.done){result=data.file||{};break;}
+      offset=(typeof data.received==='number')?data.received:end;
+      setProgress(offset,file.size,T.relay);
+      if(file.size===0){result=data.file||{};break;}
+    }
+  }
+  await api('edit-synced',{version:result.version||'',
+    modifiedTime:result.modifiedTime||''}).catch(()=>{});
+  return result;
+}
+async function reflect(file,force){
+  if(syncing||ended)return;
+  syncing=true;log(T.syncing);
+  try{
+    await uploadFile(file,force);
+    log(T.synced);
+    if(handle){
+      const after=await handle.getFile();
+      localModified=after.lastModified;localSize=after.size;pending=null;
+    }
+  }catch(e){
+    if(e.status===409){
+      log(T.conflict,true);
+      const btn=document.createElement('button');
+      btn.textContent=T.overwrite;
+      btn.onclick=async()=>{btn.remove();syncing=false;
+        await reflect(file,true);};
+      $('actions').appendChild(btn);
+    }else log(T.failed+': '+e.message,true);
+  }finally{syncing=false;}
+}
+// Watch the written file: a save in the associated app changes
+// size/mtime; wait for one stable reading (apps write in
+// pieces), then reflect.
+setInterval(async()=>{
+  if(!handle||syncing||ended)return;
+  let file;try{file=await handle.getFile();}catch(e){return;}
+  if(file.lastModified===localModified&&file.size===localSize){
+    pending=null;return;}
+  const key=file.lastModified+':'+file.size;
+  if(pending===key){pending=null;reflect(file,false);}
+  else pending=key;
+},3000);
+async function fetchBlob(){
+  if(blobCache)return blobCache;
+  log(T.downloading);
+  const res=await fetch(API+'/api/files/edit-download?circle='
+    +encodeURIComponent(CIRCLE),{method:'POST',
+    headers:{'X-Edit-Token':TOKEN}});
+  if(!res.ok){const d=await res.json().catch(()=>({}));
+    throw new Error(d.detail||d.error||res.status);}
+  blobCache=await res.blob();
+  return blobCache;
+}
+function endButton(){
+  const btn=document.createElement('button');
+  btn.className='secondary';btn.textContent=T.end;
+  btn.onclick=async()=>{
+    ended=true;handle=null;
+    try{await api('edit-end');}catch(e){}
+    sessionStorage.removeItem('ptEditToken');
+    sessionStorage.removeItem('ptEditCircle');
+    $('actions').innerHTML='';$('drop').hidden=true;
+    log(T.ended);
+  };
+  $('actions').appendChild(btn);
+}
+async function init(){
+  $('title').textContent=T.title;
+  if(!TOKEN||!CIRCLE){$('intro').textContent=T.expired;return;}
+  try{INFO=await api('edit-info');}
+  catch(e){$('intro').textContent=T.expired;return;}
+  $('title').textContent=INFO.name;
+  $('meta').textContent=fmtSize(INFO.size)+' · '+T.expires+' '
+    +new Date(INFO.exp*1000).toLocaleString(
+      LANG==='ja'?'ja-JP':'en-GB');
+  const hasFsa=typeof window.showSaveFilePicker==='function';
+  $('intro').textContent=(hasFsa?T.intro:T.noFsa)+' '+T.keepOpen;
+  const actions=$('actions');
+  if(hasFsa){
+    const btn=document.createElement('button');
+    btn.textContent=T.write;
+    btn.onclick=async()=>{
+      btn.disabled=true;
+      try{
+        const blob=await fetchBlob();
+        const ext=INFO.name.includes('.')
+          ?'.'+INFO.name.split('.').pop().toLowerCase():'';
+        try{
+          handle=await window.showSaveFilePicker({
+            suggestedName:INFO.name,
+            ...(INFO.mime&&ext?{types:[{description:INFO.name,
+              accept:{[INFO.mime]:[ext]}}]}:{})});
+        }catch(e){
+          if(e&&e.name==='AbortError'){btn.disabled=false;return;}
+          // User activation may have expired while fetching;
+          // the blob is cached, so a second click picks at once.
+          btn.disabled=false;log(T.failed+': '+e.message,true);return;
+        }
+        const w=await handle.createWritable();
+        await w.write(blob);await w.close();
+        const written=await handle.getFile();
+        localModified=written.lastModified;localSize=written.size;
+        btn.remove();log(T.written);log(T.watching);
+      }catch(e){btn.disabled=false;log(T.failed+': '+e.message,true);}
+    };
+    actions.appendChild(btn);
+  }else{
+    const btn=document.createElement('button');
+    btn.textContent=T.download;
+    btn.onclick=async()=>{
+      btn.disabled=true;
+      try{
+        const blob=await fetchBlob();
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(blob);a.download=INFO.name;
+        a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+      }catch(e){log(T.failed+': '+e.message,true);}
+      btn.disabled=false;
+    };
+    actions.appendChild(btn);
+    const drop=$('drop');drop.hidden=false;drop.textContent=T.drop;
+    const input=document.createElement('input');
+    input.type='file';input.hidden=true;document.body.appendChild(input);
+    drop.onclick=()=>input.click();
+    input.onchange=()=>{if(input.files[0])reflect(input.files[0],false);
+      input.value='';};
+    drop.ondragover=e=>{e.preventDefault();drop.classList.add('over');};
+    drop.ondragleave=()=>drop.classList.remove('over');
+    drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');
+      const f=e.dataTransfer.files[0];if(f)reflect(f,false);};
+  }
+  endButton();
+}
+window.addEventListener('beforeunload',e=>{
+  if(handle&&!ended){e.preventDefault();e.returnValue='';}
+});
+init();
+</script>
+</body></html>
