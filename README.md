@@ -151,7 +151,7 @@ MVPは期間予定の読み取り表示のみ（初期データ投入分）。�
 
 ## Discord Activity（Embedded App SDK）
 
-GitHub PagesのフロントをDiscord ActivityとしてDiscord上で直接動かし、ユーザー情報を自動取得する。認証中継（トークン交換）はCloudflare Workersを別に立てず、既存のMochahost APIが担う：`POST /auth/activity-token` がSDKのauthorizeで得たcodeを、サーバー側だけにあるClient Secretで交換し、Activity用セッションCookie（`Domain=<client_id>.discordsays.com; SameSite=None; Secure; Partitioned`、Discord公式のNetworkingガイド準拠）を設定して、SDKのauthenticateに必要なaccess_tokenを返す。秘密鍵をフロントに置かない。
+GitHub PagesのフロントをDiscord ActivityとしてDiscord上で直接動かし、ユーザー情報を自動取得する。認証中継（トークン交換）はCloudflare Workersを別に立てず、既存のMochahost APIが担う：`POST /auth/activity-token` がSDKのauthorizeで得たcodeを、サーバー側だけにあるClient Secretで交換し、Activity用セッションCookie（`Domain=<client_id>.discordsays.com; SameSite=None; Secure; Partitioned`、Discord公式のNetworkingガイド準拠）を設定して、SDKのauthenticateに必要なaccess_tokenを返す。秘密鍵をフロントに置かない。authenticate成功後はActivityインスタンスの寿命の間（iframe再読み込み後も）authorizeを再実行できず「Already authenticated」で拒否されるため、authorizeは1回だけにし、access_tokenはsessionStorageに保持して、セッションCookieが保持されなかった場合や再読み込み時は `POST /auth/activity-session`（このアプリ宛て・必要スコープ付きトークンであることをDiscordで検証してからCookieを再発行）で復旧する。トークンが無くauthorizeも拒否される場合は、Activityを閉じて開き直す案内を出す。
 
 - フロントは起動URLの `frame_id` 有無でDiscord内かどうかを判定する。Discord内ではサークル＝起動したサーバーの `guild_id`、APIはURL Mapping経由の `/pt`（→ `sitenkessya.com/api/project-tracker`）を叩き、Embedded App SDK（`frontend/discord-sdk/` に同梱、@discord/embedded-app-sdk 2.5.0、MIT）で自動認証する。SDKのモジュール群には `_virtual/` ディレクトリがあり、GitHub Pages（Jekyll）が配信しないため404になる（2026-12-28実測）。そのため読み込みは1ファイルに束ねた `frontend/discord-sdk.bundle.js`（`bun build` で生成、`window.DiscordSDK` を公開）を使い、あわせて `.nojekyll` を置く。ログインボタンもログアウトボタンも出ない。
 - ブラウザ単体では閲覧のみ。編集や「自分の作業」はActivityから開く。以前のブラウザログインのセッションが残っていればそのまま使え、ログアウトもできる。

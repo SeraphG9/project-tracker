@@ -17,8 +17,65 @@ async function logout(){
 // our API exchanges it server-side (client secret stays on
 // the hosting provider) and sets the session cookie -> SDK authenticate.
 // No explicit login step for the person.
-async function activityAuth(){
-  if(!IN_DISCORD) return false;
+//
+// Once authenticate() has succeeded, the Discord client keeps
+// that state for the life of the Activity instance -- across
+// iframe reloads too -- and a second authorize() is refused
+// with "Already authenticated" (2026-12-29: dashboard 401 ->
+// re-auth -> authorize refused, and every reload after that
+// failed the same way). So authorize runs at most once per
+// frame, concurrent callers share one attempt, and recovery
+// from a lost/shadowed session cookie goes through the access
+// token cached in sessionStorage: the API re-issues the cookie
+// from it (POST /auth/activity-session) without authorize.
+let ACTIVITY_AUTH_PROMISE=null; // the one in-flight attempt
+let ACTIVITY_SDK_AUTHENTICATED=false; // authenticate() done here
+const ACTIVITY_TOKEN_KEY='pt_activity_access_token';
+function cachedActivityToken(){
+  try{return sessionStorage.getItem(ACTIVITY_TOKEN_KEY)||'';}
+  catch(e){return '';}
+}
+function cacheActivityToken(token){
+  try{
+    if(token) sessionStorage.setItem(ACTIVITY_TOKEN_KEY,token);
+    else sessionStorage.removeItem(ACTIVITY_TOKEN_KEY);
+  }catch(e){}
+}
+const alreadyAuthenticated=e=>
+  /already authenticated/i.test(String((e&&e.message)||e||''));
+async function postActivityAuth(path,payload){
+  const res=await fetch(API_BASE+path+'?circle='
+    +encodeURIComponent(CIRCLE),
+    {method:'POST',credentials:'include',
+     headers:{'Content-Type':'application/json'},
+     body:JSON.stringify(payload)});
+  const text=await res.text();
+  let data={};
+  try{data=JSON.parse(text);}catch(e){
+    // An HTML page here means the request never reached the API
+    // (Cloudflare bot challenge in front of the API host).
+    throw new Error('HTTP '+res.status+' non-JSON response'
+      +' (Cloudflare challenge?)');
+  }
+  if(!res.ok)
+    throw new Error('HTTP '+res.status+' '
+      +[data.stage,data.error_code,data.detail||data.error]
+        .filter(Boolean).join(' '));
+  return data;
+}
+async function sdkAuthenticate(sdk,token){
+  try{
+    const auth=await sdk.commands.authenticate(
+      {access_token:token});
+    if(!auth) throw new Error('authenticate returned null');
+  }catch(e){
+    // Already authenticated in this Activity instance (e.g.
+    // the frame reloaded): that is the state we wanted.
+    if(!alreadyAuthenticated(e)) throw e;
+  }
+  ACTIVITY_SDK_AUTHENTICATED=true;
+}
+async function activityAuthOnce(){
   // /auth/me may have failed or returned no client_id; the
   // configured client ID is enough to start the handshake.
   if(!AUTH||!AUTH.client_id)
@@ -29,36 +86,69 @@ async function activityAuth(){
   let stage='sdk-ready';
   try{
     const sdk=await ensureDiscordSdk(15000);
-    stage='authorize';
-    const {code}=await sdk.commands.authorize({
-      client_id:AUTH.client_id,
-      response_type:'code',
-      state:'',
-      prompt:'none',
-      scope:['identify','guilds','guilds.members.read'],
-    });
-    stage='token-exchange';
-    const res=await fetch(API_BASE+'/auth/activity-token?circle='
-      +encodeURIComponent(CIRCLE),
-      {method:'POST',credentials:'include',
-       headers:{'Content-Type':'application/json'},
-       body:JSON.stringify({code})});
-    const text=await res.text();
-    let data={};
-    try{data=JSON.parse(text);}catch(e){
-      // An HTML page here means the request never reached the API
-      // (Cloudflare bot challenge in front of example.com).
-      throw new Error('HTTP '+res.status+' non-JSON response'
-        +' (Cloudflare challenge?)');
+    const cached=cachedActivityToken();
+    if(cached){
+      // Recovery without authorize: re-issue the session
+      // cookie from the token already held, then make sure
+      // the SDK side is authenticated (a no-op refusal when
+      // this instance already is).
+      stage='session-restore';
+      try{
+        const data=await postActivityAuth('/auth/activity-session',
+          {access_token:cached});
+        if(data.auth) AUTH=data.auth;
+        stage='authenticate';
+        await sdkAuthenticate(sdk,cached);
+        ACTIVITY_AUTH_STATE='';
+        return true;
+      }catch(e){
+        // A dead token (expired/revoked) falls through to a
+        // fresh authorize; anything else is reported as-is
+        // unless authorize can still run.
+        if(!/HTTP 401/.test(String((e&&e.message)||e))) throw e;
+        cacheActivityToken('');
+      }
     }
-    if(!res.ok||!data.access_token)
-      throw new Error('HTTP '+res.status+' '
-        +[data.stage,data.error_code,data.detail||data.error]
-          .filter(Boolean).join(' '));
+    stage='authorize';
+    let code;
+    try{
+      ({code}=await sdk.commands.authorize({
+        client_id:AUTH.client_id,
+        response_type:'code',
+        state:'',
+        prompt:'none',
+        scope:['identify','guilds','guilds.members.read'],
+      }));
+    }catch(e){
+      if(!alreadyAuthenticated(e)) throw e;
+      // Authenticated in the client but no token cached here
+      // (authenticated before this recovery existed, then the
+      // frame reloaded): authorize can never run again in
+      // this instance. If the session cookie is in fact
+      // valid, that is enough; otherwise only closing and
+      // reopening the Activity starts a fresh instance.
+      ACTIVITY_SDK_AUTHENTICATED=true;
+      try{
+        const res=await fetch(API_BASE+'/auth/me?circle='
+          +encodeURIComponent(CIRCLE),{credentials:'include'});
+        if(res.ok){
+          const me=await res.json();
+          if(me&&me.authenticated){
+            AUTH=me;ACTIVITY_AUTH_STATE='';return true;
+          }
+        }
+      }catch(_e){}
+      throw new Error(LANG==='ja'
+        ?'Activityを閉じて開き直してください'
+        :'Close and reopen the Activity');
+    }
+    stage='token-exchange';
+    const data=await postActivityAuth('/auth/activity-token',{code});
+    if(!data.access_token)
+      throw new Error('token-exchange: no access_token');
+    cacheActivityToken(data.access_token);
     stage='authenticate';
-    const auth=await sdk.commands.authenticate(
-      {access_token:data.access_token});
-    if(!auth) throw new Error('authenticate returned null');
+    await sdkAuthenticate(sdk,data.access_token);
     if(data.auth) AUTH=data.auth;
     ACTIVITY_AUTH_STATE='';
     return true;
@@ -69,6 +159,17 @@ async function activityAuth(){
     console.error('activity auth failed',ACTIVITY_AUTH_DETAIL);
     return false;
   }
+}
+function activityAuth(){
+  if(!IN_DISCORD) return Promise.resolve(false);
+  // Single-flight: startup, the dashboard-401 retry and the
+  // background refresh can all ask at once; they must share
+  // the one authorize this Activity instance allows.
+  if(!ACTIVITY_AUTH_PROMISE){
+    ACTIVITY_AUTH_PROMISE=activityAuthOnce()
+      .finally(()=>{ACTIVITY_AUTH_PROMISE=null;});
+  }
+  return ACTIVITY_AUTH_PROMISE;
 }
 async function retryActivityAuth(){
   if(await activityAuth()){
