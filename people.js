@@ -244,7 +244,9 @@ function loginBanner(){
     ? ` <span class="muted">(${esc(ACTIVITY_AUTH_DETAIL)})</span>` : '';
   const retry=(IN_DISCORD&&ACTIVITY_AUTH_STATE==='failed')
     ? ` <button onclick="retryActivityAuth()">${t.activityRetry}</button>` : '';
-  return `<section class="loginbar"><span>${msg}${detail}</span>${retry}</section>`;
+  const openBtn=!IN_DISCORD&&activityLaunchUrl()
+    ? ` <a class="btn-small primary" href="${esc(activityLaunchUrl())}">${esc(t.openInDiscord)}</a>` : '';
+  return `<section class="loginbar"><span>${msg}${detail}</span>${retry}${openBtn}</section>`;
 }
 // Org chart: circle -> representative -> section -> section
 // leader (one person) -> members, with subsections nested as
@@ -800,7 +802,15 @@ function filterChips(){
     +members.map(m=>opt(m.value,m.name,memberValue)).join('')
     +'</select></label>'
     +`<button type="button" class="btn-small" onclick="clearFilters()"${anyFilter?'':' disabled'}>${t.clearFilters}</button></div>`;
-  return dropdowns+`<div class="chips">${filters.map(([f,label])=>`<button class="chip ${FILTER===f?'on':''}" onclick="setFilter('${f}')">${label}</button>`).join('')}</div>`;
+  const chips=`<div class="chips">${filters.map(([f,label])=>`<button class="chip ${FILTER===f?'on':''}" onclick="setFilter('${f}')">${label}</button>`).join('')}</div>`;
+  // Phone width: tabs + filters filled most of the first
+  // screen, so the filter row collapses there (open on wider
+  // screens, and whenever a filter is active so it stays
+  // visible that the list is narrowed).
+  const open=window.innerWidth>640||anyFilter;
+  return `<details class="filter-details"${open?' open':''}>`
+    +`<summary>${esc(t.filtersLabel)}${anyFilter?' ●':''}</summary>`
+    +dropdowns+chips+'</details>';
 }
 function pageBoard(list){
   const t=T[LANG];

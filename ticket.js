@@ -148,7 +148,7 @@ async function openDetail(id,commentNum){
   const where=[proj?proj.name:'',t.area||'',t.deliverable||''].filter(Boolean).join(' / ');
   openModal(`<div class="detail-head"><h2>${esc(titleOf(t))}</h2>
     <p class="meta">${where?esc(where)+' ・ ':''}${bnderTag(t)}
-    <button type="button" class="btn-small" onclick="copyTicketLink(this)">${T[LANG].copyLink}</button>
+    <button type="button" class="btn-small" onclick="copyTicketLink(this)">${T[LANG].shareLink||T[LANG].copyLink}</button>
     ${parentLabel(t)?'<br>'+parentLabel(t):''}</p></div>`
      +ticketForm(t,null,false,subtasksHtml(t))
     +`<section class="comments" id="comments"><h3>${T[LANG].comments}</h3>
@@ -214,7 +214,7 @@ const PAGE_HELP={
    ["board-tickets","チケットの操作：カードをクリックするとポップアップで見て編集できます。「+ チケットを作成」で新しいチケットを作れます（タイトル・開始日・終了日・プロジェクトが必須、担当は未定でも可）。カードの「完了」ボタンでその場で完了にできます。","Ticket Operations: click a card to view and edit it in a popup. New Ticket creates a ticket (title, start date, end date and project required; the assignee may stay unassigned). A card's Done button completes it on the spot."],
    ["board-drag","ドラッグ：カードを別の列へドラッグするとステータスが変わります。タスクを別のタスクに重ねると子チケットになります（親子はこのアプリ上だけの設定です）。","Dragging: drag a card to another column to change its status. Drop a task onto another task to make it a child (parent/child lives only in this app)."],
    ["ticket-edit","チケットの編集：ポップアップでタイトル・ステータス・開始日・終了日・説明を編集し、「保存してBnderへ反映」（Bnder未導入時は「保存」）で保存されます。主担当は1人、副担当は「+ 副担当を追加」で複数人（このアプリ上だけの設定）。プロジェクト・セクション・親チケットもここで設定し、プロジェクトの追加・編集もポップアップからできます（追加・編集はマネージャーのみ）。子チケットは「+ 子チケットを追加」から作れます。必須項目が空のまま保存するとその欄が赤くなってシェイクし、保存していない変更があるまま閉じようとすると確認が出ます。","Editing a Ticket: title, status, start/end dates and description are edited in the popup and saved (to Bnder where it is introduced). One main assignee, several sub assignees via Add Sub Assignee (only in this app). Project, section and parent ticket are set here too, and projects can be added/edited in the popup (managers only). Subtasks are added with Add Subtask. Saving with a required field empty turns it red and shakes it; closing with unsaved changes asks first."],
-   ["ticket-comment","コメント・リンク・削除：「リンクをコピー」でそのチケットを直接開くリンクをコピーできます。ポップアップの下でコメントを投稿でき、コメント番号をクリックするとそのコメントへのリンクがコピーされます。「削除」は確認のうえ消えます（Bnder連携時はBnderからも消えます）。コメントはBnder未導入時もこのアプリに保存され、担当者と既存のコメント投稿者へDMが届きます。自分のコメントは編集でき、削除は本人と管理者ができます。","Comments, Links, Deletion: Copy Link copies a link that opens the ticket directly. Comments are posted at the bottom of the popup; clicking a comment number copies a link to that comment. Delete removes the ticket after confirmation (from Bnder too, where it is introduced). Comments are kept in this app where Bnder is not introduced, and assignees and previous commenters get a DM. You can edit your own comments; deletion is for the author and admins."],
+   ["ticket-comment","コメント・リンク・削除：「リンクを共有」で、そのチケットを直接開くActivityのリンクを共有できます（ブラウザではURLをコピーします）。ポップアップの下でコメントを投稿でき、コメント番号をクリックするとそのコメントへのリンクを共有できます。「削除」は確認のうえ消えます（Bnder連携時はBnderからも消えます）。コメントはBnder未導入時もこのアプリに保存され、担当者と既存のコメント投稿者へDMが届きます。自分のコメントは編集でき、削除は本人と管理者ができます。","Comments, Links, Deletion: Share Link shares an Activity link that opens the ticket directly (in a browser it copies the URL). Comments are posted at the bottom of the popup; clicking a comment number shares a link to that comment. Delete removes the ticket after confirmation (from Bnder too, where it is introduced). Comments are kept in this app where Bnder is not introduced, and assignees and previous commenters get a DM. You can edit your own comments; deletion is for the author and admins."],
   ]},
  waiting:{ja:{body:"誰かに担当をお願いしていて、返事を待っていることが並びます。ボードの状態ではなく、独立した項目です。合意が取れるまでは、その人の担当や遅れにはなりません。「自分の作業」では自分宛ての分だけが出ます。"},
   en:{body:"Things someone has been asked to take on, still awaiting their answer. This is its own item, not a board status. Until they agree, it is not their assignment or their delay. My Work shows only items addressed to you."},items:[
@@ -356,12 +356,38 @@ const pageUrl=()=>IN_DISCORD
     +'?circle='
     +encodeURIComponent(CIRCLE||'')+hashFor()
   :location.href.split('#')[0]+hashFor();
-function copyTicketLink(btn){copyText(pageUrl(),btn);}
+// Inside Discord, share through the SDK's shareLink: the
+// recipient gets a link that launches the Activity on this
+// ticket (custom_id destination, like the DM reminder
+// buttons), never the browser page -- viewing there requires
+// Activity authentication anyway (2026-12-29 security review).
+// Falls back to copying the page URL when shareLink is
+// unavailable or declined.
+async function shareTicketLink(btn,commentNum){
+  const t=T[LANG];
+  if(IN_DISCORD&&OPEN_TICKET){
+    try{
+      const sdk=await ensureDiscordSdk(3000);
+      if(sdk&&sdk.commands&&sdk.commands.shareLink){
+        const ticket=DATA&&DATA.tickets.find(x=>x.id===OPEN_TICKET);
+        const result=await sdk.commands.shareLink({
+          custom_id:'launch-project-tracker:'+CIRCLE
+            +':ticket:'+OPEN_TICKET,
+          message:(ticket?titleOf(ticket):t.ticket)
+            +(commentNum?' #'+commentNum:'')});
+        if(result&&(result.success||result.didSendMessage
+           ||result.didCopyLink)) return;
+      }
+    }catch(e){console.error('shareLink failed',e);}
+  }
+  copyText(pageUrl(),btn);
+}
+function copyTicketLink(btn){shareTicketLink(btn);}
 // Clicking a comment number points the address bar at that comment
 // and copies the link.
 function commentLink(n,btn){
   OPEN_COMMENT=n; setHash();
-  copyText(pageUrl(),btn);
+  shareTicketLink(btn,n);
   const el=document.getElementById('comment-'+n);
   if(el){el.scrollIntoView({behavior:'smooth',block:'center'});flash(el);}
 }
@@ -377,7 +403,7 @@ function renderComments(data){
   const mine=c=>canEdit()&&meId()&&String(c.author_id||'')===meId();
   box.innerHTML=(data&&!data.linked&&!data.local?`<p class="muted">${T[LANG].commentsUnlinked}</p>`:'')
     +(list.length?list.map(c=>`<article class="comment" id="comment-${c.number}">
-        <p class="comment-head"><button type="button" class="comment-num" onclick="commentLink(${c.number},this)" data-tip="${T[LANG].copyLink}">#${c.number}</button>
+        <p class="comment-head"><button type="button" class="comment-num" onclick="commentLink(${c.number},this)" data-tip="${T[LANG].shareLink||T[LANG].copyLink}">#${c.number}</button>
         <span class="comment-author">${esc(c.author_name||'')}</span>
         <span class="muted">${esc(commentDate(c.created_at))}</span>
         ${mine(c)?`<button type="button" class="btn-small" onclick="editComment(${c.number})">${T[LANG].editComment}</button>`:''}
