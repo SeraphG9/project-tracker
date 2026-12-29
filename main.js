@@ -226,17 +226,30 @@ function showCirclePicker(resolved){
         +encodeURIComponent(circle),{credentials:'include'});
       if(res.ok) AUTH=await res.json();
     }catch(e){}
-    if(AUTH&&AUTH.client_id&&(!AUTH.authenticated
-       ||AUTH.roles_missing||AUTH.admin_info_missing))
+    if(!AUTH||!AUTH.authenticated
+       ||AUTH.roles_missing||AUTH.admin_info_missing)
       await activityAuth();
   }
   try{
-    const res=await fetch(API_BASE+'/api/dashboard?fast=1&circle='+encodeURIComponent(circle),{credentials:'include'});
+    let res=await fetch(API_BASE+'/api/dashboard?fast=1&circle='+encodeURIComponent(circle),{credentials:'include'});
+    if(res.status===401&&IN_DISCORD){
+      // Token exchange may have succeeded while the session
+      // cookie was shadowed/not yet retained: re-authenticate
+      // once and retry before giving up (2026-12-29: this
+      // showed only "読み込めませんでした / DiscordのActivity
+      // から開いてください" inside the Activity itself).
+      await res.json().catch(()=>({}));
+      if(await activityAuth())
+        res=await fetch(API_BASE+'/api/dashboard?fast=1&circle='+encodeURIComponent(circle),{credentials:'include'});
+    }
     if(res.status===401||res.status===403){
       const data=await res.json().catch(()=>({}));
       if(data.auth) AUTH=data.auth;
       if(IN_DISCORD){
-        $('#app').innerHTML=`<div class="card"><h2>${esc(T[LANG].loadFailed)}</h2><p class="muted">${esc(data.detail||T[LANG].activityAuthFailed)}</p><div class="tform-actions"><button type="button" onclick="location.reload()">${esc(T[LANG].activityRetry)}</button></div></div>`;
+        const detail=ACTIVITY_AUTH_DETAIL
+          ?T[LANG].activityAuthFailed+' ('+ACTIVITY_AUTH_DETAIL+')'
+          :(data.detail||T[LANG].activityAuthFailed);
+        $('#app').innerHTML=`<div class="card"><h2>${esc(T[LANG].loadFailed)}</h2><p class="muted">${esc(detail)}</p><div class="tform-actions"><button type="button" onclick="location.reload()">${esc(T[LANG].activityRetry)}</button></div></div>`;
       }else showOpenInDiscord(data.detail);
       return;
     }

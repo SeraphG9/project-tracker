@@ -18,7 +18,13 @@ async function logout(){
 // the hosting provider) and sets the session cookie -> SDK authenticate.
 // No explicit login step for the person.
 async function activityAuth(){
-  if(!IN_DISCORD||!AUTH||!AUTH.client_id) return false;
+  if(!IN_DISCORD) return false;
+  // /auth/me may have failed or returned no client_id; the
+  // configured client ID is enough to start the handshake.
+  if(!AUTH||!AUTH.client_id)
+    AUTH=Object.assign({},AUTH,
+      {client_id:PT_CONFIG.discordClientId||''});
+  if(!AUTH.client_id) return false;
   ACTIVITY_AUTH_STATE='pending'; ACTIVITY_AUTH_DETAIL='';
   let stage='sdk-ready';
   try{
