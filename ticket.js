@@ -260,6 +260,129 @@ const PAGE_HELP={
 // (2026-12-28 user report). The GIF URL carries the build, so a
 // regenerated GIF is never shadowed by a cached older one under
 // the same file name (the dummy-shape GIFs reused these names).
+
+// Structured help (2026-12-29 user instruction): overview /
+// basic operations / advanced / limits & cautions /
+// troubleshooting, one point per bullet, limits never buried
+// inside a long sentence. The files page is restructured
+// first; other pages render their body as the overview and
+// their function items as basic operations until they get
+// the same treatment. Specs are preserved from the previous
+// text -- reorganized, not shortened away. This constant is
+// hand-maintained in this file; deploy/make-help-gifs.py
+// regenerates only the PAGE_HELP table above and the GIFs.
+const HELP_STRUCTURED={
+ files:{
+  ja:[
+   ["概要",[
+     "そのサーバーに設定した共有ドライブのファイルが見えます。",
+     "Googleログインは不要です。DiscordのActivityから開くと自動で認証されます。",
+     "操作できるのはサーバーのメンバーだけです。",
+     "未設定のサーバーでは「ファイル」ボタンがDisabledになります。",
+   ],null],
+   ["基本操作：ファイルを見る",[
+     "行をクリックすると、フォルダは開き、ファイルはプレビューが出ます。",
+     "上のパンくずで戻れます。",
+     "画像・PDF・テキスト・音声・動画、Word・Excel・PowerPoint、Googleドキュメント等はこの画面の中でプレビューできます（100MBまで）。",
+     "Office系はまず簡易表示で開き、DriveでPDFに変換でき次第、実際のレイアウト表示に切り替わります。",
+     "テキスト系はその場で編集してDriveへ保存できます。",
+     "実行系のファイルは開かずダウンロードだけです。",
+   ],"files-browse"],
+   ["基本操作：ファイルの整理",[
+     "「新規フォルダ」でフォルダを作れます。",
+     "「アップロード」で複数ファイルを、「フォルダごとアップロード」でフォルダ構造ごと追加できます。同名フォルダがあればその中へ合流し、空フォルダも作ります。",
+     "端末からDriveへ直接送るので、大きいファイルも追加できます。",
+     "ファイル／フォルダをこの画面へドラッグ＆ドロップしても、いま開いているフォルダへ追加できます。",
+     "複数ファイルは同時に4件まで並列で送ります。",
+     "進捗パネルには全体（何件中何件・合計容量・速度・残り時間）と各ファイルの進捗が出ます。失敗したファイルは理由付きで残り、他は続行します。",
+     "各ファイルの「名前を変更」「移動」「置き換え」「ゴミ箱へ移動」で整理できます。",
+     "削除はGoogle Driveと同じくゴミ箱への移動で、完全削除はしません。",
+     "「再読み込み」で一覧を最新にできます。",
+   ],"files-organize"],
+   ["応用機能：チェックアウトして編集する",[
+     "「チェックアウトして編集」（フォルダは「フォルダごとチェックアウト」）を押すと、同じ画面で編集ページへ移ります。",
+     "保存先を選んで書き出し、拡張子に紐づけられたアプリで開いて保存すると、ページを開いている間はDriveへ自動で反映されます。",
+     "保存先を選べない画面（Discord Activity等）では、ダウンロードしたファイルを一度ドロップすると監視が始まり、以後は保存のたびに自動で反映されます。",
+     "フォルダごとチェックアウトでは中身を構造ごと書き出し、変更・新規ファイル・新規サブフォルダを反映します。",
+     "終わったら「完了（チェックイン）」を押し、確認ダイアログで完了すると元のフォルダへ戻ります。一時コピーは削除されます。",
+     "「キャンセル（編集をやめる）」では未反映の変更を送らず、同じく元のフォルダへ戻ります。",
+   ],null],
+   ["制限・注意事項",[
+     "プレビューは100MBまでです。100MB超のファイルは開けません。",
+     "フォルダごとチェックアウトで反映されるのは変更・新規ファイル・新規サブフォルダだけです。削除は反映されません。",
+     "フォルダごとチェックアウトは1000件・合計2GBまでです。100MB超のファイルとGoogleドキュメント等は書き出し対象外です。",
+     "チェックアウト中は、他の人は編集・置き換えできません（プレビューとダウンロードはできます）。",
+     "チェックアウト中は、名前変更・移動・ゴミ箱への移動は本人も含めできません。",
+     "チェックアウト中はDrive側でも対象ファイル（フォルダの場合は配下の全ファイル）が読み取り専用になります。Google DriveやDrive for Desktopから直接編集することもできません。",
+     "読み取り専用は、チェックイン・キャンセル・強制解除・7日の自動解除で解けます。",
+     "ただし編集権限を持つ人はDrive側で読み取り専用を外すことができ、ゴミ箱への移動は読み取り専用でも止められません。",
+     "ロックは7日で自動解除されます。管理者はいつでも強制解除できます。",
+   ],null],
+   ["トラブル対応",[
+     "編集ページを閉じてしまった場合は、ファイル一覧の「編集を再開」から続きを開くか、「チェックイン」で解除できます。",
+     "Drive側で読み取り専用が外されていた場合や、対象（フォルダの場合は配下のファイル）がDrive側でゴミ箱へ移動された場合は、管理者の強制解除と同じ扱いになります。フォルダの場合は配下の1件でも該当したら全体を解除します。ロックが解け、監視は終了しますが、端末のファイルは残ります。",
+     "本人の反映保存で一時的に読み取り専用を解除している間は、この判定の対象になりません。",
+     "本人がチェックインせずに解除された場合（管理者の強制解除、Drive側で読み取り専用が外された、Drive側でゴミ箱へ移動された、7日の自動解除）は、理由と対象・時刻を本人へDMで知らせ、編集ページにも理由が表示されます。この通知はDMリマインドの設定に関わらず送ります。",
+     "解除されても端末のファイルはそのまま残ります。ファイルから差し替えれば変更を適用できます。",
+     "先に別の編集を適用している人がいる場合、その人の編集は消えてしまうため、変更した人がいないか事前に確認してください。",
+   ],null],
+  ],
+  en:[
+   ["Overview",[
+     "Files in the shared drive set for this server.",
+     "No Google login is needed; opening from the Discord Activity authenticates you automatically.",
+     "Only server members can operate on files.",
+     "Where no drive is set, the Files button is disabled.",
+   ],null],
+   ["Basic Operations: Browsing Files",[
+     "Click a row to open a folder or preview a file.",
+     "The breadcrumb above takes you back.",
+     "Images, PDFs, text, audio, video, Word, Excel, PowerPoint and Google documents preview inside this page (up to 100MB).",
+     "Office files open in a simplified view first and switch to the real layout once Drive has converted them to PDF.",
+     "Text files can be edited there and saved back to Drive.",
+     "Executable files only download.",
+   ],"files-browse"],
+   ["Basic Operations: Organizing Files",[
+     "New Folder creates a folder.",
+     "Upload adds several files at once and Upload Folder adds a whole folder tree, merging into a same-name folder where one exists, empty folders included.",
+     "Files are sent straight from your device to Drive, so large files work too.",
+     "Dragging files or folders onto this page also adds them to the folder you have open.",
+     "Several files send in parallel, up to four at a time.",
+     "The progress panel shows the overall count, total size, speed and time left plus each file. A failed file stays listed with its reason while the rest continue.",
+     "Each file's Rename / Move / Replace / Move to Trash organizes it.",
+     "Delete moves to trash as in Google Drive, never permanently.",
+     "Reload refreshes the list.",
+   ],"files-organize"],
+   ["Advanced: Checking Out and Editing",[
+     "Check Out and Edit (Check Out Folder for a folder) moves to the edit page in the same screen.",
+     "Choose where to save the file there, open it with the app associated with its extension and save, and the change reflects back to Drive automatically while that page stays open.",
+     "Where choosing a save location is unavailable (such as the Discord Activity), drop the downloaded file once to start watching it; after that, every save reflects automatically.",
+     "Checking out a folder writes the whole tree out together and reflects changes, new files and new subfolders.",
+     "Finish with Finish (Check In) and confirm in the dialog to return to the original folder. The temporary copy is deleted.",
+     "Cancel (Stop Editing) returns to the original folder the same way, without sending unreflected changes.",
+   ],null],
+   ["Limits and Cautions",[
+     "Previews are up to 100MB. Files over 100MB cannot be opened here.",
+     "Checking out a folder reflects only changes, new files and new subfolders. Deletions are not reflected.",
+     "Checking out a folder covers up to 1000 files / 2GB total. Files over 100MB and Google documents are not written out.",
+     "While checked out, other people cannot edit or replace it (preview and download still work).",
+     "While checked out, rename, move and trash are blocked for everyone, including the owner.",
+     "While checked out, the file (for a folder, every file under it) is also made read-only in Drive itself, so it cannot be edited directly in Google Drive or Drive for Desktop either.",
+     "The read-only restriction lifts on check-in, cancel, force-release and the 7-day auto-release.",
+     "Note that anyone with editor rights can remove the read-only restriction in Drive, and trashing is not blocked by it.",
+     "Locks auto-release after 7 days, and an admin can force-release at any time.",
+   ],null],
+   ["Troubleshooting",[
+     "If you closed the edit page, resume from the file list or check in there.",
+     "If the read-only restriction is found removed in Drive, or the target (for a folder, a file under it) is found moved to Drive's trash, it is treated exactly like an admin force-release. For a folder, even one file under it affected releases the whole lock; watching stops and the file on that device stays.",
+     "The temporary lift during the owner's own reflected saves does not trigger this.",
+     "Whenever a checkout ends without the owner checking in (admin force-release, the read-only restriction removed in Drive, the target moved to Drive's trash, or the 7-day auto-release), the owner is told the reason, target and time by DM and on the edit page. This notice is sent regardless of the DM reminder setting.",
+     "The file on that device stays as-is. You can apply your changes by replacing it from that file.",
+     "If someone else has already applied a different edit, their edit will be lost, so please check beforehand whether anyone has made changes.",
+   ],null],
+  ],
+ },
+};
 function helpSentences(text){
   if(LANG==='ja')
     return text.split(/(?<=。)/).map(s=>s.trim()).filter(Boolean);
@@ -274,6 +397,19 @@ function openHelp(page){
     people:t.people,decisions:t.decisions,files:t.filesScope,
     admin:t.adminScope}[page];
   const build=encodeURIComponent(window.PROJECT_TRACKER_BUILD||'');
+  const structured=HELP_STRUCTURED[page]&&HELP_STRUCTURED[page][LANG];
+  if(structured){
+    const sections=structured.map(([heading,points,gif])=>
+      `<section class="help-item"><h3>${esc(heading)}</h3>`
+      +`<ul class="help-points">${points.map(pt=>
+        `<li>${esc(pt)}</li>`).join('')}</ul>`
+      +(gif?`<img class="help-gif" loading="lazy" src="help/${LANG}/${gif}.gif?v=${build}" alt="${esc(heading)}">`:'')
+      +'</section>').join('');
+    openModal(`<div class="detail-head"><h2>${esc(label)} — ${t.help}</h2></div>`
+      +sections
+      +`<div class="tform-actions"><button type="button" onclick="closeDetail()">${t.close}</button></div>`);
+    return;
+  }
   const items=h.items.map(([gif,ja,en])=>{
     const text=LANG==='ja'?ja:en;
     const cut=text.indexOf(LANG==='ja'?'：':':');
@@ -294,7 +430,9 @@ function openHelp(page){
     +(introSents.length>1
       ?`</ul><details class="help-details"><summary>${esc(t.more)}</summary><ul class="help-points">${introSents.slice(1).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details><ul class="help-points help-intro">`:'');
   openModal(`<div class="detail-head"><h2>${esc(label)} — ${t.help}</h2></div>
-    <ul class="help-points help-intro">${intro}</ul>
+    <section class="help-item help-overview"><h3>${esc(t.helpOverview)}</h3>
+    <ul class="help-points help-intro">${intro}</ul></section>
+    <h3 class="help-section-head">${esc(t.helpBasic)}</h3>
     ${items}
     <div class="tform-actions"><button type="button" onclick="closeDetail()">${t.close}</button></div>`);
 }
