@@ -246,9 +246,17 @@ function showCirclePicker(resolved){
       const data=await res.json().catch(()=>({}));
       if(data.auth) AUTH=data.auth;
       if(IN_DISCORD){
+        // Inside the Activity, never relay the backend's
+        // login_required detail ("DiscordのActivityから開いて
+        // ください"): the person IS in the Activity, so that
+        // wording only confuses (2026-12-29). Say auth failed
+        // and why; a genuine not-a-member 403 keeps its detail.
         const detail=ACTIVITY_AUTH_DETAIL
           ?T[LANG].activityAuthFailed+' ('+ACTIVITY_AUTH_DETAIL+')'
-          :(data.detail||T[LANG].activityAuthFailed);
+          :(res.status===403&&data.detail
+            ?data.detail
+            :T[LANG].activityAuthFailed
+             +' (session-cookie: not retained)');
         $('#app').innerHTML=`<div class="card"><h2>${esc(T[LANG].loadFailed)}</h2><p class="muted">${esc(detail)}</p><div class="tform-actions"><button type="button" onclick="location.reload()">${esc(T[LANG].activityRetry)}</button></div></div>`;
       }else showOpenInDiscord(data.detail);
       return;

@@ -85,7 +85,6 @@ async function activityAuthOnce(){
   ACTIVITY_AUTH_STATE='pending'; ACTIVITY_AUTH_DETAIL='';
   let stage='sdk-ready';
   try{
-    const sdk=await ensureDiscordSdk(15000);
     const cached=cachedActivityToken();
     if(cached){
       // Recovery without authorize: re-issue the session
@@ -97,8 +96,14 @@ async function activityAuthOnce(){
         const data=await postActivityAuth('/auth/activity-session',
           {access_token:cached});
         if(data.auth) AUTH=data.auth;
-        stage='authenticate';
-        await sdkAuthenticate(sdk,cached);
+        // The SDK needs frame_id in the URL; without it (lost
+        // on a same-origin navigation) the restored session is
+        // enough to use the app, so do not touch the SDK.
+        if(params.has('frame_id')){
+          stage='authenticate';
+          await sdkAuthenticate(await ensureDiscordSdk(15000),
+                                cached);
+        }
         ACTIVITY_AUTH_STATE='';
         return true;
       }catch(e){
@@ -109,6 +114,11 @@ async function activityAuthOnce(){
         cacheActivityToken('');
       }
     }
+    if(!params.has('frame_id'))
+      throw new Error(LANG==='ja'
+        ?'Activityを閉じて開き直してください'
+        :'Close and reopen the Activity');
+    const sdk=await ensureDiscordSdk(15000);
     stage='authorize';
     let code;
     try{
@@ -192,7 +202,12 @@ let DISCORD_SDK_PROMISE=null; // the one SDK instance, ever
 let DISCORD_SDK_IS_READY=false;
 let DISCORD_SDK_STARTED_AT=0;
 function ensureDiscordSdk(timeoutMs){
-  if(!IN_DISCORD) return Promise.resolve(null);
+  // The SDK constructor throws without frame_id; on the
+  // discordsays host with the query lost there is no SDK to
+  // talk to, and callers fall back (cached-token session
+  // restore, manual external-link copy) instead.
+  if(!IN_DISCORD||!params.has('frame_id'))
+    return Promise.resolve(null);
   if(!DISCORD_SDK_PROMISE){
     DISCORD_SDK_STARTED_AT=Date.now();
     DISCORD_SDK_PROMISE=(async()=>{

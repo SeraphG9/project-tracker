@@ -34,7 +34,16 @@ const params = new URLSearchParams(location.search);
 // authenticated automatically -- no login button anywhere.
 // In a plain browser the page is view-only unless a session from
 // before already exists; editing happens from the Activity.
-const IN_DISCORD = params.has('frame_id');
+// frame_id is the usual marker, but it can be lost on the way
+// (a same-origin navigation that dropped the query, a relaunch
+// carrying a previous hash): the Activity iframe always lives
+// on <client_id>.discordsays.com, so that host is Discord too
+// (2026-12-29: opened from the Activity yet told to open it
+// from the Activity). The SDK itself still needs frame_id;
+// people.js recovers the session from the cached token first
+// and only then touches the SDK.
+const IN_DISCORD = params.has('frame_id')
+  || /\.discordsays\.com$/.test(location.hostname);
 // The circle identifier is attached from the start: Discord puts
 // guild_id (and channel_id) on the Activity launch URL, and the
 // pinned launch button's custom_id also carries the guild ID

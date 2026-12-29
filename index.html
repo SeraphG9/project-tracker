@@ -758,7 +758,7 @@ dialog#detail::backdrop,dialog#confirmDlg::backdrop,dialog#previewDlg::backdrop{
   // Activity cannot be reloaded, so an unversioned app.js kept
   // serving the previous build. Ask version.json without cache
   // and load exactly that app.js; bump version.json on deploy.
-  var BUILD='202612292010';
+  var BUILD='202612292105';
   window.PROJECT_TRACKER_BUILD=BUILD;
   var done=false;
   function load(v){
@@ -788,7 +788,7 @@ dialog#detail::backdrop,dialog#confirmDlg::backdrop,dialog#previewDlg::backdrop{
     pre.href=name+'?v='+encodeURIComponent(BUILD);
     document.head.appendChild(pre);
   });
-  if(/[?&]frame_id=/.test(location.search)){
+  if(/[?&]frame_id=/.test(location.search)||/\.discordsays\.com$/.test(location.hostname)){
     var sdk=document.createElement('link');
     sdk.rel='preload'; sdk.as='script';
     sdk.href='discord-sdk.bundle.js?v='+encodeURIComponent(BUILD);
