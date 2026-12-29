@@ -564,6 +564,21 @@ dialog#previewDlg{overscroll-behavior:contain}
 .preview-body{margin-top:8px}
 .preview-img{max-width:100%;height:auto;display:block;margin:0 auto}
 .preview-pdf{width:100%;height:min(70dvh,800px);border:1px solid var(--rule)}
+.preview-stage-note{display:flex;align-items:center;gap:10px;padding:10px 12px;
+  border:1px solid var(--rule);background:#fffdf8;margin-bottom:10px;font-size:13px}
+.preview-spinner{width:16px;height:16px;flex:none;border-radius:50%;
+  border:2px solid var(--rule);border-top-color:var(--ink);
+  animation:preview-spin .8s linear infinite}
+@keyframes preview-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.preview-spinner{animation:none}}
+.preview-pdfbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.preview-pdfpage{font-size:13px;color:var(--muted);min-width:7em;text-align:center}
+.preview-pdfzoom{margin-left:auto;display:flex;gap:6px}
+.preview-pdfpages{position:relative;max-height:70dvh;overflow:auto;border:1px solid var(--rule);
+  background:#e8e2d4;padding:12px;box-sizing:border-box}
+.preview-pdfpage-holder{text-align:center;margin:0 auto 12px}
+.preview-pdfpage-holder canvas{background:#fff;box-shadow:0 1px 6px rgba(27,24,21,.25);
+  max-width:none}
 .preview-media{width:100%;max-height:70dvh}
 
 .preview-editor{width:100%;box-sizing:border-box;min-height:min(55dvh,520px);font:13px/1.6 monospace;
@@ -608,7 +623,7 @@ dialog#previewDlg{overscroll-behavior:contain}
   // Activity cannot be reloaded, so an unversioned app.js kept
   // serving the previous build. Ask version.json without cache
   // and load exactly that app.js; bump version.json on deploy.
-  var BUILD='202612290855';
+  var BUILD='202612291010';
   window.PROJECT_TRACKER_BUILD=BUILD;
   var done=false;
   function load(v){
